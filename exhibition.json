@@ -1,0 +1,1375 @@
+{
+ "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
+ "rooms": [
+  {
+   "name": "Peaceful Meadow",
+   "reward": "Peaceful Meadow Green Ensemble",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Peridot",
+       "Onyx",
+       "Shiny Garnet",
+       "Peridot",
+       "Garnet"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Bass",
+       "Bream",
+       "Catfish",
+       "Rainbow Trout"
+      ]
+     },
+     "rewards": [
+      "Peaceful Meadow Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "White Daisy",
+       "Yellow Daisy",
+       "Red Daisy",
+       "Green Rising Penstemon",
+       "Purple Rising Penstemon"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "Knock Knock...",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 67
+         },
+         {
+          "name": "Soil",
+          "qty": 21
+         },
+         {
+          "name": "Rich Soil",
+          "qty": 5
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 7
+         }
+        ]
+       },
+       {
+        "title": "Friendship Falters",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 31
+         },
+         {
+          "name": "Stone",
+          "qty": 24
+         },
+         {
+          "name": "Garnet",
+          "qty": 2
+         },
+         {
+          "name": "Peridot",
+          "qty": 3
+         }
+        ]
+       },
+       {
+        "title": "Thorns in Your Side",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 14
+         },
+         {
+          "name": "Coal Ore",
+          "qty": 10
+         },
+         {
+          "name": "Night Shard",
+          "qty": 5
+         },
+         {
+          "name": "Onyx",
+          "qty": 1
+         }
+        ]
+       },
+       {
+        "title": "Forever Fishing",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 51
+         },
+         {
+          "name": "Seaweed",
+          "qty": 31
+         },
+         {
+          "name": "Red Algae",
+          "qty": 5
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 13
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Peaceful Meadow Diorama Goofy",
+      "Peaceful Meadow Diorama Mirabel",
+      "Peaceful Meadow Diorama Pillar",
+      "Peaceful Meadow Diorama Thorns"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Raspberry",
+       "Basil",
+       "Lettuce",
+       "Carrot",
+       "Wheat",
+       "Banana"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Classic Rabbit",
+       "Black Rabbit",
+       "Brown Rabbit",
+       "White Rabbit",
+       "Calico Rabbit"
+      ]
+     },
+     "rewards": [
+      "Peaceful Meadow Companion Home"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dazzle Beach",
+   "reward": "Dazzle Beach Button-Up",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Aquamarine",
+       "Onyx",
+       "Shiny Peridot",
+       "Aquamarine",
+       "Peridot"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Fugu",
+       "Cod",
+       "Herring",
+       "Kingfish",
+       "Swordfish",
+       "Shrimp",
+       "Clam",
+       "Scallop",
+       "Oyster"
+      ]
+     },
+     "rewards": [
+      "Dazzle Beach Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "Blue Hydrangea",
+       "Sunflower",
+       "Pink Hydrangea",
+       "White & Red Hydrangea",
+       "Purple Hydrangea"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "It's All Right",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 53
+         },
+         {
+          "name": "Sand",
+          "qty": 24
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 12
+         },
+         {
+          "name": "Oyster",
+          "qty": 11
+         }
+        ]
+       },
+       {
+        "title": "Poor Cursed Cave",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 29
+         },
+         {
+          "name": "Pebbles",
+          "qty": 26
+         },
+         {
+          "name": "Peridot",
+          "qty": 2
+         },
+         {
+          "name": "Aquamarine",
+          "qty": 3
+         }
+        ]
+       },
+       {
+        "title": "Ancient Energy",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 14
+         },
+         {
+          "name": "Seaweed",
+          "qty": 10
+         },
+         {
+          "name": "Red Algae",
+          "qty": 5
+         },
+         {
+          "name": "Clam",
+          "qty": 5
+         }
+        ]
+       },
+       {
+        "title": "Waving Hello",
+        "materials": [
+         {
+          "name": "Softwood",
+          "qty": 56
+         },
+         {
+          "name": "Red Algae",
+          "qty": 6
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 8
+         },
+         {
+          "name": "Clam",
+          "qty": 30
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Dazzle Beach Diorama Statue",
+      "Dazzle Beach Diorama Stitch",
+      "Dazzle Beach Diorama Ursula",
+      "Dazzle Beach Diorama Wave"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Banana",
+       "Corn",
+       "Sugarcane",
+       "Tomato",
+       "Blueberry",
+       "Coconut"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Classic Sea Turtle",
+       "Brown Sea Turtle",
+       "White Sea Turtle",
+       "Purple Sea Turtle",
+       "Black Sea Turtle"
+      ]
+     },
+     "rewards": [
+      "Dazzle Beach Companion Home"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Forest of Valor",
+   "reward": "Forest of Valor Crown",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Aquamarine",
+       "Onyx",
+       "Shiny Emerald",
+       "Aquamarine",
+       "Emerald"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Bass",
+       "Pike",
+       "Rainbow Trout",
+       "Carp",
+       "Perch"
+      ]
+     },
+     "rewards": [
+      "Forest of Valor Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "Red Bell Flower",
+       "White Bell Flower",
+       "Purple Bell Flower",
+       "Blue Star Lily",
+       "Orange Star Lily"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "A Startled Camper",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 44
+         },
+         {
+          "name": "Iron Ore",
+          "qty": 22
+         },
+         {
+          "name": "Orange Star Lily",
+          "qty": 18
+         },
+         {
+          "name": "White Bell Flower",
+          "qty": 10
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 6
+         }
+        ]
+       },
+       {
+        "title": "A Portal, Too...",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 22
+         },
+         {
+          "name": "Coal Ore"
+         },
+         {
+          "name": "Night Shard",
+          "qty": 10
+         },
+         {
+          "name": "Emerald",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "A Warming Presence",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 13
+         },
+         {
+          "name": "Pebbles",
+          "qty": 10
+         },
+         {
+          "name": "Aquamarine",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "Some Musical Accompaniment...",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 46
+         },
+         {
+          "name": "Stone",
+          "qty": 26
+         },
+         {
+          "name": "Blue Star Lily",
+          "qty": 16
+         },
+         {
+          "name": "Purple Bell Flower",
+          "qty": 8
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 4
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Forest of Valor Diorama (Campfire)",
+      "Forest of Valor Diorama (Dark Portal)",
+      "Forest of Valor Diorama (Donald)",
+      "Forest of Valor Diorama (Kristoff)"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Bell Pepper",
+       "Blueberry",
+       "Canola",
+       "Onion",
+       "Lemon",
+       "Garlic"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Classic Raccoon",
+       "Red Raccoon",
+       "Black Raccoon",
+       "White Raccoon",
+       "Blue Raccoon"
+      ]
+     },
+     "rewards": [
+      "Forest of Valor Companion Home"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Glade of Trust",
+   "reward": "Glade of Trust Umbrella",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Citrine",
+       "Onyx",
+       "Shiny Emerald",
+       "Citrine",
+       "Emerald"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Herring",
+       "Cod",
+       "Tuna",
+       "Lobster",
+       "Squid"
+      ]
+     },
+     "rewards": [
+      "Glade of Trust Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "Blue Marsh Milkweed",
+       "Purple Marsh Milkweed",
+       "Orange & Red Marsh Milkweed",
+       "Orange Marsh Milkweed",
+       "White Marsh Milkweed"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "The Secret Ingredient",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 50
+         },
+         {
+          "name": "Softwood",
+          "qty": 30
+         },
+         {
+          "name": "Blue Marsh Milkweed",
+          "qty": 16
+         },
+         {
+          "name": "White Marsh Milkweed",
+          "qty": 10
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 4
+         }
+        ]
+       },
+       {
+        "title": "Home Sweet Willow",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 24
+         },
+         {
+          "name": "Night Shard",
+          "qty": 14
+         },
+         {
+          "name": "Iron Ore",
+          "qty": 10
+         },
+         {
+          "name": "Citrine",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "The \"Fun\" in Fungus",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 14
+         },
+         {
+          "name": "Mushroom",
+          "qty": 10
+         },
+         {
+          "name": "Emerald",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "Self Abs-ORB-ed",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 45
+         },
+         {
+          "name": "Clay",
+          "qty": 26
+         },
+         {
+          "name": "Orange Marsh Milkweed",
+          "qty": 14
+         },
+         {
+          "name": "Purple Marsh Milkweed",
+          "qty": 9
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 6
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Glade of Trust Diorama (Gothel)",
+      "Glade of Trust Diorama (Mushroom)",
+      "Glade of Trust Diorama (Tiana)",
+      "Glade of Trust Diorama (Willow)"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Lemon",
+       "Okra",
+       "Rice",
+       "Spinach",
+       "Cocoa Bean",
+       "Coffee Bean",
+       "Mushroom"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Classic Crocodile",
+       "Blue Crocodile",
+       "Red Crocodile",
+       "Golden Crocodile",
+       "White Crocodile",
+       "Pink Crocodile"
+      ]
+     },
+     "rewards": [
+      "Glade of Trust Companion Home"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sunlit Plateau",
+   "reward": "Sunlit Plateau Robe",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Citrine",
+       "Onyx",
+       "Shiny Tourmaline",
+       "Citrine",
+       "Tourmaline"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Bass",
+       "Salmon",
+       "Tilapia",
+       "Carp",
+       "Perch",
+       "Walleye"
+      ]
+     },
+     "rewards": [
+      "Sunlit Plateau Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "Pink Bromeliad",
+       "Red Bromeliad",
+       "Yellow Bromeliad",
+       "Orange Houseleek",
+       "Pink Houseleek"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "Root Causes",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 20
+         },
+         {
+          "name": "Dreamlight Fruit",
+          "qty": 15
+         },
+         {
+          "name": "Orange Houseleek",
+          "qty": 10
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 5
+         }
+        ]
+       },
+       {
+        "title": "Be Mine?",
+        "materials": [
+         {
+          "name": "Vitalys Crystal",
+          "qty": 44
+         },
+         {
+          "name": "Iron Ore",
+          "qty": 30
+         },
+         {
+          "name": "Gold Nugget",
+          "qty": 20
+         },
+         {
+          "name": "Sapphire",
+          "qty": 3
+         },
+         {
+          "name": "Ruby",
+          "qty": 3
+         }
+        ]
+       },
+       {
+        "title": "Crystal Clear",
+        "materials": [
+         {
+          "name": "Vitalys Crystal",
+          "qty": 21
+         },
+         {
+          "name": "Citrine",
+          "qty": 2
+         },
+         {
+          "name": "Tourmaline",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "The Lion's Share",
+        "materials": [
+         {
+          "name": "Dry Wood",
+          "qty": 40
+         },
+         {
+          "name": "Hardwood",
+          "qty": 30
+         },
+         {
+          "name": "Pink Bromeliad",
+          "qty": 15
+         },
+         {
+          "name": "Pink Houseleek",
+          "qty": 10
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 5
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Sunlit Plateau Diorama Dreamlight Tree",
+      "Sunlit Plateau Diorama Mines",
+      "Sunlit Plateau Diorama Scar",
+      "Sunlit Plateau Diorama Vitalys Rocks"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Chili Pepper",
+       "Cocoa Bean",
+       "Soya",
+       "Zucchini",
+       "Cherry",
+       "Vanilla"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Red Sunbird",
+       "Turquoise Sunbird",
+       "Emerald Sunbird",
+       "Golden Sunbird",
+       "Orchid Sunbird"
+      ]
+     },
+     "rewards": [
+      "Sunlit Plateau Companion Home"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frosted Heights",
+   "reward": "Frosted Heights Puffy Parka",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Amethyst",
+       "Onyx",
+       "Shiny Tourmaline",
+       "Amethyst",
+       "Tourmaline"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Bass",
+       "Salmon",
+       "Tilapia",
+       "White Sturgeon",
+       "Crab"
+      ]
+     },
+     "rewards": [
+      "Frosted Heights Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "White Passion Lily",
+       "Blue Passion Lily",
+       "Black Passion Lily",
+       "Red Passion Lily",
+       "Green Passion Lily"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "The Snowman's Nose",
+        "materials": [
+         {
+          "name": "Snowball",
+          "qty": 40
+         },
+         {
+          "name": "Dry Wood",
+          "qty": 30
+         },
+         {
+          "name": "White Passion Lily",
+          "qty": 15
+         },
+         {
+          "name": "Red Passion Lily",
+          "qty": 10
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 6
+         }
+        ]
+       },
+       {
+        "title": "A Pillar of the Community",
+        "materials": [
+         {
+          "name": "Stone",
+          "qty": 21
+         },
+         {
+          "name": "Amethyst",
+          "qty": 2
+         },
+         {
+          "name": "Tourmaline",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "Just Chilling",
+        "materials": [
+         {
+          "name": "Snowball",
+          "qty": 20
+         },
+         {
+          "name": "Iron Ore",
+          "qty": 15
+         },
+         {
+          "name": "Blue Passion Lily",
+          "qty": 10
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 5
+         }
+        ]
+       },
+       {
+        "title": "Chasing the Carrot",
+        "materials": [
+         {
+          "name": "Hardwood",
+          "qty": 45
+         },
+         {
+          "name": "Soil",
+          "qty": 30
+         },
+         {
+          "name": "Green Passion Lily",
+          "qty": 15
+         },
+         {
+          "name": "Night Shard",
+          "qty": 10
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Frost Heights Diorama Pillar",
+      "Frosted Heights Diorama Ice Crystals",
+      "Frosted Heights Diorama Olaf",
+      "Frosted Heights Diorama Shadow Squirrel"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Asparagus",
+       "Cherry",
+       "Cucumber",
+       "Eggplant",
+       "Gooseberry",
+       "Mint"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "White Fox",
+       "Classic Fox",
+       "Black Fox",
+       "Blue Fox",
+       "Red Fox"
+      ]
+     },
+     "rewards": [
+      "Frosted Heights Companion House"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Forgotten Lands",
+   "reward": "Night Thorn Coat",
+   "displays": [
+    {
+     "title": "Aquarium",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Amethyst",
+       "Onyx",
+       "Shiny Diamond",
+       "Amethyst",
+       "Diamond"
+      ]
+     },
+     "stage2": {
+      "label": "Aquarium",
+      "items": [
+       "Sole",
+       "Cod",
+       "Lancetfish",
+       "Tuna",
+       "Anglerfish",
+       "Squid"
+      ]
+     },
+     "rewards": [
+      "Forgotten Lands Aquarium"
+     ]
+    },
+    {
+     "title": "Diorama",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "Red Nasturtium",
+       "Orange Nasturtium",
+       "Yellow Nasturtium",
+       "Purple Impatiens",
+       "White Impatiens"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "What's This?",
+        "materials": [
+         {
+          "name": "Dark Wood",
+          "qty": 45
+         },
+         {
+          "name": "Crystal",
+          "qty": 30
+         },
+         {
+          "name": "Purple Impatiens",
+          "qty": 15
+         },
+         {
+          "name": "Night Shard",
+          "qty": 10
+         }
+        ]
+       },
+       {
+        "title": "The Dark Tree House",
+        "materials": [
+         {
+          "name": "Dark Wood",
+          "qty": 20
+         },
+         {
+          "name": "Gold Nugget",
+          "qty": 15
+         },
+         {
+          "name": "Yellow Nasturtium",
+          "qty": 10
+         },
+         {
+          "name": "Dream Shard",
+          "qty": 5
+         }
+        ]
+       },
+       {
+        "title": "Furious Flames",
+        "materials": [
+         {
+          "name": "Pebbles",
+          "qty": 21
+         },
+         {
+          "name": "Amethyst",
+          "qty": 2
+         },
+         {
+          "name": "Diamond",
+          "qty": 2
+         }
+        ]
+       },
+       {
+        "title": "Tending the Pumpkins",
+        "materials": [
+         {
+          "name": "Pumpkin",
+          "qty": 40
+         },
+         {
+          "name": "Ginger",
+          "qty": 30
+         },
+         {
+          "name": "Soil",
+          "qty": 15
+         },
+         {
+          "name": "Orange Nasturtium",
+          "qty": 10
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 5
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Forgotten Lands Diorama — Jack Skellington",
+      "Forgotten Lands Diorama — Tree House",
+      "Forgotten Lands Diorama — Flames",
+      "Forgotten Lands Diorama — Fairy Godmother"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Gooseberry",
+       "Leek",
+       "Potato",
+       "Apple",
+       "Pumpkin",
+       "Ginger"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Classic Raven",
+       "Red Raven",
+       "White Raven",
+       "Blue Raven",
+       "Brown Raven"
+      ]
+     },
+     "rewards": [
+      "Forgotten Lands Companion Home"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plaza",
+   "reward": "Grand Exhibition Backpack",
+   "displays": [
+    {
+     "title": "Diorama 1",
+     "stage1": {
+      "label": "Gems",
+      "items": [
+       "Shiny Garnet",
+       "Onyx",
+       "Shiny Topaz",
+       "Garnet",
+       "Topaz"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "Forgotten but Not Gone",
+        "materials": [
+         {
+          "name": "Coal Ore",
+          "qty": 10
+         },
+         {
+          "name": "Night Shard",
+          "qty": 10
+         },
+         {
+          "name": "Onyx",
+          "qty": 5
+         }
+        ]
+       },
+       {
+        "title": "A Door to Discovery",
+        "materials": [
+         {
+          "name": "Stone",
+          "qty": 15
+         },
+         {
+          "name": "Purple Falling Penstemon",
+          "qty": 7
+         },
+         {
+          "name": "Dandelion",
+          "qty": 8
+         }
+        ]
+       },
+       {
+        "title": "A Magical Mentor",
+        "materials": [
+         {
+          "name": "Oregano",
+          "qty": 25
+         },
+         {
+          "name": "Softwood",
+          "qty": 20
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 5
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Plaza Diorama — The Forgotten",
+      "Plaza Diorama — Realm Door",
+      "Plaza Diorama — Merlin"
+     ]
+    },
+    {
+     "title": "Diorama 2",
+     "stage1": {
+      "label": "Flowers",
+      "items": [
+       "Blue Falling Penstemon",
+       "Dandelion",
+       "Purple Falling Penstemon",
+       "White & Pink Falling Penstemon",
+       "Red Falling Penstemon"
+      ]
+     },
+     "stage2": {
+      "label": "Dioramas",
+      "dioramas": [
+       {
+        "title": "A Duck and His Dream",
+        "materials": [
+         {
+          "name": "Stone",
+          "qty": 40
+         },
+         {
+          "name": "Garnet",
+          "qty": 5
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 5
+         }
+        ]
+       },
+       {
+        "title": "The Royal Pickaxe",
+        "materials": [
+         {
+          "name": "Stone",
+          "qty": 18
+         },
+         {
+          "name": "Coal Ore",
+          "qty": 5
+         },
+         {
+          "name": "White & Pink Falling Penstemon",
+          "qty": 3
+         }
+        ]
+       },
+       {
+        "title": "A Familiar Friend",
+        "materials": [
+         {
+          "name": "Apple",
+          "qty": 25
+         },
+         {
+          "name": "Topaz",
+          "qty": 5
+         },
+         {
+          "name": "Purified Night Shard",
+          "qty": 5
+         }
+        ]
+       }
+      ]
+     },
+     "rewards": [
+      "Plaza Diorama — Scrooge McDuck",
+      "Plaza Diorama — Royal Pickaxe",
+      "Plaza Diorama — Mickey Mouse"
+     ]
+    },
+    {
+     "title": "Habitat",
+     "stage1": {
+      "label": "Food",
+      "items": [
+       "Apple",
+       "Raspberry",
+       "Oregano"
+      ]
+     },
+     "stage2": {
+      "label": "Habitat",
+      "items": [
+       "Classic Squirrel",
+       "Red Squirrel",
+       "Gray Squirrel",
+       "Black Squirrel",
+       "White Squirrel"
+      ]
+     },
+     "rewards": [
+      "Plaza Companion Home"
+     ]
+    }
+   ]
+  }
+ ],
+ "completion": [
+  "Grand Exhibition Fountain",
+  "Grand Exhibition Window",
+  "Scholarly Fox"
+ ]
+}
