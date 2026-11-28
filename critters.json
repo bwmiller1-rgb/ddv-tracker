@@ -1,0 +1,4828 @@
+{
+ "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
+ "days": [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday"
+ ],
+ "count": 105,
+ "critters": [
+  {
+   "name": "Amethyst Axolotl",
+   "species": "Axolotls",
+   "location": "Kingdom of Oublié",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Pink Coral",
+   "liked": "Any Seafood",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Aquamarine Axolotl",
+   "species": "Axolotls",
+   "location": "Kingdom of Oublié",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pink Coral",
+   "liked": "Any Seafood",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Beige Monkey",
+   "species": "Monkeys",
+   "location": "Ancient's Landing – The Ruins",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "5-Star Dessert type Meals",
+   "liked": "3-Star or higher Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Black and Brown Monkey",
+   "species": "Monkeys",
+   "location": "Ancient's Landing – The Courtyard",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Dessert type Meals",
+   "liked": "3-Star or higher Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Black and Gray Monkey",
+   "species": "Monkeys",
+   "location": "Ancient's Landing – The Ruins",
+   "realm": "Eternity",
+   "schedule": [
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "favorite": "5-Star Dessert type Meals",
+   "liked": "3-Star or higher Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Black and White Capybara",
+   "species": "Capybaras",
+   "location": "Wild Tangle – The Promenade",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Cabbage",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Capybaras play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Black Fox",
+   "species": "Foxes",
+   "location": "Frosted Heights",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "White Sturgeon",
+   "liked": "Fish and Seafood, from Frosted Heights",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Black Goose",
+   "species": "Geese",
+   "location": "Wishing Alps – Silver Summit",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ],
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ],
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ],
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ],
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ],
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ],
+    [
+     {
+      "text": "5 AM to 11 AM",
+      "from": 300,
+      "to": 660
+     }
+    ]
+   ],
+   "favorite": "Red Currants",
+   "liked": "Blueberry, Gooseberry, Raspberry, Strawberry",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Black Pegasus",
+   "species": "Pegasi",
+   "location": "Mythopia – The Elysian Fields",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Vegetable-Based Meals, 4-Star Vegetable-Based Meals",
+   "liked": "3-Star or lower Vegetable-Based Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Black Rabbit",
+   "species": "Rabbits",
+   "location": "Peaceful Meadow",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Carrot",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Black Raccoon",
+   "species": "Raccoons",
+   "location": "Forest of Valor",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Blueberry",
+   "liked": "Gooseberry, Raspberry, Strawberry",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Black Sea Turtle",
+   "species": "Sea Turtles",
+   "location": "Dazzle Beach",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "favorite": "Seaweed",
+   "liked": "Seafood",
+   "method": "Patience: Wait until they are ready to come out of their shells. You can also drop food, like seaweed, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Black Squirrel",
+   "species": "Squirrels",
+   "location": "Plaza",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Peanut",
+   "liked": "Fruit foraged from Bushes and Trees",
+   "method": "Squirrels play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Blue and Red Striped Cobra",
+   "species": "Cobras",
+   "location": "Glittering Dunes – The Wastes",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Egg",
+   "liked": "Dairy and Oil",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Blue Baby Dragon",
+   "species": "Baby Dragons",
+   "location": "Everafter – The Wild Woods",
+   "realm": "Storybook",
+   "schedule": [
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Pure Ice, Shiny Pure Ice, Magma, Shiny Magma",
+   "liked": "Gems",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Blue Crocodile",
+   "species": "Crocodiles",
+   "location": "Glade of Trust",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Lobster",
+   "liked": "Fish and Seafood, from Glade of Trust",
+   "method": "Red Light, Green Light: Stop when they have their heads up. Go when they have their heads down. Repeat until they lay on their bellies. Approach them carefully to start the game."
+  },
+  {
+   "name": "Blue Fox",
+   "species": "Foxes",
+   "location": "Frosted Heights",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "White Sturgeon",
+   "liked": "Fish and Seafood, from Frosted Heights",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Blue Goose",
+   "species": "Geese",
+   "location": "Wishing Alps – Wishing Way",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 8 PM",
+      "from": 1080,
+      "to": 1200
+     }
+    ]
+   ],
+   "favorite": "Red Currants",
+   "liked": "Blueberry, Gooseberry, Raspberry, Strawberry",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Blue Pegasus",
+   "species": "Pegasi",
+   "location": "Mythopia – The Fiery Plains",
+   "realm": "Storybook",
+   "schedule": [
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    []
+   ],
+   "favorite": "5-Star Vegetable-Based Meals, 4-Star Vegetable-Based Meals",
+   "liked": "3-Star or lower Vegetable-Based Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Blue Raccoon",
+   "species": "Raccoons",
+   "location": "Forest of Valor",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    []
+   ],
+   "favorite": "Blueberry",
+   "liked": "Gooseberry, Raspberry, Strawberry",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Blue Raven",
+   "species": "Ravens",
+   "location": "Forgotten Lands",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "5-Star Meals",
+   "liked": "3-Star Meals, 4-Star Meals",
+   "method": "Patience: Wait until they have finished circling your head."
+  },
+  {
+   "name": "Blue Striped Capybara",
+   "species": "Capybaras",
+   "location": "Wild Tangle – The Grove",
+   "realm": "Eternity",
+   "schedule": [
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Cabbage",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Capybaras play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Blue Sweet Bee",
+   "species": "Bees",
+   "location": "Pixie Acres – Hunny Falls",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "clear skies only"
+     }
+    ]
+   ],
+   "favorite": "Honey Coral",
+   "liked": "Any Flowers",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Brown Owl",
+   "species": "Owls",
+   "location": "The Bind – The Library of Lore",
+   "realm": "Storybook",
+   "schedule": [
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Barley",
+   "liked": "Grains",
+   "method": "Owls play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Brown Rabbit",
+   "species": "Rabbits",
+   "location": "Peaceful Meadow",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Carrot",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Brown Raven",
+   "species": "Ravens",
+   "location": "Forgotten Lands",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "favorite": "5-Star Meals",
+   "liked": "3-Star Meals, 4-Star Meals",
+   "method": "Patience: Wait until they have finished circling your head."
+  },
+  {
+   "name": "Brown Sea Turtle",
+   "species": "Sea Turtles",
+   "location": "Dazzle Beach",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Seaweed",
+   "liked": "Seafood",
+   "method": "Patience: Wait until they are ready to come out of their shells. You can also drop food, like seaweed, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Brown Skunk",
+   "species": "Skunks",
+   "location": "Glamour Gulch – Paisley Park",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Button Mushroom, Pincushion Peach",
+   "liked": "Cheese, Egg, Fruit, Vegetables",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Calico Rabbit",
+   "species": "Rabbits",
+   "location": "Peaceful Meadow",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    []
+   ],
+   "favorite": "Carrot",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Cherry Soda Meringuin",
+   "species": "Meringuins",
+   "location": "Candy Cove",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Candy Pebbles",
+   "liked": "Any Fish",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Classic Capybara",
+   "species": "Capybaras",
+   "location": "Wild Tangle – The Grasslands",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Cabbage",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Capybaras play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Classic Cobra",
+   "species": "Cobras",
+   "location": "Glittering Dunes – The Plains",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Egg",
+   "liked": "Dairy and Oil",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Classic Crocodile",
+   "species": "Crocodiles",
+   "location": "Glade of Trust",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Lobster",
+   "liked": "Fish and Seafood, from Glade of Trust",
+   "method": "Red Light, Green Light: Stop when they have their heads up. Go when they have their heads down. Repeat until they lay on their bellies. Approach them carefully to start the game."
+  },
+  {
+   "name": "Classic Fox",
+   "species": "Foxes",
+   "location": "Frosted Heights",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "White Sturgeon",
+   "liked": "Fish and Seafood, from Frosted Heights",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Classic Hedgehog",
+   "species": "Hedgehogs",
+   "location": "Drowsybloom Acre",
+   "realm": "Honeyglow",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pufflebud Pods, Golden Honey",
+   "liked": "Any Fruit",
+   "method": "Patience: Wait until they are ready to come out of being rolled up. You can also drop food, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Classic Monkey",
+   "species": "Monkeys",
+   "location": "Ancient's Landing – The Docks",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Dessert type Meals",
+   "liked": "3-Star or higher Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Classic Rabbit",
+   "species": "Rabbits",
+   "location": "Peaceful Meadow",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Carrot",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Classic Raccoon",
+   "species": "Raccoons",
+   "location": "Forest of Valor",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Blueberry",
+   "liked": "Gooseberry, Raspberry, Strawberry",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Classic Raven",
+   "species": "Ravens",
+   "location": "Forgotten Lands",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Meals",
+   "liked": "3-Star Meals, 4-Star Meals",
+   "method": "Patience: Wait until they have finished circling your head."
+  },
+  {
+   "name": "Classic Sea Turtle",
+   "species": "Sea Turtles",
+   "location": "Dazzle Beach",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Seaweed",
+   "liked": "Seafood",
+   "method": "Patience: Wait until they are ready to come out of their shells. You can also drop food, like seaweed, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Classic Squirrel",
+   "species": "Squirrels",
+   "location": "Plaza",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Peanut",
+   "liked": "Fruit foraged from Bushes and Trees",
+   "method": "Squirrels play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Cloud Toucan",
+   "species": "Toucans",
+   "location": "Shipwreck Shores",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Lychee",
+   "liked": "Any Fruit",
+   "method": "Toucans play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Dark Owl",
+   "species": "Owls",
+   "location": "The Bind – The Library of Lore",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Barley",
+   "liked": "Grains",
+   "method": "Owls play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Emerald Sunbird",
+   "species": "Emerald Sunbird",
+   "location": "Sunlit Plateau",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Green and Yellow Flowers",
+   "liked": "All Other Flowers",
+   "method": "Sunbirds play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Frosted Blueberry Meringuin",
+   "species": "Meringuins",
+   "location": "Candy Cove",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Candy Pebbles",
+   "liked": "Any Fish",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Golden Crocodile",
+   "species": "Crocodiles",
+   "location": "Glade of Trust",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Lobster",
+   "liked": "Fish and Seafood, from Glade of Trust",
+   "method": "Red Light, Green Light: Stop when they have their heads up. Go when they have their heads down. Repeat until they lay on their bellies. Approach them carefully to start the game."
+  },
+  {
+   "name": "Golden Goose",
+   "species": "Geese",
+   "location": "Wishing Alps – Delver Dale",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 AM",
+      "from": 420,
+      "to": 480
+     },
+     {
+      "text": "7 PM to 8 PM",
+      "from": 1140,
+      "to": 1200
+     }
+    ]
+   ],
+   "favorite": "Red Currants",
+   "liked": "Blueberry, Gooseberry, Raspberry, Strawberry",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Golden Sunbird",
+   "species": "Golden Sunbird",
+   "location": "Sunlit Plateau",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Orange and Yellow Flowers",
+   "liked": "All Other Flowers",
+   "method": "Sunbirds play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Goose",
+   "species": "Geese",
+   "location": "Wishing Alps – Wishblossom Ranch",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Red Currants",
+   "liked": "Blueberry, Gooseberry, Raspberry, Strawberry",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Gray Spotted Capybara",
+   "species": "Capybaras",
+   "location": "Wild Tangle – The Lagoon",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Cabbage",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Capybaras play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Gray Squirrel",
+   "species": "Squirrels",
+   "location": "Plaza",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Peanut",
+   "liked": "Fruit foraged from Bushes and Trees",
+   "method": "Squirrels play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Green and White Striped Cobra",
+   "species": "Cobras",
+   "location": "Glittering Dunes – The Borderlands",
+   "realm": "Eternity",
+   "schedule": [
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    []
+   ],
+   "favorite": "Egg",
+   "liked": "Dairy and Oil",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Green Baby Dragon",
+   "species": "Baby Dragons",
+   "location": "Everafter – The Fallen Fortress",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "10 AM to 6 PM",
+      "from": 600,
+      "to": 1080
+     }
+    ],
+    [
+     {
+      "text": "10 AM to 6 PM",
+      "from": 600,
+      "to": 1080
+     }
+    ],
+    [
+     {
+      "text": "10 AM to 6 PM",
+      "from": 600,
+      "to": 1080
+     }
+    ],
+    [
+     {
+      "text": "10 AM to 6 PM",
+      "from": 600,
+      "to": 1080
+     }
+    ],
+    [
+     {
+      "text": "10 AM to 6 PM",
+      "from": 600,
+      "to": 1080
+     }
+    ],
+    [],
+    []
+   ],
+   "favorite": "Pure Ice, Shiny Pure Ice, Magma, Shiny Magma",
+   "liked": "Gems",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Green Hedgehog",
+   "species": "Hedgehogs",
+   "location": "Gloommeadow",
+   "realm": "Honeyglow",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Pufflebud Pods, Golden Honey",
+   "liked": "Any Fruit",
+   "method": "Patience: Wait until they are ready to come out of being rolled up. You can also drop food, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Jungle Toucan",
+   "species": "Toucans",
+   "location": "Shipwreck Shores",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Lychee",
+   "liked": "Any Fruit",
+   "method": "Toucans play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Onyx Axolotl",
+   "species": "Axolotls",
+   "location": "Kingdom of Oublié",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Pink Coral",
+   "liked": "Any Seafood",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Orange Cream Meringuin",
+   "species": "Meringuins",
+   "location": "Candy Cove",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Candy Pebbles",
+   "liked": "Any Fish",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Orange Hedgehog",
+   "species": "Hedgehogs",
+   "location": "Nectar Apiary",
+   "realm": "Honeyglow",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pufflebud Pods, Golden Honey",
+   "liked": "Any Fruit",
+   "method": "Patience: Wait until they are ready to come out of being rolled up. You can also drop food, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Orchid Sunbird",
+   "species": "Orchid Sunbird",
+   "location": "Sunlit Plateau",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Pink and Purple Flowers",
+   "liked": "All Other Flowers",
+   "method": "Sunbirds play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Patterned Skunk",
+   "species": "Skunks",
+   "location": "Glamour Gulch – Haute Plateau",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440,
+      "note": "rain or heavy clouds only"
+     }
+    ]
+   ],
+   "favorite": "Button Mushroom, Pincushion Peach",
+   "liked": "Cheese, Egg, Fruit, Vegetables",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Peach Pegasus",
+   "species": "Pegasi",
+   "location": "Mythopia – Mount Olympus",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ],
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ],
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ],
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ],
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ],
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ],
+    [
+     {
+      "text": "6 AM to 2 PM",
+      "from": 360,
+      "to": 840
+     }
+    ]
+   ],
+   "favorite": "5-Star Vegetable-Based Meals, 4-Star Vegetable-Based Meals",
+   "liked": "3-Star or lower Vegetable-Based Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Pink Crocodile",
+   "species": "Crocodiles",
+   "location": "Glade of Trust",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Lobster",
+   "liked": "Fish and Seafood, from Glade of Trust",
+   "method": "Red Light, Green Light: Stop when they have their heads up. Go when they have their heads down. Repeat until they lay on their bellies. Approach them carefully to start the game."
+  },
+  {
+   "name": "Pink Pegasus",
+   "species": "Pegasi",
+   "location": "Mythopia – The Elysian Fields",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Vegetable-Based Meals, 4-Star Vegetable-Based Meals",
+   "liked": "3-Star or lower Vegetable-Based Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Pink Spotted Cobra",
+   "species": "Cobras",
+   "location": "Glittering Dunes – The Oasis",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Egg",
+   "liked": "Dairy and Oil",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Pink Sweet Bee",
+   "species": "Bees",
+   "location": "Pixie Acres – Pixie Flats",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Honey Coral",
+   "liked": "Any Flowers",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Purple Baby Dragon",
+   "species": "Baby Dragons",
+   "location": "Everafter – The Beanstalk Marshes",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Pure Ice, Shiny Pure Ice, Magma, Shiny Magma",
+   "liked": "Gems",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Purple Owl",
+   "species": "Owls",
+   "location": "The Bind",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 9 AM",
+      "from": 0,
+      "to": 540
+     }
+    ]
+   ],
+   "favorite": "Barley",
+   "liked": "Grains",
+   "method": "Owls play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Purple Sea Turtle",
+   "species": "Sea Turtles",
+   "location": "Dazzle Beach",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Seaweed",
+   "liked": "Seafood",
+   "method": "Patience: Wait until they are ready to come out of their shells. You can also drop food, like seaweed, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Raspberry Sherbet Meringuin",
+   "species": "Meringuins",
+   "location": "Candy Cove",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Candy Pebbles",
+   "liked": "Any Fish",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Red and Beige Monkey",
+   "species": "Monkeys",
+   "location": "Ancient's Landing – The Overlook",
+   "realm": "Eternity",
+   "schedule": [
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Dessert type Meals",
+   "liked": "3-Star or higher Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Red and White Striped Capybara",
+   "species": "Capybaras",
+   "location": "Wild Tangle – The Lagoon",
+   "realm": "Eternity",
+   "schedule": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Cabbage",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Capybaras play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Red Baby Dragon",
+   "species": "Baby Dragons",
+   "location": "Everafter – Teapot Falls",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pure Ice, Shiny Pure Ice, Magma, Shiny Magma",
+   "liked": "Gems",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Red Crocodile",
+   "species": "Crocodiles",
+   "location": "Glade of Trust",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Lobster",
+   "liked": "Fish and Seafood, from Glade of Trust",
+   "method": "Red Light, Green Light: Stop when they have their heads up. Go when they have their heads down. Repeat until they lay on their bellies. Approach them carefully to start the game."
+  },
+  {
+   "name": "Red Fox",
+   "species": "Foxes",
+   "location": "Frosted Heights",
+   "realm": "Main",
+   "schedule": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "White Sturgeon",
+   "liked": "Fish and Seafood, from Frosted Heights",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Red Raccoon",
+   "species": "Raccoons",
+   "location": "Forest of Valor",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Blueberry",
+   "liked": "Gooseberry, Raspberry, Strawberry",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Red Raven",
+   "species": "Ravens",
+   "location": "Forgotten Lands",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "5-Star Meals",
+   "liked": "3-Star Meals, 4-Star Meals",
+   "method": "Patience: Wait until they have finished circling your head."
+  },
+  {
+   "name": "Red Squirrel",
+   "species": "Squirrels",
+   "location": "Plaza",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Peanut",
+   "liked": "Fruit foraged from Bushes and Trees",
+   "method": "Squirrels play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Red Sunbird",
+   "species": "Red Sunbird",
+   "location": "Sunlit Plateau",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Blue and Red Flowers",
+   "liked": "All Other Flowers",
+   "method": "Sunbirds play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Rose Quartz Axolotl",
+   "species": "Axolotls",
+   "location": "Kingdom of Oublié",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pink Coral",
+   "liked": "Any Seafood",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Salted Licorice Meringuin",
+   "species": "Meringuins",
+   "location": "Candy Cove",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Candy Pebbles",
+   "liked": "Any Fish",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Sea Toucan",
+   "species": "Toucans",
+   "location": "Shipwreck Shores",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Lychee",
+   "liked": "Any Fruit",
+   "method": "Toucans play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Shade Toucan",
+   "species": "Toucans",
+   "location": "Shipwreck Shores",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Lychee",
+   "liked": "Any Fruit",
+   "method": "Toucans play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Skunk",
+   "species": "Skunks",
+   "location": "Glamour Gulch – Runway River",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Button Mushroom, Pincushion Peach",
+   "liked": "Cheese, Egg, Fruit, Vegetables",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Sun Toucan",
+   "species": "Toucans",
+   "location": "Shipwreck Shores",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ]
+   ],
+   "favorite": "Lychee",
+   "liked": "Any Fruit",
+   "method": "Toucans play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Sweet Bee",
+   "species": "Bees",
+   "location": "Pixie Acres – Sundae Shores",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "7 AM to 8 PM",
+      "from": 420,
+      "to": 1200
+     }
+    ]
+   ],
+   "favorite": "Honey Coral",
+   "liked": "Any Flowers",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Teal Baby Dragon",
+   "species": "Baby Dragons",
+   "location": "Everafter – The Wild Woods",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pure Ice, Shiny Pure Ice, Magma, Shiny Magma",
+   "liked": "Gems",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Toon Capybara",
+   "species": "Capybaras",
+   "location": "Wild Tangle – The Grove",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Cabbage",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Capybaras play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "Toon Cobra",
+   "species": "Cobras",
+   "location": "Glittering Dunes – The Wastes",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Egg",
+   "liked": "Dairy and Oil",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Toon Monkey",
+   "species": "Monkeys",
+   "location": "Ancient's Landing – The Docks",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Dessert type Meals",
+   "liked": "3-Star or higher Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Tourmaline Axolotl",
+   "species": "Axolotls",
+   "location": "Kingdom of Oublié",
+   "realm": "Sea",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pink Coral",
+   "liked": "Any Seafood",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "True North Goose",
+   "species": "Geese",
+   "location": "Wishing Alps – Ranch Highlands",
+   "realm": "Wishblossom",
+   "schedule": [
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Red Currants",
+   "liked": "Blueberry, Gooseberry, Raspberry, Strawberry",
+   "method": "Patience: Wait until they aren't shy."
+  },
+  {
+   "name": "Turquoise Sunbird",
+   "species": "Turquoise Sunbird",
+   "location": "Sunlit Plateau",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Green and Pink Flowers",
+   "liked": "All Other Flowers",
+   "method": "Sunbirds play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "White Crocodile",
+   "species": "Crocodiles",
+   "location": "Glade of Trust",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "favorite": "Lobster",
+   "liked": "Fish and Seafood, from Glade of Trust",
+   "method": "Red Light, Green Light: Stop when they have their heads up. Go when they have their heads down. Repeat until they lay on their bellies. Approach them carefully to start the game."
+  },
+  {
+   "name": "White Fox",
+   "species": "Foxes",
+   "location": "Frosted Heights",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "White Sturgeon",
+   "liked": "Fish and Seafood, from Frosted Heights",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "White Owl",
+   "species": "Owls",
+   "location": "The Bind",
+   "realm": "Storybook",
+   "schedule": [
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ],
+    [
+     {
+      "text": "3 PM to 8 PM",
+      "from": 900,
+      "to": 1200
+     }
+    ]
+   ],
+   "favorite": "Barley",
+   "liked": "Grains",
+   "method": "Owls play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "White Rabbit",
+   "species": "Rabbits",
+   "location": "Peaceful Meadow",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Carrot",
+   "liked": "Grains, Spices & Herbs, Vegetables, Fruit grown from seeds, i.e. Melon, Cosmic Figs, Grapes, Pineapple",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "White Raccoon",
+   "species": "Raccoons",
+   "location": "Forest of Valor",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 AM to 12 PM",
+      "from": 0,
+      "to": 720
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    []
+   ],
+   "favorite": "Blueberry",
+   "liked": "Gooseberry, Raspberry, Strawberry",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "White Raven",
+   "species": "Ravens",
+   "location": "Forgotten Lands",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Meals",
+   "liked": "3-Star Meals, 4-Star Meals",
+   "method": "Patience: Wait until they have finished circling your head."
+  },
+  {
+   "name": "White Sea Turtle",
+   "species": "Sea Turtles",
+   "location": "Dazzle Beach",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Seaweed",
+   "liked": "Seafood",
+   "method": "Patience: Wait until they are ready to come out of their shells. You can also drop food, like seaweed, in front of them and they will come out immediately."
+  },
+  {
+   "name": "White Skunk",
+   "species": "Skunks",
+   "location": "Glamour Gulch – Modish Marsh",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Button Mushroom, Pincushion Peach",
+   "liked": "Cheese, Egg, Fruit, Vegetables",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "White Squirrel",
+   "species": "Squirrels",
+   "location": "Plaza",
+   "realm": "Main",
+   "schedule": [
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "favorite": "Peanut",
+   "liked": "Fruit foraged from Bushes and Trees",
+   "method": "Squirrels play no games. Simply approach and be ready to feed them!"
+  },
+  {
+   "name": "White Sweet Bee",
+   "species": "Bees",
+   "location": "Pixie Acres – Hundred-Acre Fields",
+   "realm": "Wishblossom",
+   "schedule": [
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "8 PM to 12 AM",
+      "from": 1200,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Honey Coral",
+   "liked": "Any Flowers",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  },
+  {
+   "name": "Yellow and Purple Striped Cobra",
+   "species": "Cobras",
+   "location": "Glittering Dunes – The Borderlands",
+   "realm": "Eternity",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [],
+    [
+     {
+      "text": "All day",
+      "from": 0,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Egg",
+   "liked": "Dairy and Oil",
+   "method": "Red Light, Green Light: Watch their body language, and approach when they are relaxed. When they are alert, with their head up, remain still - otherwise, the Critter will move to a new location."
+  },
+  {
+   "name": "Yellow Hedgehog",
+   "species": "Hedgehogs",
+   "location": "Braveheart Grove",
+   "realm": "Honeyglow",
+   "schedule": [
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "12 PM to 12 AM",
+      "from": 720,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "Pufflebud Pods, Golden Honey",
+   "liked": "Any Fruit",
+   "method": "Patience: Wait until they are ready to come out of being rolled up. You can also drop food, in front of them and they will come out immediately."
+  },
+  {
+   "name": "Yellow Pegasus",
+   "species": "Pegasi",
+   "location": "Mythopia – The Statue's Shadow",
+   "realm": "Storybook",
+   "schedule": [
+    [],
+    [],
+    [
+     {
+      "text": "6 PM to 12 AM",
+      "from": 1080,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 12 AM",
+      "from": 1080,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 12 AM",
+      "from": 1080,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 12 AM",
+      "from": 1080,
+      "to": 1440
+     }
+    ],
+    [
+     {
+      "text": "6 PM to 12 AM",
+      "from": 1080,
+      "to": 1440
+     }
+    ]
+   ],
+   "favorite": "5-Star Vegetable-Based Meals, 4-Star Vegetable-Based Meals",
+   "liked": "3-Star or lower Vegetable-Based Meals",
+   "method": "Tag: When you have caught their attention, chase after them until they stop."
+  }
+ ]
+}

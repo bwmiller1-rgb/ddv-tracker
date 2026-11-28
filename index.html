@@ -177,6 +177,27 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .colItem.on{background:var(--doneBg);border-color:var(--done)}
 .colItem .check{width:38px;height:38px}
 .colItem b{font-size:1.02rem}
+/* Critters tab: here now = green and bold, later today = normal, not here today = faded */
+.critList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.crit{background:var(--card);color:var(--cardText);border-radius:14px;padding:10px 12px;border:3px solid transparent;display:flex;flex-direction:column;gap:5px}
+.crit.here{border-color:var(--done);box-shadow:0 0 0 2px rgba(46,158,106,.25)}
+.crit.away{opacity:.6}
+.crit.unlocked .critName::after{content:' 🏅'}
+.critHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.critName{font-size:1.08rem;font-weight:700}
+.critStatus{font-size:.9rem;font-weight:600;color:var(--cardMuted)}
+.crit.here .critStatus{color:var(--done);font-weight:800}
+.days{display:flex;gap:4px}
+.days span{flex:1;text-align:center;font-size:.75rem;font-weight:700;padding:3px 0;border-radius:6px;background:rgba(0,0,0,.06);color:var(--cardMuted)}
+.days span.on{background:var(--done);color:#fff}
+.days span.today{outline:2px solid var(--cardText)}
+.critRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.critRow .toggle{width:auto;padding:8px 12px;font-size:.95rem}
+.critRow label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem}
+.critRow input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--done)}
+.critRow select{padding:6px 8px}
+.critCount{display:flex;align-items:center;gap:4px;font-weight:600;font-size:.95rem}
+.critCount .step{width:34px;height:34px;font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -208,6 +229,7 @@ details .row{flex-wrap:wrap;margin-top:10px}
 <nav class="tabs">
   <button class="tab" data-tab="daily">📅 Daily</button>
   <button class="tab" data-tab="collection">📦 Collection</button>
+  <button class="tab" data-tab="critters">🐾 Critters</button>
 </nav>
 
 <div class="view" id="dailyView">
@@ -272,6 +294,22 @@ details .row{flex-wrap:wrap;margin-top:10px}
 <div class="colList" id="colList"></div>
 </div>
 
+<div class="view" id="critterView">
+<h2>Critter companions</h2>
+<div class="colTotal" id="critTotal"></div>
+<div class="colFilters">
+  <label>Region <select id="critRegion"></select></label>
+  <label>Critter <select id="critSpecies"></select></label>
+  <label>Find <input id="critFind" placeholder="Name or food" autocomplete="off"></label>
+  <label><input type="checkbox" id="critHereOnly"> Here now only</label>
+  <label><input type="checkbox" id="critHideUnlocked"> Hide unlocked</label>
+  <button id="critClear" class="clearBtn">✕ Clear</button>
+</div>
+<div class="colCount" id="critCount"></div>
+<div class="critList" id="critList"></div>
+<p class="credit">Feed each critter its favorite (❤️) or a liked (👍) food once a day: that day's first feeding counts toward unlocking it as a companion (most need 2–4 days), and the check clears at midnight. Unlocked companions gain friendship levels 1–5 while they follow you. Times are your iPad's local time.</p>
+</div>
+
 <details>
   <summary>Settings &amp; backup</summary>
   <div class="row">
@@ -320,6 +358,8 @@ function upgrade() {
   state.tab = state.tab || 'daily';
   state.collection = state.collection || {};   // item name (lower case) → true once collected; never reset
   state.colFilter = { region: 'all', type: 'all', hide: false, ...state.colFilter };
+  state.critters = state.critters || {};   // critter name -> { fed (today), feedings, unlocked, level }
+  state.critFilter = { region: 'all', species: 'all', hereOnly: false, hideUnlocked: false, ...state.critFilter };
   state.villagers.forEach(v => {
     if (!Array.isArray(v.gifts)) {
       v.gifts = [0, 1, 2].map(() => ({ item: '', done: false }));
@@ -662,7 +702,9 @@ ${giftSlotsHtml(v)}
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === state.tab));
   document.getElementById('dailyView').classList.toggle('hidden', state.tab !== 'daily');
   document.getElementById('collectionView').classList.toggle('hidden', state.tab !== 'collection');
+  document.getElementById('critterView').classList.toggle('hidden', state.tab !== 'critters');
   renderCollection();
+  renderCritters();
   document.querySelectorAll('.item textarea').forEach(autoGrow);
   document.getElementById('lastReset').textContent =
     state.lastReset ? `Last reset: ${new Date(state.lastReset).toLocaleString()}` : '';
@@ -860,6 +902,132 @@ document.getElementById('colList').onclick = e => {
   if (state.collection[k]) delete state.collection[k]; else state.collection[k] = true;
   save(); renderCollection();
 };
+// Critters tab: data from critters.json (built from the wiki), progress in state.critters
+let CRITTERS = [];
+const DAY_ABBR = ['Su', 'M', 'Tu', 'W', 'Th', 'F', 'Sa'];
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const CRIT_DEFAULT = { fed: false, feedings: 0, unlocked: false, level: 0 };
+const critState = name => state.critters[name] || CRIT_DEFAULT;   // read only; critEntry creates the saved entry
+const critEntry = name => state.critters[name] || (state.critters[name] = { ...CRIT_DEFAULT });
+const clock = m => m === 1440 ? 'midnight' : m === 720 ? 'noon' : `${(Math.floor(m / 60) % 12) || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'AM' : 'PM'}`;
+const windowText = w => w.from === 0 && w.to === 1440 ? 'all day' : `${clock(w.from)} – ${clock(w.to)}`;
+// Where a critter is right now: 'here' (until when), 'later' today, or 'away' (next day it shows up)
+function critterStatus(c, now = new Date()) {
+  const day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+  const today = c.schedule[day] || [];
+  const cur = today.find(w => mins >= w.from && mins < w.to);
+  const note = w => w.note ? ` (${w.note})` : '';
+  if (cur) return { kind: 'here', rank: 0, text: `🟢 Here now · ${cur.to === 1440 ? 'until midnight' : 'until ' + clock(cur.to)}${note(cur)}` };
+  const next = today.find(w => w.from > mins);
+  if (next) return { kind: 'later', rank: 1, text: `🕒 Later today · ${windowText(next)}${note(next)}` };
+  for (let i = 1; i <= 7; i++) {
+    const d = (day + i) % 7, w = (c.schedule[d] || [])[0];
+    if (w) return { kind: 'away', rank: 2, text: `Not here today · next ${i === 1 ? 'tomorrow' : DAY_NAMES[d]}, ${windowText(w)}` };
+  }
+  return { kind: 'away', rank: 3, text: 'No schedule on the wiki yet' };
+}
+// The daily feeding check clears at local midnight (the game's critter reset), separate from the tracker's reset time
+function critterMidnightReset() {
+  const today = new Date().toDateString();
+  if (state.critterDay === today) return;
+  Object.values(state.critters).forEach(s => { s.fed = false; });
+  state.critterDay = today;
+  save();
+}
+const critMatches = (c, f, q) =>
+  (f.region === 'all' || c.realm === f.region) && (f.species === 'all' || c.species === f.species) &&
+  (!q || [c.name, c.species, c.favorite, c.liked, c.location].join(' ').toLowerCase().includes(q));
+function renderCritters() {
+  if (!CRITTERS.length) { document.getElementById('critTotal').textContent = 'Critter list is loading…'; return; }
+  critterMidnightReset();
+  const f = state.critFilter, q = document.getElementById('critFind').value.trim().toLowerCase();
+  const all = CRITTERS.map(c => ({ c, st: critterStatus(c), s: critState(c.name) }));
+  const here = all.filter(x => x.st.kind === 'here');
+  const unlocked = all.filter(x => x.s.unlocked).length;
+  document.getElementById('critTotal').textContent =
+    `🟢 ${here.length} here now · 🍽️ ${here.filter(x => x.s.fed).length} of them fed today · 🏅 ${unlocked} / ${all.length} unlocked`;
+  const shown = all.filter(x => critMatches(x.c, f, q) && !(f.hereOnly && x.st.kind !== 'here') && !(f.hideUnlocked && x.s.unlocked))
+    .sort((a, b) => a.st.rank - b.st.rank || a.c.name.localeCompare(b.c.name));
+  document.getElementById('critCount').textContent = `Showing ${shown.length} critter${shown.length === 1 ? '' : 's'}`;
+  const day = new Date().getDay();
+  document.getElementById('critList').innerHTML = shown.map(({ c, st, s }) => `
+    <div class="crit ${st.kind} ${s.unlocked ? 'unlocked' : ''}" data-critter="${esc(c.name)}">
+      <div class="critHead"><span class="critName">${esc(c.name)}</span> <span class="meta">${esc(c.species)}</span></div>
+      <div class="critStatus">${esc(st.text)}</div>
+      <div class="meta">📍 ${esc(c.realm ? c.realm + ' – ' : '')}${esc(c.location)}</div>
+      <div class="days">${c.schedule.map((w, i) =>
+        `<span class="${w.length ? 'on' : ''} ${i === day ? 'today' : ''}" title="${esc(DAY_NAMES[i] + ': ' + (w.map(windowText).join(', ') || 'not here'))}">${DAY_ABBR[i]}</span>`).join('')}</div>
+      ${c.favorite ? `<div>❤️ <b>${esc(c.favorite)}</b></div>` : ''}
+      ${c.liked ? `<div class="meta">👍 ${esc(c.liked)}</div>` : ''}
+      ${c.method ? `<div class="meta">🎯 ${esc(c.method)}</div>` : ''}
+      <div class="critRow">
+        <button class="toggle ${s.fed ? 'on' : ''}" data-crit-act="fed">${s.fed ? '✅ Fed today' : '🍽️ Fed today'}</button>
+        <span class="critCount">Days fed
+          <button class="step" data-crit-act="dec" aria-label="One less" ${s.feedings ? '' : 'disabled'}>−</button>${s.feedings}
+          <button class="step" data-crit-act="inc" aria-label="One more">+</button></span>
+      </div>
+      <div class="critRow">
+        <label><input type="checkbox" data-crit-act="unlocked" ${s.unlocked ? 'checked' : ''}> Unlocked</label>
+        ${s.unlocked ? `<label>Level <select data-crit-act="level">${[0, 1, 2, 3, 4, 5].map(n =>
+          `<option ${s.level === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${s.level === 5 ? '<span class="maxBadge">⭐ MAX</span>' : ''}` : ''}
+      </div>
+    </div>`).join('') || `<p class="empty">No critters match the filter.</p>`;
+}
+function fillCritFilters() {
+  const realms = [...new Set(CRITTERS.map(c => c.realm).filter(Boolean))];
+  const order = ['Main', 'Eternity', 'Storybook', 'Honeyglow', 'Wishblossom', 'Sea'];
+  realms.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  document.getElementById('critRegion').innerHTML = '<option value="all">All regions</option>' + realms.map(r => `<option>${esc(r)}</option>`).join('');
+  document.getElementById('critSpecies').innerHTML = '<option value="all">All critters</option>' +
+    [...new Set(CRITTERS.map(c => c.species))].sort().map(n => `<option>${esc(n)}</option>`).join('');
+  syncCritFilters();
+}
+function syncCritFilters() {
+  const f = state.critFilter;
+  document.getElementById('critRegion').value = f.region;
+  document.getElementById('critSpecies').value = f.species;
+  document.getElementById('critHereOnly').checked = f.hereOnly;
+  document.getElementById('critHideUnlocked').checked = f.hideUnlocked;
+}
+fetch('critters.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  CRITTERS = d.critters || [];
+  fillCritFilters(); renderCritters();
+}).catch(() => {});
+const critFilterChanged = () => {
+  const f = state.critFilter;
+  f.region = document.getElementById('critRegion').value;
+  f.species = document.getElementById('critSpecies').value;
+  f.hereOnly = document.getElementById('critHereOnly').checked;
+  f.hideUnlocked = document.getElementById('critHideUnlocked').checked;
+  save(); renderCritters();
+};
+['critRegion', 'critSpecies', 'critHereOnly', 'critHideUnlocked'].forEach(id => document.getElementById(id).onchange = critFilterChanged);
+document.getElementById('critFind').oninput = renderCritters;
+document.getElementById('critClear').onclick = () => {
+  document.getElementById('critFind').value = '';
+  state.critFilter = { region: 'all', species: 'all', hereOnly: false, hideUnlocked: false }; syncCritFilters(); save(); renderCritters();
+};
+const critList = document.getElementById('critList');
+critList.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-crit-act]'); if (!btn) return;
+  const s = critEntry(btn.closest('[data-critter]').dataset.critter);
+  const act = btn.dataset.critAct;
+  // Marking today's feeding also counts it as one day fed; undoing it takes that day back off
+  if (act === 'fed') { s.fed = !s.fed; s.feedings = Math.max(0, s.feedings + (s.fed ? 1 : -1)); }
+  if (act === 'inc') s.feedings++;
+  if (act === 'dec') s.feedings = Math.max(0, s.feedings - 1);
+  save(); renderCritters();
+});
+critList.addEventListener('change', e => {
+  const act = e.target.dataset.critAct; if (!act) return;
+  const s = critEntry(e.target.closest('[data-critter]').dataset.critter);
+  if (act === 'unlocked') s.unlocked = e.target.checked;
+  if (act === 'level') s.level = Number(e.target.value);
+  save(); renderCritters();
+});
+// Keep "here now" current while the Critters tab is open
+setInterval(() => { if (state.tab === 'critters') renderCritters(); }, 60000);
+
 // Home-screen apps have no browser reload button; this reloads and skips the cached copy so updates show up
 document.getElementById('refreshBtn').onclick = () => { save(); location.replace(location.pathname + '?r=' + Date.now()); };
 const completedLast = document.getElementById('completedLast');
@@ -880,7 +1048,7 @@ function restoreBackup(text) {
     if (!confirm(`Replace everything on this device with the backup${when}?`)) return;
     delete data.savedAt;
     state = data; upgrade(); save();
-    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters();
+    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters();
     checkReset(); render();
     alert('Restored!');
   } catch { alert("That doesn't look like a valid backup."); }
