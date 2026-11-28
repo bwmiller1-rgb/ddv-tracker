@@ -198,6 +198,25 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .critRow select{padding:6px 8px}
 .critCount{display:flex;align-items:center;gap:4px;font-weight:600;font-size:.95rem}
 .critCount .step{width:34px;height:34px;font-size:1.1rem}
+/* Grand Exhibition tab: one card per room, its three displays side by side */
+.exRoom{background:var(--card);color:var(--cardText);border-radius:16px;padding:12px;margin-bottom:12px;border:3px solid transparent}
+.exRoom.done{border-color:var(--done)}
+.exRoomHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.exRoomHead b{font-size:1.15rem}
+.exDisplays{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.exDisplay{background:rgba(0,0,0,.05);border-radius:12px;padding:8px 10px;border:2px solid transparent}
+.exDisplay.done{background:var(--doneBg);border-color:var(--done)}
+.exDisplay h3{margin:0 0 4px;font-size:1.02rem}
+.exStage{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--cardMuted);margin:8px 0 2px}
+.exStage.locked::after{content:' · opens after Stage 1';text-transform:none;font-weight:600;letter-spacing:0}
+.exItem{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.exItem input{flex:none;width:24px;height:24px;padding:0;margin:0;accent-color:var(--done)}
+.exItem.on > span > b{text-decoration:line-through;opacity:.6}
+.exItem .meta{display:block;white-space:pre-line}
+.exReward{margin-top:6px;font-size:.9rem;font-weight:600}
+.exNeed{background:var(--card);color:var(--cardText);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.exNeed summary{font-weight:700;cursor:pointer}
+.exNeed p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -230,6 +249,7 @@ details .row{flex-wrap:wrap;margin-top:10px}
   <button class="tab" data-tab="daily">📅 Daily</button>
   <button class="tab" data-tab="collection">📦 Collection</button>
   <button class="tab" data-tab="critters">🐾 Critters</button>
+  <button class="tab" data-tab="exhibit">🏛️ Exhibition</button>
 </nav>
 
 <div class="view" id="dailyView">
@@ -310,6 +330,21 @@ details .row{flex-wrap:wrap;margin-top:10px}
 <p class="credit">Feed each critter its favorite (❤️) or a liked (👍) food once a day: that day's first feeding counts toward unlocking it as a companion (most need 2–4 days), and the check clears at midnight. Unlocked companions gain friendship levels 1–5 while they follow you. Times are your iPad's local time.</p>
 </div>
 
+<div class="view" id="exhibitView">
+<h2>Olaf's Grand Exhibition</h2>
+<div class="colTotal" id="exTotal"></div>
+<div class="bar"><span id="exBar"></span></div>
+<div class="regionChips" id="exChips"></div>
+<div class="colFilters">
+  <label>Find <input id="exFind" placeholder="Item, fish or critter" autocomplete="off"></label>
+  <label><input type="checkbox" id="exHide"> Hide placed</label>
+  <button id="exClear" class="clearBtn">✕ Clear</button>
+</div>
+<details class="exNeed" id="exNeed"></details>
+<div id="exRooms"></div>
+<p class="credit">How it works: after you unlock Olaf, his quest "Olaf's Grand Exhibition" opens the museum, and its rooms open two at a time through letters in your mail. Each room has three displays. Place the Stage 1 items (gems, flowers or food) to open Stage 2: fish for the Aquarium, critter companions for the Habitat, and scenes you build from materials for the Diorama. Finishing a display gives you a furniture reward, finishing all three gives the room's reward, and finishing all eight rooms gives the final rewards. Check things off here as you place them.</p>
+</div>
+
 <details>
   <summary>Settings &amp; backup</summary>
   <div class="row">
@@ -360,6 +395,8 @@ function upgrade() {
   state.colFilter = { region: 'all', type: 'all', hide: false, ...state.colFilter };
   state.critters = state.critters || {};   // critter name -> { fed (today), feedings, unlocked, level }
   state.critFilter = { region: 'all', species: 'all', hereOnly: false, hideUnlocked: false, ...state.critFilter };
+  state.exhibit = state.exhibit || {};   // "room|display|stage|item" -> true once placed; never reset
+  state.exFilter = { room: 'all', hide: false, ...state.exFilter };
   state.villagers.forEach(v => {
     if (!Array.isArray(v.gifts)) {
       v.gifts = [0, 1, 2].map(() => ({ item: '', done: false }));
@@ -703,8 +740,10 @@ ${giftSlotsHtml(v)}
   document.getElementById('dailyView').classList.toggle('hidden', state.tab !== 'daily');
   document.getElementById('collectionView').classList.toggle('hidden', state.tab !== 'collection');
   document.getElementById('critterView').classList.toggle('hidden', state.tab !== 'critters');
+  document.getElementById('exhibitView').classList.toggle('hidden', state.tab !== 'exhibit');
   renderCollection();
   renderCritters();
+  renderExhibit();
   document.querySelectorAll('.item textarea').forEach(autoGrow);
   document.getElementById('lastReset').textContent =
     state.lastReset ? `Last reset: ${new Date(state.lastReset).toLocaleString()}` : '';
@@ -991,7 +1030,7 @@ function syncCritFilters() {
 }
 fetch('critters.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   CRITTERS = d.critters || [];
-  fillCritFilters(); renderCritters();
+  fillCritFilters(); renderCritters(); renderExhibit();
 }).catch(() => {});
 const critFilterChanged = () => {
   const f = state.critFilter;
@@ -1028,6 +1067,106 @@ critList.addEventListener('change', e => {
 // Keep "here now" current while the Critters tab is open
 setInterval(() => { if (state.tab === 'critters') renderCritters(); }, 60000);
 
+// Grand Exhibition tab: rooms from exhibition.json (built from the wiki), placed items in state.exhibit
+let EXHIBIT = null;
+const exKey = (room, d, stage, name) => [room.name, d.title, stage, name].join('|');
+// Every placeable thing in a display: Stage 1 items, then Stage 2 fish/critters or diorama scenes
+const exTasks = (room, d) => [
+  ...d.stage1.items.map(name => ({ key: exKey(room, d, 1, name), stage: 1, name })),
+  ...(d.stage2.dioramas || d.stage2.items.map(name => ({ title: name }))).map(x =>
+    ({ key: exKey(room, d, 2, x.title), stage: 2, name: x.title, materials: x.materials })),
+];
+const exPlaced = t => !!state.exhibit[t.key];
+const exRoomTasks = room => room.displays.flatMap(d => exTasks(room, d));
+const allPlaced = ts => ts.length > 0 && ts.every(exPlaced);
+function exItemNote(t, d) {
+  if (t.materials) return '🔨 ' + t.materials.map(m => `${m.name} ×${m.qty}`).join(' · ');
+  if (t.stage === 2 && d.title === 'Habitat') {
+    const c = CRITTERS.find(c => c.name === t.name);
+    if (!c) return '';
+    const s = critState(c.name);
+    return (s.unlocked ? '🏅 Unlocked companion' : `🔒 Not unlocked yet · ${s.feedings} day${s.feedings === 1 ? '' : 's'} fed`) + '\n' + critterStatus(c).text;
+  }
+  return whereText(findItemInfo(t.name));
+}
+function renderExhibit() {
+  if (!EXHIBIT) { document.getElementById('exTotal').textContent = 'Exhibition list is loading…'; return; }
+  const f = state.exFilter, q = document.getElementById('exFind').value.trim().toLowerCase();
+  const rooms = EXHIBIT.rooms;
+  const tasks = rooms.flatMap(exRoomTasks), placed = tasks.filter(exPlaced).length;
+  const roomsDone = rooms.filter(r => allPlaced(exRoomTasks(r))).length;
+  const total = document.getElementById('exTotal');
+  total.textContent = `🏛️ ${roomsDone} / ${rooms.length} rooms complete · ${placed} / ${tasks.length} placed${roomsDone === rooms.length ? ' 🎉' : ''}`;
+  total.classList.toggle('allDone', roomsDone === rooms.length);
+  document.getElementById('exBar').style.width = Math.round(placed / tasks.length * 100) + '%';
+  document.getElementById('exChips').innerHTML = `<button class="chip ${f.room === 'all' ? 'on' : ''}" data-ex-room="all">All rooms</button>` +
+    rooms.map(r => {
+      const ts = exRoomTasks(r);
+      return `<button class="chip ${f.room === r.name ? 'on' : ''} ${allPlaced(ts) ? 'full' : ''}" data-ex-room="${esc(r.name)}">${esc(r.name)} ${ts.filter(exPlaced).length}/${ts.length}</button>`;
+    }).join('');
+  const shownRooms = rooms.filter(r => f.room === 'all' || r.name === f.room);
+  // Shopping list: everything still to place in the rooms shown (diorama materials added up)
+  const need = new Map(), critters = [];
+  shownRooms.forEach(r => r.displays.forEach(d => exTasks(r, d).filter(t => !exPlaced(t)).forEach(t => {
+    if (t.materials) t.materials.forEach(m => need.set(m.name, (need.get(m.name) || 0) + m.qty));
+    else if (t.stage === 2 && d.title === 'Habitat') critters.push(t.name);
+    else need.set(t.name, (need.get(t.name) || 0) + 1);
+  })));
+  const needEl = document.getElementById('exNeed'), wasOpen = needEl.open;
+  needEl.innerHTML = `<summary>🧺 Still needed${f.room === 'all' ? '' : ' for ' + esc(f.room)} (${need.size + critters.length})</summary>` +
+    (need.size || critters.length ? `<p>${[...need].sort((a, b) => a[0].localeCompare(b[0])).map(([n, c]) => `${esc(n)}${c > 1 ? ' ×' + c : ''}`).join(' · ')}</p>` +
+      (critters.length ? `<p>🐾 Critter companions: ${critters.map(esc).join(' · ')}</p>` : '') : '<p>Nothing — all placed! 🎉</p>');
+  needEl.open = wasOpen;
+  const matches = (t, d) => !q || [t.name, d.title, ...(t.materials || []).map(m => m.name)].join(' ').toLowerCase().includes(q);
+  const html = shownRooms.map(r => {
+    const rts = exRoomTasks(r), rDone = allPlaced(rts);
+    const displays = r.displays.map(d => {
+      const ts = exTasks(r, d), dDone = allPlaced(ts);
+      const s1Done = allPlaced(ts.filter(t => t.stage === 1));
+      const list = ts.filter(t => matches(t, d) && !(f.hide && exPlaced(t)));
+      if (q && !list.length) return '';
+      const row = t => `<label class="exItem ${exPlaced(t) ? 'on' : ''}"><input type="checkbox" data-ex="${esc(t.key)}" ${exPlaced(t) ? 'checked' : ''}>
+        <span><b>${esc(t.name)}</b><span class="meta">${esc(exItemNote(t, d))}</span></span></label>`;
+      const stage = (n, label) => {
+        const items = list.filter(t => t.stage === n);
+        return items.length ? `<div class="exStage ${n === 2 && !s1Done ? 'locked' : ''}">Stage ${n} · ${esc(label)}</div>${items.map(row).join('')}` : '';
+      };
+      return `<div class="exDisplay ${dDone ? 'done' : ''}">
+        <h3>${dDone ? '✅ ' : ''}${esc(d.title)} <span class="meta">${ts.filter(exPlaced).length}/${ts.length}</span></h3>
+        ${stage(1, d.stage1.label)}${stage(2, d.stage2.label)}
+        ${d.rewards.length ? `<div class="exReward">🎁 ${d.rewards.map(esc).join(', ')}</div>` : ''}
+      </div>`;
+    }).join('');
+    if (q && !displays) return '';
+    return `<div class="exRoom ${rDone ? 'done' : ''}">
+      <div class="exRoomHead"><b>${rDone ? '✅ ' : ''}${esc(r.name)}</b><span class="meta">${rts.filter(exPlaced).length}/${rts.length} placed</span>
+        <span class="meta">🎁 Room reward: <b>${esc(r.reward)}</b></span></div>
+      <div class="exDisplays">${displays}</div>
+    </div>`;
+  }).join('');
+  const final = EXHIBIT.completion.length ? `<div class="exRoom ${roomsDone === rooms.length ? 'done' : ''}"><div class="exRoomHead">
+    <b>${roomsDone === rooms.length ? '✅ ' : '🏆 '}All ${rooms.length} rooms complete</b><span class="meta">🎁 ${EXHIBIT.completion.map(esc).join(', ')}</span></div></div>` : '';
+  document.getElementById('exRooms').innerHTML = (html || '<p class="empty">Nothing matches the filter.</p>') + (f.room === 'all' && !q ? final : '');
+}
+fetch('exhibition.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  EXHIBIT = d; document.getElementById('exHide').checked = state.exFilter.hide; renderExhibit();
+}).catch(() => {});
+document.getElementById('exChips').onclick = e => {
+  const b = e.target.closest('[data-ex-room]'); if (!b) return;
+  state.exFilter.room = b.dataset.exRoom; save(); renderExhibit();
+};
+document.getElementById('exRooms').addEventListener('change', e => {
+  const k = e.target.dataset.ex; if (!k) return;
+  if (e.target.checked) state.exhibit[k] = true; else delete state.exhibit[k];
+  save(); renderExhibit();
+});
+document.getElementById('exFind').oninput = renderExhibit;
+document.getElementById('exHide').onchange = e => { state.exFilter.hide = e.target.checked; save(); renderExhibit(); };
+document.getElementById('exClear').onclick = () => {
+  document.getElementById('exFind').value = '';
+  state.exFilter = { room: 'all', hide: false }; document.getElementById('exHide').checked = false; save(); renderExhibit();
+};
+
 // Home-screen apps have no browser reload button; this reloads and skips the cached copy so updates show up
 document.getElementById('refreshBtn').onclick = () => { save(); location.replace(location.pathname + '?r=' + Date.now()); };
 const completedLast = document.getElementById('completedLast');
@@ -1048,7 +1187,7 @@ function restoreBackup(text) {
     if (!confirm(`Replace everything on this device with the backup${when}?`)) return;
     delete data.savedAt;
     state = data; upgrade(); save();
-    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters();
+    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters(); document.getElementById('exHide').checked = state.exFilter.hide;
     checkReset(); render();
     alert('Restored!');
   } catch { alert("That doesn't look like a valid backup."); }

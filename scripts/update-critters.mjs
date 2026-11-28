@@ -2,9 +2,8 @@
 // Dreamlight Valley Wiki "Critters" page. One page request. Run by hand: node scripts/update-critters.mjs
 // Item data © Dreamlight Valley Wiki contributors, CC BY-NC-SA.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { wikitext, text, rows } from './wiki.mjs';
 
-const API = 'https://dreamlightvalleywiki.com/api.php';
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 // Notes the wiki attaches to some schedule cells
 const WEATHER = { raining: 'rain or heavy clouds only', clearsky: 'clear skies only' };
@@ -12,54 +11,19 @@ const WEATHER = { raining: 'rain or heavy clouds only', clearsky: 'clear skies o
 const REALMS = {
   Main: ['Plaza', 'Peaceful Meadow', 'Dazzle Beach', 'Forest of Valor', 'Glade of Trust', 'Sunlit Plateau',
     'Frosted Heights', 'Forgotten Lands'],
-  Eternity: ['Ancient\'s Landing', 'Glittering Dunes', 'Wild Tangle', 'The Docks', 'The Courtyard', 'The Overlook', 'Glittering Dunes', 'The Wastes', 'The Oasis',
-    'The Borderlands', 'Wild Tangle', 'Ancient\'s Landing'],
-  Storybook: ['Mythopia', 'Everafter', 'The Elysian Fields', 'The Fiery Plains', 'Everafter', 'The Wild Woods', 'Teapot Falls',
+  Eternity: ['Ancient\'s Landing', 'Glittering Dunes', 'Wild Tangle', 'The Docks', 'The Courtyard', 'The Overlook',
+    'The Wastes', 'The Oasis', 'The Borderlands'],
+  Storybook: ['Mythopia', 'Everafter', 'The Elysian Fields', 'The Fiery Plains', 'The Wild Woods', 'Teapot Falls',
     'The Fallen Fortress', 'The Beanstalk Marshes', 'The Bind'],
   Honeyglow: ['Braveheart Grove', 'Drowsybloom Acre', 'Gloommeadow', 'Nectar Apiary'],
-  Wishblossom: ['Wishing Alps', 'Pixie Acres', 'Glamour Gulch', 'Wishing Alps'],
+  Wishblossom: ['Wishing Alps', 'Pixie Acres', 'Glamour Gulch'],
   Sea: ['Shipwreck Shores', 'Candy Cove', 'Kingdom of Oublié'],
 };
 const realmOf = place => Object.keys(REALMS).find(r => REALMS[r].includes(place)) || '';
 
-const res = await fetch(API + '?' + new URLSearchParams({ action: 'parse', page: 'Critters', prop: 'wikitext', format: 'json' }),
-  { headers: { 'User-Agent': UA } });
-const raw = (await res.json()).parse.wikitext['*'];
+const raw = await wikitext('Critters');
 
-// Wiki markup -> plain text: "{{name|Lobster}}" -> "Lobster", "[[A|B]]" -> "B", drop images, refs, comments
-function text(s = '') {
-  let t = s.replace(/<!--[\s\S]*?-->/g, '').replace(/\{\{!\}\}/g, ' ').replace(/\{\{\s*color\|[^{}]*\}\}/gi, '').replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g, '')
-    .replace(/<br\s*\/?>/gi, ', ').replace(/\[\[File:[^\]]*\]\]/gi, '').replace(/<[^>]+>/g, '');
-  for (let k = 0; k < 4; k++)
-    t = t.replace(/\{\{\s*inlineIcon\s*\|([^{}|]*)(\|[^{}]*)?\}\}/gi, (_, a) => /iconOnly/i.test(_) ? '' : a.trim())
-         .replace(/\{\{\s*[^{}|]+\|([^{}|]*)(\|[^{}]*)?\}\}/g, (_, a) => a.trim())
-         .replace(/\{\{[^{}]*\}\}/g, '');
-  return t.replace(/\[\[:?(?:Category:)?([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[:?([^\]]+)\]\]/g, '$1')
-    .replace(/'''?/g, '').replace(/\*/g, '').replace(/\s+/g, ' ').replace(/(,\s*)+/g, ', ').replace(/^[\s,]+|[\s,]+$/g, '');
-}
 const section = (from, to) => raw.slice(raw.indexOf(from), raw.indexOf(to));
-// Table rows -> cells {attrs, content}, with rowspan cells copied into the rows they span
-function rows(tbl) {
-  const pending = [];
-  return tbl.replace(/<!--[\s\S]*?-->/g, '').split('\n|}')[0].split('\n|-').slice(1).map(r => {
-    const cells = r.split(/\n\|(?![}-])/).slice(1).flatMap(c => c.split('||')).map(c => {
-      const m = c.match(/^([^|{}[\]]*=[^|{}[\]]*)\|([\s\S]*)$/);
-      return m ? { attrs: m[1], content: m[2] } : { attrs: '', content: c };
-    });
-    const out = [];
-    let col = 0;
-    const fill = () => { while (pending[col]?.left > 0) { out[col] = pending[col].cell; pending[col].left--; col++; } };
-    for (const cell of cells) {
-      fill();
-      out[col] = cell;
-      const span = +(cell.attrs.match(/rowspan="?(\d+)/) || [])[1] || 1;
-      if (span > 1) pending[col] = { cell, left: span - 1 };
-      col++;
-    }
-    fill();
-    return out;
-  });
-}
 const sortKey = cell => (cell?.attrs.match(/data-sort-value="([^"]+)"/) || [])[1] || '';
 
 // Species: favorite / liked food and how to approach them
