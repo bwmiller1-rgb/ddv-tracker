@@ -178,7 +178,10 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .colItem .check{width:38px;height:38px}
 .colItem b{font-size:1.02rem}
 /* Critters tab: here now = green and bold, later today = normal, not here today = faded */
-.critList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.critGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-bottom:6px}
+.critGroup{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid rgba(255,255,255,.18)}
+.critGroup b{font-size:1.12rem;color:var(--accent)}
+.critGroup span{font-size:.9rem;color:var(--muted)}
 .crit{background:var(--card);color:var(--cardText);border-radius:14px;padding:10px 12px;border:3px solid transparent;display:flex;flex-direction:column;gap:5px}
 .crit.here{border-color:var(--done);box-shadow:0 0 0 2px rgba(46,158,106,.25)}
 .crit.away{opacity:.6}
@@ -973,8 +976,10 @@ function critterMidnightReset() {
   state.critterDay = today;
   save();
 }
+// Group for the list and filter: the wiki lists each Sunbird color as its own kind (different favorites), so they're grouped as "Sunbirds"
+const critGroupOf = c => c.species === c.name ? c.name.split(' ').pop() + 's' : c.species;
 const critMatches = (c, f, q) =>
-  (f.region === 'all' || c.realm === f.region) && (f.species === 'all' || c.species === f.species) &&
+  (f.region === 'all' || c.realm === f.region) && (f.species === 'all' || critGroupOf(c) === f.species) &&
   (!q || [c.name, c.species, c.favorite, c.liked, c.location].join(' ').toLowerCase().includes(q));
 function renderCritters() {
   if (!CRITTERS.length) { document.getElementById('critTotal').textContent = 'Critter list is loading…'; return; }
@@ -989,9 +994,12 @@ function renderCritters() {
     .sort((a, b) => a.st.rank - b.st.rank || a.c.name.localeCompare(b.c.name));
   document.getElementById('critCount').textContent = `Showing ${shown.length} critter${shown.length === 1 ? '' : 's'}`;
   const day = new Date().getDay();
-  document.getElementById('critList').innerHTML = shown.map(({ c, st, s }) => `
+  // Grouped by kind of critter (A–Z); within a group, here now first, then later today, then away
+  const groups = new Map();
+  shown.forEach(x => groups.set(critGroupOf(x.c), [...(groups.get(critGroupOf(x.c)) || []), x]));
+  const card = ({ c, st, s }) => `
     <div class="crit ${st.kind} ${s.unlocked ? 'unlocked' : ''}" data-critter="${esc(c.name)}">
-      <div class="critHead"><span class="critName">${esc(c.name)}</span> <span class="meta">${esc(c.species)}</span></div>
+      <div class="critHead"><span class="critName">${esc(c.name)}</span></div>
       <div class="critStatus">${esc(st.text)}</div>
       <div class="meta">📍 ${esc(c.realm ? c.realm + ' – ' : '')}${esc(c.location)}</div>
       <div class="days">${c.schedule.map((w, i) =>
@@ -1010,7 +1018,12 @@ function renderCritters() {
         ${s.unlocked ? `<label>Level <select data-crit-act="level">${[0, 1, 2, 3, 4, 5].map(n =>
           `<option ${s.level === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${s.level === 5 ? '<span class="maxBadge">⭐ MAX</span>' : ''}` : ''}
       </div>
-    </div>`).join('') || `<p class="empty">No critters match the filter.</p>`;
+    </div>`;
+  document.getElementById('critList').innerHTML = [...groups].sort((a, b) => a[0].localeCompare(b[0])).map(([sp, xs]) => {
+    const all1 = all.filter(x => critGroupOf(x.c) === sp), hereN = all1.filter(x => x.st.kind === 'here').length;
+    return `<div class="critGroup"><b>${esc(sp)}</b><span>🏅 ${all1.filter(x => x.s.unlocked).length} / ${all1.length} unlocked${hereN ? ` · 🟢 ${hereN} here now` : ''}</span></div>
+      <div class="critGrid">${xs.map(card).join('')}</div>`;
+  }).join('') || `<p class="empty">No critters match the filter.</p>`;
 }
 function fillCritFilters() {
   const realms = [...new Set(CRITTERS.map(c => c.realm).filter(Boolean))];
@@ -1018,13 +1031,15 @@ function fillCritFilters() {
   realms.sort((a, b) => order.indexOf(a) - order.indexOf(b));
   document.getElementById('critRegion').innerHTML = '<option value="all">All regions</option>' + realms.map(r => `<option>${esc(r)}</option>`).join('');
   document.getElementById('critSpecies').innerHTML = '<option value="all">All critters</option>' +
-    [...new Set(CRITTERS.map(c => c.species))].sort().map(n => `<option>${esc(n)}</option>`).join('');
+    [...new Set(CRITTERS.map(critGroupOf))].sort().map(n => `<option>${esc(n)}</option>`).join('');
   syncCritFilters();
 }
 function syncCritFilters() {
   const f = state.critFilter;
   document.getElementById('critRegion').value = f.region;
-  document.getElementById('critSpecies').value = f.species;
+  const sp = document.getElementById('critSpecies');
+  sp.value = f.species;
+  if (CRITTERS.length && sp.value !== f.species) { f.species = 'all'; sp.value = 'all'; }   // e.g. an old single-Sunbird filter
   document.getElementById('critHereOnly').checked = f.hereOnly;
   document.getElementById('critHideUnlocked').checked = f.hideUnlocked;
 }
