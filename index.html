@@ -113,7 +113,8 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .giftSlots{display:flex;flex-direction:column;gap:8px}
 .slot{display:flex;flex-direction:column;gap:2px}
 .slot .row input{flex:1;min-width:0}
-.slot .where{font-size:.85rem;color:var(--cardMuted);padding-left:50px}
+.slot .where{font-size:.85rem;color:var(--cardMuted);padding-left:50px;white-space:pre-line}
+.lookupItem .where{white-space:pre-line}
 .credit{font-size:.8rem}
 .secHead{display:flex;align-items:center;gap:8px;margin:22px 0 4px;padding:0;background:transparent;border:none;color:var(--accent);font-size:1.25rem;font-weight:700}
 .secHead .caret{display:inline-block;width:1em;transition:transform .15s}
@@ -400,7 +401,26 @@ const findItemInfo = name => itemIndex.get(String(name || '').trim().toLowerCase
 // "Main-Plaza, Forgotten Lands · Eternity-Glittering Dunes"
 const areasText = info => (info.areas || []).map(([realm, places]) => (realm ? realm + '-' : '') + places.join(', ')).join(' · ');
 // Meals show their recipe instead of a location: "🍳 Apple + Wheat + Butter · ★★★"
-const recipeText = info => '🍳 ' + info.recipe.join(' + ') + (info.stars ? ' · ' + '★'.repeat(info.stars) : '');
+// Recipe ingredients grouped by category, one line each:
+// "🍳 Recipe ★★★ \n Fruit: Apple \n Grains: Wheat \n Dairy and Oil: Butter"
+// A category name used as an ingredient ("Fish", "Sweets (Only Sugarcane or Agave)") means any item of that kind.
+const INGREDIENT_ALIASES = { meat: 'Protein' };
+function ingredientGroup(name) {
+  const info = findItemInfo(name);
+  if (info && info.type !== 'Meal') return [kindOf(info) || info.type, name];
+  const cat = INGREDIENT_ALIASES[name.toLowerCase()] ||
+    [...new Set(ITEMS.map(kindOf).filter(Boolean))].find(k => name.toLowerCase().startsWith(k.toLowerCase()));
+  return cat ? [cat, ('any ' + name.slice(cat.length).trim()).trim()] : ['Other', name];
+}
+const recipeText = info => {
+  const groups = new Map();
+  info.recipe.forEach(x => {
+    const [cat, label] = ingredientGroup(x);
+    groups.set(cat, [...(groups.get(cat) || []), label]);
+  });
+  return '🍳 Recipe' + (info.stars ? ' ' + '★'.repeat(info.stars) : '') +
+    [...groups].map(([cat, xs]) => `\n${cat}: ${xs.sort((a, b) => a.startsWith('any') - b.startsWith('any')).join(', ')}`).join('');   // specific items first, 'any' last
+};
 const whereText = info => !info ? '' : info.recipe ? recipeText(info)
   : info.areas && info.areas.length ? '📍 ' + areasText(info) : '';
 fetch('items.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
@@ -791,7 +811,7 @@ function showLookup() {
   const hits = exact ? [exact] : ITEMS.filter(i => i.name.toLowerCase().includes(q)).slice(0, 8);
   out.innerHTML = hits.length ? hits.map(i => `
     <div class="lookupItem"><b>${esc(i.name)}</b> <span class="meta">${esc(i.kind || i.type)}</span>
-      <div>${esc(whereText(i))}</div>
+      <div class="where">${esc(whereText(i))}</div>
       ${i.from.length ? `<div class="meta">How: ${esc(i.from.join(', '))}</div>` : ''}</div>`).join('')
     : `<div class="meta">${ITEMS.length ? 'No matching items.' : 'Item list is loading…'}</div>`;
 }
