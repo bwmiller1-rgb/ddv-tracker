@@ -207,6 +207,9 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .critRow input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--done)}
 .critRow select{padding:6px 8px}
 .critCount{display:flex;align-items:center;gap:4px;font-weight:600;font-size:.95rem}
+.partSwitch .chip{font-size:1rem;padding:8px 16px}
+.compGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-bottom:6px}
+.compGrid .crit{padding:8px 10px;gap:3px}
 .critCount .step{width:34px;height:34px;font-size:1.1rem}
 /* Grand Exhibition tab: one card per room, its three displays side by side */
 .exRoom{background:var(--card);color:var(--cardText);border-radius:16px;padding:12px;margin-bottom:12px;border:3px solid transparent}
@@ -325,6 +328,11 @@ details .row{flex-wrap:wrap;margin-top:10px}
 </div>
 
 <div class="view" id="critterView">
+<div class="regionChips partSwitch" id="critParts">
+  <button class="chip" data-crit-part="wild">🐾 Wild critters</button>
+  <button class="chip" data-crit-part="other">✨ Other companions</button>
+</div>
+<div id="wildPart">
 <h2>Critter companions</h2>
 <div class="colTotal" id="critTotal"></div>
 <div class="colFilters">
@@ -338,6 +346,20 @@ details .row{flex-wrap:wrap;margin-top:10px}
 <div class="colCount" id="critCount"></div>
 <div class="critList" id="critList"></div>
 <p class="credit">Feed each critter its favorite (❤️) or a liked (👍) food once a day: that day's first feeding counts toward unlocking it as a companion (most need 2–4 days), and the check clears at midnight. Unlocked companions gain friendship levels 1–5 while they follow you. Times are your iPad's local time.</p>
+</div>
+<div id="otherPart">
+<h2>Other companions</h2>
+<div class="colTotal" id="compTotal"></div>
+<div class="colFilters">
+  <label>Group <select id="compGroup"></select></label>
+  <label>Find <input id="compFind" placeholder="Companion name" autocomplete="off"></label>
+  <label><input type="checkbox" id="compHideUnlocked"> Hide unlocked</label>
+  <button id="compClear" class="clearBtn">✕ Clear</button>
+</div>
+<div class="colCount" id="compCount"></div>
+<div class="critList" id="compList"></div>
+<p class="credit">Companions that don't come from feeding wild critters: event rewards, Disney characters, quest rewards, crafting and the Premium Shop. Every companion has 5 friendship levels, earned while it follows you (up to two at a time): level 2 gathers resources, level 3 adds inventory slots, level 4 adds bonus resources, and level 5 gives a furniture or clothing reward (unique for Disney characters). Dory, Sebastian and Flounder are in your villager list.</p>
+</div>
 </div>
 
 <div class="view" id="exhibitView">
@@ -405,6 +427,9 @@ function upgrade() {
   state.colFilter = { region: 'all', type: 'all', hide: false, ...state.colFilter };
   state.critters = state.critters || {};   // critter name -> { fed (today), feedings, unlocked, level }
   state.critFilter = { region: 'all', species: 'all', hereOnly: false, hideUnlocked: false, ...state.critFilter };
+  state.critPart = state.critPart || 'wild';   // Critters tab section: wild critters or other companions
+  state.companions = state.companions || {};   // other companion name -> { unlocked, level }
+  state.compFilter = { group: 'all', hideUnlocked: false, ...state.compFilter };
   state.exhibit = state.exhibit || {};   // "room|display|stage|item" -> true once placed; never reset
   state.exFilter = { room: 'all', hide: false, ...state.exFilter };
   state.villagers.forEach(v => {
@@ -753,6 +778,7 @@ ${giftSlotsHtml(v)}
   document.getElementById('exhibitView').classList.toggle('hidden', state.tab !== 'exhibit');
   renderCollection();
   renderCritters();
+  renderCompanions();
   renderExhibit();
   document.querySelectorAll('.item textarea').forEach(autoGrow);
   document.getElementById('lastReset').textContent =
@@ -1096,6 +1122,77 @@ critList.addEventListener('change', e => {
   if (act === 'level') s.level = Number(e.target.value);
   save(); renderCritters();
 });
+// Other companions (events, Disney characters, quests, crafting, Premium Shop): companions.json, progress in state.companions
+let COMP_GROUPS = [];
+const COMP_DEFAULT = { unlocked: false, level: 0 };
+const compState = name => state.companions[name] || COMP_DEFAULT;
+const compEntry = name => state.companions[name] || (state.companions[name] = { ...COMP_DEFAULT });
+const compHow = (g, c) => g.name === 'Quest reward' ? '📜 Quest reward' : g.name === 'Craftable' ? '🔨 Crafted'
+  : { 'Permanent': '✅ Always available', 'Limited time': '⏳ Limited-time event', 'Premium': '💎 Premium Shop',
+      'Premium · limited time': '💎 Premium Shop · limited time' }[c.how] || c.how;
+function renderCompanions() {
+  document.getElementById('critParts').querySelectorAll('[data-crit-part]').forEach(b => b.classList.toggle('on', b.dataset.critPart === state.critPart));
+  document.getElementById('wildPart').hidden = state.critPart !== 'wild';
+  document.getElementById('otherPart').hidden = state.critPart !== 'other';
+  if (!COMP_GROUPS.length) { document.getElementById('compTotal').textContent = 'Companion list is loading…'; return; }
+  const f = state.compFilter, q = document.getElementById('compFind').value.trim().toLowerCase();
+  const all = COMP_GROUPS.flatMap(g => g.companions.map(c => ({ g, c, s: compState(c.name) })));
+  const counts = xs => `🏅 ${xs.filter(x => x.s.unlocked).length} / ${xs.length} unlocked`;
+  document.getElementById('compTotal').textContent = `${counts(all)} · ⭐ ${all.filter(x => x.s.unlocked && x.s.level === 5).length} at level 5`;
+  const shown = all.filter(x => (f.group === 'all' || x.g.name === f.group) && (!q || x.c.name.toLowerCase().includes(q)) && !(f.hideUnlocked && x.s.unlocked));
+  document.getElementById('compCount').textContent = `Showing ${shown.length} companion${shown.length === 1 ? '' : 's'}`;
+  const card = ({ g, c, s }) => `
+    <div class="crit ${s.unlocked ? 'unlocked companion' : ''}" data-comp="${esc(c.name)}">
+      <div class="critHead"><span class="critName">${esc(c.name)}</span></div>
+      <div class="meta">${esc(compHow(g, c))}</div>
+      <div class="critRow">
+        <label><input type="checkbox" data-comp-act="unlocked" ${s.unlocked ? 'checked' : ''}> Unlocked</label>
+        ${s.unlocked ? `<label>Level <select data-comp-act="level">${[0, 1, 2, 3, 4, 5].map(n =>
+          `<option ${s.level === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${s.level === 5 ? '<span class="maxBadge">⭐ MAX</span>' : ''}` : ''}
+      </div>
+    </div>`;
+  // A–Z within each group, unlocked ones at the end
+  document.getElementById('compList').innerHTML = COMP_GROUPS.map(g => {
+    const xs = shown.filter(x => x.g === g).sort((a, b) => a.s.unlocked - b.s.unlocked || a.c.name.localeCompare(b.c.name));
+    return xs.length ? `<div class="critGroup"><b>${esc(g.name)}</b><span>${counts(all.filter(x => x.g === g))}</span></div>
+      <div class="compGrid">${xs.map(card).join('')}</div>` : '';
+  }).join('') || `<p class="empty">No companions match the filter.</p>`;
+}
+function syncCompFilters() {
+  const f = state.compFilter, sel = document.getElementById('compGroup');
+  sel.value = f.group;
+  if (COMP_GROUPS.length && sel.value !== f.group) { f.group = 'all'; sel.value = 'all'; }
+  document.getElementById('compHideUnlocked').checked = f.hideUnlocked;
+}
+fetch('companions.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  COMP_GROUPS = d.groups || [];
+  document.getElementById('compGroup').innerHTML = '<option value="all">All groups</option>' +
+    COMP_GROUPS.map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join('');
+  syncCompFilters(); renderCompanions();
+}).catch(() => {});
+document.getElementById('critParts').onclick = e => {
+  const b = e.target.closest('[data-crit-part]'); if (!b) return;
+  state.critPart = b.dataset.critPart; save(); renderCompanions();
+};
+const compFilterChanged = () => {
+  state.compFilter.group = document.getElementById('compGroup').value;
+  state.compFilter.hideUnlocked = document.getElementById('compHideUnlocked').checked;
+  save(); renderCompanions();
+};
+['compGroup', 'compHideUnlocked'].forEach(id => document.getElementById(id).onchange = compFilterChanged);
+document.getElementById('compFind').oninput = renderCompanions;
+document.getElementById('compClear').onclick = () => {
+  document.getElementById('compFind').value = '';
+  state.compFilter = { group: 'all', hideUnlocked: false }; syncCompFilters(); save(); renderCompanions();
+};
+document.getElementById('compList').addEventListener('change', e => {
+  const act = e.target.dataset.compAct; if (!act) return;
+  const s = compEntry(e.target.closest('[data-comp]').dataset.comp);
+  if (act === 'unlocked') s.unlocked = e.target.checked;
+  if (act === 'level') s.level = Number(e.target.value);
+  save(); renderCompanions();
+});
+
 // Keep "here now" current while the Critters tab is open
 setInterval(() => { if (state.tab === 'critters') renderCritters(); }, 60000);
 
@@ -1219,7 +1316,7 @@ function restoreBackup(text) {
     if (!confirm(`Replace everything on this device with the backup${when}?`)) return;
     delete data.savedAt;
     state = data; upgrade(); save();
-    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters(); document.getElementById('exHide').checked = state.exFilter.hide;
+    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters(); syncCompFilters(); document.getElementById('exHide').checked = state.exFilter.hide;
     checkReset(); render();
     alert('Restored!');
   } catch { alert("That doesn't look like a valid backup."); }
