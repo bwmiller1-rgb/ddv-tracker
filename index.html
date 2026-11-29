@@ -189,6 +189,10 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .crit.here{border-color:var(--done);box-shadow:0 0 0 2px rgba(46,158,106,.25)}
 .crit.away{opacity:.6}
 .crit.unlocked .critName::after{content:' 🏅'}
+/* Unlocked = a companion she can call any time: gold card, never faded */
+.crit.companion{background:#fff3cf;border-color:#e0a800;color:#3a2f12}
+.crit.companion .critStatus{color:#8a6100;font-weight:800}
+.crit.companion .meta{color:#6b5a2e}
 .critHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .critName{font-size:1.08rem;font-weight:700}
 .critStatus{font-size:.9rem;font-weight:600;color:var(--cardMuted)}
@@ -991,7 +995,9 @@ function renderCritters() {
   if (!CRITTERS.length) { document.getElementById('critTotal').textContent = 'Critter list is loading…'; return; }
   critterMidnightReset();
   const f = state.critFilter, q = document.getElementById('critFind').value.trim().toLowerCase();
-  const all = CRITTERS.map(c => ({ c, st: critterStatus(c), s: critState(c.name) }));
+  // Unlocked critters are companions she can call any time, so their schedule no longer matters: listed last in their group
+  const COMPANION = { kind: 'companion', rank: 9, text: '🏅 Companion · call it any time' };
+  const all = CRITTERS.map(c => { const s = critState(c.name); return { c, s, st: s.unlocked ? COMPANION : critterStatus(c) }; });
   const here = all.filter(x => x.st.kind === 'here');
   const unlocked = all.filter(x => x.s.unlocked).length;
   document.getElementById('critTotal').textContent =
@@ -1011,17 +1017,17 @@ function renderCritters() {
       <div class="critHead"><span class="critName">${esc(c.name)}</span></div>
       <div class="critStatus">${esc(st.text)}</div>
       <div class="meta">📍 ${esc(c.realm ? c.realm + ' – ' : '')}${esc(c.location)}</div>
-      <div class="days">${c.schedule.map((w, i) =>
-        `<span class="${w.length ? 'on' : ''} ${i === day ? 'today' : ''}" title="${esc(DAY_NAMES[i] + ': ' + (w.map(windowText).join(', ') || 'not here'))}">${DAY_ABBR[i]}</span>`).join('')}</div>
+      ${s.unlocked ? '' : `<div class="days">${c.schedule.map((w, i) =>
+        `<span class="${w.length ? 'on' : ''} ${i === day ? 'today' : ''}" title="${esc(DAY_NAMES[i] + ': ' + (w.map(windowText).join(', ') || 'not here'))}">${DAY_ABBR[i]}</span>`).join('')}</div>`}
       ${c.favorite ? `<div>❤️ <b>${esc(c.favorite)}</b></div>` : ''}
       ${c.liked ? `<div class="meta">👍 ${esc(c.liked)}</div>` : ''}
-      ${c.method ? `<div class="meta">🎯 ${esc(c.method)}</div>` : ''}
-      <div class="critRow">
+      ${c.method && !s.unlocked ? `<div class="meta">🎯 ${esc(c.method)}</div>` : ''}
+      ${s.unlocked ? '' : `<div class="critRow">
         <button class="toggle ${s.fed ? 'on' : ''}" data-crit-act="fed">${s.fed ? '✅ Fed today' : '🍽️ Fed today'}</button>
         <span class="critCount">Days fed
           <button class="step" data-crit-act="dec" aria-label="One less" ${s.feedings ? '' : 'disabled'}>−</button>${s.feedings}
           <button class="step" data-crit-act="inc" aria-label="One more">+</button></span>
-      </div>
+      </div>`}
       <div class="critRow">
         <label><input type="checkbox" data-crit-act="unlocked" ${s.unlocked ? 'checked' : ''}> Unlocked</label>
         ${s.unlocked ? `<label>Level <select data-crit-act="level">${[0, 1, 2, 3, 4, 5].map(n =>
