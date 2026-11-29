@@ -1,0 +1,575 @@
+{
+ "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
+ "count": 136,
+ "groups": [
+  {
+   "name": "Event",
+   "companions": [
+    {
+     "name": "Anxiety Squirrel",
+     "how": "Limited time"
+    },
+    {
+     "name": "Blooming Puppy",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Blue Spring Rabbit",
+     "how": "Limited time"
+    },
+    {
+     "name": "Butterfly Companion",
+     "how": "Premium"
+    },
+    {
+     "name": "Calico Kitten",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Choco Crocodile",
+     "how": "Limited time"
+    },
+    {
+     "name": "Dapper Crocodile",
+     "how": "Premium"
+    },
+    {
+     "name": "Deep Dark Secret Goose",
+     "how": "Limited time"
+    },
+    {
+     "name": "Embarrassment Turtle",
+     "how": "Limited time"
+    },
+    {
+     "name": "Ennui Raven",
+     "how": "Limited time"
+    },
+    {
+     "name": "Envy Rabbit",
+     "how": "Limited time"
+    },
+    {
+     "name": "Festive Fox",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Festive Pegasus",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Fiery Raven",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Frosty Rabbit",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Gentle Rabbit",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Hermit Garden Turtle",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Honey Bunny",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "IncrediSquirrel",
+     "how": "Premium"
+    },
+    {
+     "name": "Jester Monkey",
+     "how": "Limited time"
+    },
+    {
+     "name": "Lieutenant Monkey",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Magical Squirrel",
+     "how": "Premium"
+    },
+    {
+     "name": "Mystical Phoenix",
+     "how": "Premium"
+    },
+    {
+     "name": "Nostalgia Capybara",
+     "how": "Limited time"
+    },
+    {
+     "name": "Peppy Popcorn Squirrel",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Baby Pegasus",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Pink Spring Rabbit",
+     "how": "Limited time"
+    },
+    {
+     "name": "Pirate Crocodile",
+     "how": "Limited time"
+    },
+    {
+     "name": "Pirate Monkey",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Pirate Parrot",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Purple Fiery Raven",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Relaxing Capybara",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Rock and Roll Fox",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Rock Star Turtle",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Rosy Cloud Turtle",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Sakura Blossom Dragon",
+     "how": "Permanent"
+    },
+    {
+     "name": "Snowy Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Wind-Up Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Yellow Spring Rabbit",
+     "how": "Limited time"
+    }
+   ]
+  },
+  {
+   "name": "Notable (Disney characters)",
+   "companions": [
+    {
+     "name": "Abigail the Goose",
+     "how": "Premium"
+    },
+    {
+     "name": "Amelia the Goose",
+     "how": "Premium"
+    },
+    {
+     "name": "Baby Pegasus",
+     "how": "Premium"
+    },
+    {
+     "name": "BB-8",
+     "how": "Premium"
+    },
+    {
+     "name": "Dinah",
+     "how": "Premium"
+    },
+    {
+     "name": "Fantasia Broomstick",
+     "how": "Premium"
+    },
+    {
+     "name": "Figaro",
+     "how": "Premium"
+    },
+    {
+     "name": "Heihei",
+     "how": "Premium"
+    },
+    {
+     "name": "Lucifer",
+     "how": "Premium"
+    },
+    {
+     "name": "Lucky",
+     "how": "Premium"
+    },
+    {
+     "name": "Magic Carpet",
+     "how": "Permanent"
+    },
+    {
+     "name": "Maleficent's Raven",
+     "how": "Permanent"
+    },
+    {
+     "name": "Max",
+     "how": "Premium"
+    },
+    {
+     "name": "Meeko",
+     "how": "Permanent"
+    },
+    {
+     "name": "Mochi",
+     "how": "Premium"
+    },
+    {
+     "name": "Nana",
+     "how": "Premium"
+    },
+    {
+     "name": "Percy",
+     "how": "Premium"
+    },
+    {
+     "name": "Pluto",
+     "how": "Permanent"
+    },
+    {
+     "name": "Pua",
+     "how": "Permanent"
+    },
+    {
+     "name": "R2-D2",
+     "how": "Premium"
+    },
+    {
+     "name": "Rajah",
+     "how": "Premium"
+    },
+    {
+     "name": "The Footstool",
+     "how": "Premium"
+    },
+    {
+     "name": "Zero",
+     "how": "Limited time"
+    }
+   ]
+  },
+  {
+   "name": "Quest reward",
+   "companions": [
+    {
+     "name": "Professor Mouffette",
+     "how": "Permanent"
+    },
+    {
+     "name": "Rainbow Fox",
+     "how": "Permanent"
+    },
+    {
+     "name": "Scary Squirrel",
+     "how": "Permanent"
+    },
+    {
+     "name": "Scholarly Fox",
+     "how": "Permanent"
+    }
+   ]
+  },
+  {
+   "name": "Craftable",
+   "companions": [
+    {
+     "name": "Ancient Robot",
+     "how": "Permanent"
+    }
+   ]
+  },
+  {
+   "name": "Premium Shop",
+   "companions": [
+    {
+     "name": "\"Lion\" Cub Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Anger Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Baby Bat",
+     "how": "Premium"
+    },
+    {
+     "name": "Baby Lynx",
+     "how": "Premium"
+    },
+    {
+     "name": "BamBee",
+     "how": "Premium"
+    },
+    {
+     "name": "Bee a Good Witch",
+     "how": "Premium"
+    },
+    {
+     "name": "Bee an Evil Witch",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Crocodile",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Rabbit",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Raven",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Squirrel",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Sunbird",
+     "how": "Premium"
+    },
+    {
+     "name": "Blue Whimsical Turtle",
+     "how": "Premium"
+    },
+    {
+     "name": "Botanical Pegasus",
+     "how": "Premium"
+    },
+    {
+     "name": "Bountiful Croc",
+     "how": "Premium"
+    },
+    {
+     "name": "Bread and Butterfly",
+     "how": "Premium"
+    },
+    {
+     "name": "Busy Bee Hedgehog",
+     "how": "Premium"
+    },
+    {
+     "name": "Celestial Sea Turtle",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Corgi Puppy",
+     "how": "Premium"
+    },
+    {
+     "name": "Dancing Lion Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Disgust Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Fear Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Fennec Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Flowery Capybara",
+     "how": "Premium"
+    },
+    {
+     "name": "Ghostly \"Zero\" Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Gingerbread Rabbit",
+     "how": "Premium"
+    },
+    {
+     "name": "Good, Good, Good Puppy",
+     "how": "Premium"
+    },
+    {
+     "name": "Green Lovebird",
+     "how": "Premium"
+    },
+    {
+     "name": "Grizzly Bear Cub",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Husky Puppy",
+     "how": "Premium"
+    },
+    {
+     "name": "Jester Skunk",
+     "how": "Premium"
+    },
+    {
+     "name": "Joy Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Knightly Dragon",
+     "how": "Premium"
+    },
+    {
+     "name": "Mini Reindeer",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Crochet Pig",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Lovebird",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Crocodile",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Rabbit",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Raven",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Squirrel",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Sunbird",
+     "how": "Premium"
+    },
+    {
+     "name": "Pink Whimsical Turtle",
+     "how": "Premium"
+    },
+    {
+     "name": "Polar Bear Cub",
+     "how": "Premium"
+    },
+    {
+     "name": "Pooh Adorable Loungefly Harness Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Red Riding Hood Wolf",
+     "how": "Premium"
+    },
+    {
+     "name": "Regal Fox",
+     "how": "Premium · limited time"
+    },
+    {
+     "name": "Robo Capybara",
+     "how": "Premium"
+    },
+    {
+     "name": "Sadness Raccoon",
+     "how": "Premium"
+    },
+    {
+     "name": "Sailing Skipper Dachshund",
+     "how": "Premium"
+    },
+    {
+     "name": "Scholarly Baby Dragon",
+     "how": "Premium"
+    },
+    {
+     "name": "Scholarly Owl",
+     "how": "Premium"
+    },
+    {
+     "name": "Scottish Fold Cat",
+     "how": "Premium"
+    },
+    {
+     "name": "Shiba Inu",
+     "how": "Premium"
+    },
+    {
+     "name": "Star Command Cat",
+     "how": "Premium"
+    },
+    {
+     "name": "Tart Turtle",
+     "how": "Premium"
+    },
+    {
+     "name": "Tea Party Monkey",
+     "how": "Premium"
+    },
+    {
+     "name": "Tiger Cub",
+     "how": "Premium"
+    },
+    {
+     "name": "Tinker Bell Capybara",
+     "how": "Premium"
+    },
+    {
+     "name": "Train Conductor Dragon",
+     "how": "Premium"
+    },
+    {
+     "name": "Tremendous Turkey",
+     "how": "Premium"
+    },
+    {
+     "name": "Winter Fairy Unicorn",
+     "how": "Premium"
+    },
+    {
+     "name": "Witching Owl",
+     "how": "Premium"
+    },
+    {
+     "name": "Witchy Kitty",
+     "how": "Premium"
+    },
+    {
+     "name": "Wolf Cub",
+     "how": "Premium"
+    },
+    {
+     "name": "Yeehaw Goose",
+     "how": "Premium"
+    }
+   ]
+  }
+ ]
+}
