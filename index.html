@@ -155,7 +155,10 @@ details .row{flex-wrap:wrap;margin-top:10px}
 .resetBox{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--cardMuted);margin-left:auto}
 .card .resetBox input{width:20px;height:20px;padding:0;accent-color:var(--done)}
 /* Tabs + item collection tracker */
-.tabs{display:flex;gap:6px;margin:2px 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+/* Recipes tab */
+.recipe .where{font-size:.88rem;color:var(--cardMuted);white-space:pre-line;margin-top:2px}
+.recipe .stars{color:#e0a800;letter-spacing:1px}
 .tab{padding:8px 18px;font-weight:700;border-radius:999px;background:transparent;color:var(--muted);border:1px solid var(--muted)}
 .tab.on{background:var(--accent);color:#1d1838;border-color:var(--accent)}
 .view.hidden{display:none}
@@ -263,6 +266,7 @@ details .row{flex-wrap:wrap;margin-top:10px}
   <button class="tab" data-tab="collection">📦 Collection</button>
   <button class="tab" data-tab="critters">🐾 Critters</button>
   <button class="tab" data-tab="exhibit">🏛️ Exhibition</button>
+  <button class="tab" data-tab="recipes">🍳 Recipes</button>
 </nav>
 
 <div class="view" id="dailyView">
@@ -362,6 +366,23 @@ details .row{flex-wrap:wrap;margin-top:10px}
 </div>
 </div>
 
+<div class="view" id="recipeView">
+<h2>Recipes</h2>
+<div class="colTotal" id="recTotal"></div>
+<div class="bar"><span id="recBar"></span></div>
+<div class="regionChips" id="recChips"></div>
+<div class="colFilters">
+  <label>Region <select id="recRegion"></select></label>
+  <label>Stars <select id="recStars"><option value="all">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label>Find <input id="recFind" placeholder="Recipe or ingredient" autocomplete="off"></label>
+  <label><input type="checkbox" id="recHide"> Hide made</label>
+  <button id="recClear" class="clearBtn">✕ Clear</button>
+</div>
+<div class="colCount" id="recCount"></div>
+<div class="colList" id="recList"></div>
+<p class="credit">Every meal from the wiki with its ingredients, grouped by category. "any Fish" or "any Vegetable" means any ingredient of that kind works. Tap the box once you've cooked it — it never resets.</p>
+</div>
+
 <div class="view" id="exhibitView">
 <h2>Olaf's Grand Exhibition</h2>
 <div class="colTotal" id="exTotal"></div>
@@ -432,6 +453,8 @@ function upgrade() {
   state.compFilter = { group: 'all', hideUnlocked: false, ...state.compFilter };
   state.exhibit = state.exhibit || {};   // "room|display|stage|item" -> true once placed; never reset
   state.exFilter = { room: 'all', hide: false, ...state.exFilter };
+  state.recipesMade = state.recipesMade || {};   // recipe name (lower case) -> true once cooked; never reset
+  state.recFilter = { course: 'all', region: 'all', stars: 'all', hide: false, ...state.recFilter };
   state.villagers.forEach(v => {
     if (!Array.isArray(v.gifts)) {
       v.gifts = [0, 1, 2].map(() => ({ item: '', done: false }));
@@ -776,6 +799,8 @@ ${giftSlotsHtml(v)}
   document.getElementById('collectionView').classList.toggle('hidden', state.tab !== 'collection');
   document.getElementById('critterView').classList.toggle('hidden', state.tab !== 'critters');
   document.getElementById('exhibitView').classList.toggle('hidden', state.tab !== 'exhibit');
+  document.getElementById('recipeView').classList.toggle('hidden', state.tab !== 'recipes');
+  renderRecipes();
   renderCollection();
   renderCritters();
   renderCompanions();
@@ -1196,6 +1221,71 @@ document.getElementById('compList').addEventListener('change', e => {
 // Keep "here now" current while the Critters tab is open
 setInterval(() => { if (state.tab === 'critters') renderCritters(); }, 60000);
 
+// Recipes tab: every meal in items.json with its ingredients; cooked ones in state.recipesMade
+const RECIPE_COURSES = ['Appetizers', 'Entrées', 'Desserts'];
+const RECIPE_REGIONS = ['Main', 'Eternity', 'Storybook', 'Honeyglow', 'Wishblossom', 'Sea'];
+const recipes = () => ITEMS.filter(i => i.type === 'Meal');
+const isMade = r => !!state.recipesMade[r.name.toLowerCase()];
+function renderRecipes() {
+  const all = recipes();
+  if (!all.length) { document.getElementById('recTotal').textContent = 'Recipe list is loading…'; return; }
+  const f = state.recFilter, q = document.getElementById('recFind').value.trim().toLowerCase();
+  const made = all.filter(isMade).length, pct = Math.round(made / all.length * 100);
+  const total = document.getElementById('recTotal');
+  total.textContent = `🍳 ${made} / ${all.length} recipes made (${pct}%)${made === all.length ? ' 🎉' : ''}`;
+  total.classList.toggle('allDone', made === all.length);
+  document.getElementById('recBar').style.width = pct + '%';
+  // Per-course progress; tap one to show just that course
+  document.getElementById('recChips').innerHTML = `<button class="chip ${f.course === 'all' ? 'on' : ''}" data-rec-course="all">All courses</button>` +
+    RECIPE_COURSES.map(c => {
+      const inC = all.filter(r => r.kind === c), got = inC.filter(isMade).length;
+      return `<button class="chip ${f.course === c ? 'on' : ''} ${got === inC.length ? 'full' : ''}" data-rec-course="${c}">${c} ${got}/${inC.length}</button>`;
+    }).join('');
+  const shown = all.filter(r => (f.course === 'all' || r.kind === f.course) && (f.region === 'all' || r.realm === f.region) &&
+      (f.stars === 'all' || r.stars === +f.stars) && !(f.hide && isMade(r)) &&
+      (!q || [r.name, ...r.recipe].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  document.getElementById('recCount').textContent = `Showing ${shown.length} recipe${shown.length === 1 ? '' : 's'}`;
+  document.getElementById('recList').innerHTML = shown.map(r => `
+    <div class="colItem recipe ${isMade(r) ? 'on' : ''}">
+      <button class="check ${isMade(r) ? 'on' : ''}" data-recipe="${esc(r.name)}" aria-label="Made ${esc(r.name)}">${isMade(r) ? '✓' : ''}</button>
+      <div><b>${esc(r.name)}</b> <span class="stars">${'★'.repeat(r.stars || 0)}</span>
+        <div class="meta">${esc([r.kind, r.realm].filter(Boolean).join(' · '))}</div>
+        <div class="where">${esc(recipeText(r).split('\n').slice(1).join('\n'))}</div></div>
+    </div>`).join('') || `<p class="empty">No recipes match the filter.</p>`;
+}
+function syncRecFilters() {
+  const f = state.recFilter;
+  document.getElementById('recRegion').value = f.region;
+  document.getElementById('recStars').value = f.stars;
+  document.getElementById('recHide').checked = f.hide;
+}
+document.getElementById('recRegion').innerHTML = '<option value="all">All regions</option>' + RECIPE_REGIONS.map(r => `<option>${r}</option>`).join('');
+syncRecFilters();
+document.getElementById('recChips').onclick = e => {
+  const b = e.target.closest('[data-rec-course]'); if (!b) return;
+  state.recFilter.course = b.dataset.recCourse; save(); renderRecipes();
+};
+const recFilterChanged = () => {
+  const f = state.recFilter;
+  f.region = document.getElementById('recRegion').value;
+  f.stars = document.getElementById('recStars').value;
+  f.hide = document.getElementById('recHide').checked;
+  save(); renderRecipes();
+};
+['recRegion', 'recStars', 'recHide'].forEach(id => document.getElementById(id).onchange = recFilterChanged);
+document.getElementById('recFind').oninput = renderRecipes;
+document.getElementById('recClear').onclick = () => {
+  document.getElementById('recFind').value = '';
+  state.recFilter = { course: 'all', region: 'all', stars: 'all', hide: false }; syncRecFilters(); save(); renderRecipes();
+};
+document.getElementById('recList').onclick = e => {
+  const b = e.target.closest('[data-recipe]'); if (!b) return;
+  const k = b.dataset.recipe.toLowerCase();
+  if (state.recipesMade[k]) delete state.recipesMade[k]; else state.recipesMade[k] = true;
+  save(); renderRecipes();
+};
+
 // Grand Exhibition tab: rooms from exhibition.json (built from the wiki), placed items in state.exhibit
 let EXHIBIT = null;
 const exKey = (room, d, stage, name) => [room.name, d.title, stage, name].join('|');
@@ -1316,7 +1406,7 @@ function restoreBackup(text) {
     if (!confirm(`Replace everything on this device with the backup${when}?`)) return;
     delete data.savedAt;
     state = data; upgrade(); save();
-    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters(); syncCompFilters(); document.getElementById('exHide').checked = state.exFilter.hide;
+    rt.value = state.resetTime; themeSel.value = state.theme; completedLast.checked = state.completedLast; applyTheme(); syncTopControls(); syncColFilters(); syncCritFilters(); syncCompFilters(); syncRecFilters(); document.getElementById('exHide').checked = state.exFilter.hide;
     checkReset(); render();
     alert('Restored!');
   } catch { alert("That doesn't look like a valid backup."); }
