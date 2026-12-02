@@ -37,7 +37,7 @@ const realmOf = place => Object.keys(REALMS).find(r => REALMS[r].includes(place.
 function groupByRealm(places) {
   const groups = new Map();
   for (const p of places) {
-    const r = realmOf(p) || '';
+    const r = realmOf(p.replace(/\s*\(.*\)$/, '')) || '';
     if (!groups.has(r)) groups.set(r, []);
     groups.get(r).push(p);
   }
@@ -148,7 +148,9 @@ function parseItem(title, text) {
   if (!f || !f.type) return null;
   const type = clean(f.type)[0] || '';
   if (!KEEP_TYPES.includes(type)) return null;
-  const where = clean(f.found || f.biomes || f.biome || f.location || '');
+  // A note on its own line after a place, like "(6pm to 5am)", goes with that place: "Forgotten Lands (6pm to 5am)"
+  const where = clean(f.found || f.biomes || f.biome || f.location || '')
+    .reduce((out, x) => /^\(.*\)$/.test(x) && out.length ? [...out.slice(0, -1), `${out.at(-1)} ${x}`] : [...out, x], []);
   const from = clean(f.from || '');
   const realm = COLLECTION_REALM[clean(f.collection || '')[0]] || expansionRealm(text);
   if (type === 'Meal') {
