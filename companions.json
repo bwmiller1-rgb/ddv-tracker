@@ -1,6 +1,6 @@
 {
  "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
- "count": 136,
+ "count": 138,
  "groups": [
   {
    "name": "Event",
@@ -48,6 +48,10 @@
     {
      "name": "Envy Rabbit",
      "how": "Limited time"
+    },
+    {
+     "name": "Festive Bells Baby Dragon",
+     "how": "Premium · limited time"
     },
     {
      "name": "Festive Fox",
@@ -391,6 +395,10 @@
     },
     {
      "name": "Fennec Fox",
+     "how": "Premium"
+    },
+    {
+     "name": "Festive Mini Reindeer",
      "how": "Premium"
     },
     {
