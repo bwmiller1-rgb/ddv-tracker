@@ -1223,7 +1223,9 @@ setInterval(() => { if (state.tab === 'critters') renderCritters(); }, 60000);
 
 // Recipes tab: every meal in items.json with its ingredients; cooked ones in state.recipesMade
 const RECIPE_COURSES = ['Appetizers', 'Entrées', 'Desserts'];
-const RECIPE_REGIONS = ['Main', 'Eternity', 'Storybook', 'Honeyglow', 'Wishblossom', 'Sea'];
+const RECIPE_REGIONS = ['Main', 'Eternity', 'Storybook', 'Honeyglow', 'Wishblossom', 'Sea', 'Events'];
+// The wiki files holiday/event recipes under "Premium & Limited Time" with no region
+const recRegion = r => r.realm || 'Events';
 const recipes = () => ITEMS.filter(i => i.type === 'Meal');
 const isMade = r => !!state.recipesMade[r.name.toLowerCase()];
 function renderRecipes() {
@@ -1241,7 +1243,7 @@ function renderRecipes() {
       const inC = all.filter(r => r.kind === c), got = inC.filter(isMade).length;
       return `<button class="chip ${f.course === c ? 'on' : ''} ${got === inC.length ? 'full' : ''}" data-rec-course="${c}">${c} ${got}/${inC.length}</button>`;
     }).join('');
-  const shown = all.filter(r => (f.course === 'all' || r.kind === f.course) && (f.region === 'all' || r.realm === f.region) &&
+  const shown = all.filter(r => (f.course === 'all' || r.kind === f.course) && (f.region === 'all' || recRegion(r) === f.region) &&
       (f.stars === 'all' || r.stars === +f.stars) && !(f.hide && isMade(r)) &&
       (!q || [r.name, ...r.recipe].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -1250,7 +1252,7 @@ function renderRecipes() {
     <div class="colItem recipe ${isMade(r) ? 'on' : ''}">
       <button class="check ${isMade(r) ? 'on' : ''}" data-recipe="${esc(r.name)}" aria-label="Made ${esc(r.name)}">${isMade(r) ? '✓' : ''}</button>
       <div><b>${esc(r.name)}</b> <span class="stars">${'★'.repeat(r.stars || 0)}</span>
-        <div class="meta">${esc([r.kind, r.realm].filter(Boolean).join(' · '))}</div>
+        <div class="meta">${esc([r.kind, recRegion(r)].join(' · '))}</div>
         <div class="where">${esc(recipeText(r).split('\n').slice(1).join('\n'))}</div></div>
     </div>`).join('') || `<p class="empty">No recipes match the filter.</p>`;
 }
