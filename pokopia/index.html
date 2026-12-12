@@ -131,6 +131,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .src.ev{background:#d9534f}
 .sync{flex:none;background:transparent;border:2px solid transparent;border-radius:999px;padding:4px 8px;font-size:1.25rem;line-height:1;filter:grayscale(1);opacity:.35}
 .sync.on{filter:none;opacity:1;background:#fff3c4;border-color:#ffc20e}
+.fav.on{background:#ffe9d1;border-color:#ff9f1c}
+.top .acts{display:flex;gap:2px;flex:none}
+.top .name{overflow-wrap:anywhere}
+@media (max-width:400px){.top .acts{flex-direction:column}.top .acts .sync{padding:3px 6px}}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.88rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffffff;border:1px solid var(--fieldBorder)}
 .tag.litter{background:#fff3cf;border-color:#e2c46b}
@@ -267,6 +271,7 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
   <h2 style="margin:22px 0 8px;font-size:1.25rem">All Pokémon</h2>
   <div class="filterBar">
     <label>Find <input id="find" placeholder="Pokémon name" autocomplete="off"></label>
+    <label>Favorites <select id="fFav"></select></label>
     <label>Biome <select id="fArea"></select></label>
     <label>Cloud island <select id="fCloud"></select></label>
     <label>Specialty <select id="fSpec"></select></label>
@@ -375,7 +380,7 @@ const COMFY = ['Iffy', 'Average', 'Nice', 'Great', 'Awesome'];
 const SOURCES = [['main', 'Main game'], ['Event', 'Event'], ['Bubbly Basin', 'Bubbly Basin (DLC)'], ['Dazzling Decorations', 'Dazzling Decorations (DLC)']];
 const DLC_PACKS = ['Bubbly Basin', 'Dazzling Decorations'];
 const SOURCE_BADGE = { 'Event': ['Event', 'ev'], 'Bubbly Basin': ['Bubbly Basin DLC', ''], 'Dazzling Decorations': ['Dazzling DLC', ''] };
-const FILTER_DEFAULT = { q: '', area: 'all', cloud: 'all', spec: 'all', specN: 'all', litter: 'all', flavor: 'all', comfy: 'all', home: 'all', source: 'all' };
+const FILTER_DEFAULT = { q: '', fav: 'all', area: 'all', cloud: 'all', spec: 'all', specN: 'all', litter: 'all', flavor: 'all', comfy: 'all', home: 'all', source: 'all' };
 const HOMES = [['house', '🏠 House'], ['habitat', '🌿 Habitat']];
 // What can max out in each area (Serebii: Environment Level, Flowers & Plants, Electricity Generation, patch 1.1)
 // [key, chip label, what it counts, the in-game limit per area]
@@ -389,7 +394,7 @@ const LIST_FILTER_DEFAULT = { q: '', cat: 'all', dlc: 'all', flavor: 'all', hide
 
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
 function upgrade() {
-  state.mons = state.mons || {};          // Pokémon slug -> { area, clouds: [island id], note, comfy, sync, home: 'house'|'habitat'|'' }
+  state.mons = state.mons || {};          // Pokémon slug -> { area, clouds: [island id], note, comfy, sync, fav, home: 'house'|'habitat'|'' }
   state.scores = state.scores || {};      // biome -> { lv: 1-10, trees, lights, gens, poles: true when maxed }
   state.islands = state.islands || [];    // [{ id, name }]
   state.theme = state.theme || 'green';
@@ -767,6 +772,7 @@ $('unspawnedList').addEventListener('click', e => {
 function fillFilters() {
   const f = state.filter;
   $('find').value = f.q;
+  $('fFav').innerHTML = opt('all', 'All', f.fav) + opt('fav', `⭐ Favorites (${countOf(p => monState(p.slug).fav)})`, f.fav) + opt('not', 'Not favorites', f.fav);
   $('fArea').innerHTML = opt('all', 'All', f.area) + opt('any', 'In any biome', f.area) + opt('none', 'Not in a biome yet', f.area) +
     AREAS.map(a => opt(a, `${a} (${countOf(p => monState(p.slug).area === a)})`, f.area)).join('');
   // A removed island can't stay selected
@@ -796,7 +802,7 @@ function fillFilters() {
 function syncFilterLooks() {
   const f = state.filter;
   $('litterBox').hidden = f.spec !== 'Litter';
-  [['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fSpecN', 'specN'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fComfy', 'comfy'], ['fHome', 'home'], ['fSource', 'source']]
+  [['fFav', 'fav'], ['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fSpecN', 'specN'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fComfy', 'comfy'], ['fHome', 'home'], ['fSource', 'source']]
     .forEach(([id, k]) => $(id).parentElement.classList.toggle('on', f[k] !== 'all'));
   $('islandHint').hidden = state.islands.length > 0;
 }
@@ -805,6 +811,7 @@ function matches(p) {
   const f = state.filter, s = monState(p.slug), clouds = monClouds(p.slug);
   const q = f.q.trim().toLowerCase();
   if (q && !p.name.toLowerCase().includes(q)) return false;
+  if (f.fav === 'fav' ? !s.fav : f.fav === 'not' && !!s.fav) return false;
   if (f.area === 'any' ? !s.area : f.area === 'none' ? !!s.area : f.area !== 'all' && s.area !== f.area) return false;
   if (f.cloud === 'any' ? !clouds.length : f.cloud === 'none' ? clouds.length > 0 : f.cloud !== 'all' && !clouds.includes(f.cloud)) return false;
   if (f.spec === '?' ? !noSpecialty(p) : f.spec !== 'all' && !p.specialties.includes(f.spec)) return false;
@@ -845,7 +852,8 @@ function cardHtml(p) {
     <div class="top"><img class="pic" src="${imgSrc(p)}" alt="" loading="lazy" width="56" height="56">
       <div class="title"><span class="name">${esc(p.name)}</span><span class="no">#${String(p.no).padStart(3, '0')}</span>
       ${badge ? `<span class="src ${badge[1]}">${badge[0]}</span>` : ''}</div>
-      <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Perfect sync" aria-label="Perfect sync" aria-pressed="${!!s.sync}">✨</button></div>
+      <div class="acts"><button class="sync fav ${s.fav ? 'on' : ''}" data-act="fav" title="Favorite" aria-label="Favorite ${esc(p.name)}" aria-pressed="${!!s.fav}">⭐</button>
+      <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Perfect sync" aria-label="Perfect sync" aria-pressed="${!!s.sync}">✨</button></div></div>
     <div class="tags">${specTags}${flavor}</div>
     <div class="field"><span class="fieldLabel">Biome</span><select data-f="area" aria-label="Biome for ${esc(p.name)}">
       ${opt('', '— Not in a biome —', s.area)}${AREAS.map(a => opt(a, a, s.area)).join('')}</select></div>
@@ -900,6 +908,11 @@ list.addEventListener('click', e => {
     m.clouds = (m.clouds || []).includes(id) ? m.clouds.filter(x => x !== id) : [...(m.clouds || []), id];
     chip.classList.toggle('on', m.clouds.includes(id));
     save(); refreshCard(card); fillFilters(); renderMoves(); renderHouses();
+  } else if (act === 'fav') {
+    const m = monEntry(card.dataset.slug);
+    m.fav = !m.fav;
+    const b = e.target.closest('.fav'); b.classList.toggle('on', m.fav); b.setAttribute('aria-pressed', m.fav);
+    save(); fillFilters();
   } else if (act === 'sync') {
     const m = monEntry(card.dataset.slug);
     m.sync = !m.sync;
@@ -915,6 +928,7 @@ list.addEventListener('click', e => {
 // Filter controls
 const setFilter = (k, v) => { state.filter[k] = v; save(); syncFilterLooks(); render(); };
 $('find').addEventListener('input', e => setFilter('q', e.target.value));
+$('fFav').onchange = e => setFilter('fav', e.target.value);
 $('fArea').onchange = e => setFilter('area', e.target.value);
 $('fCloud').onchange = e => setFilter('cloud', e.target.value);
 $('fSpec').onchange = e => { state.filter.litter = 'all'; $('fLitter').value = 'all'; setFilter('spec', e.target.value); };
