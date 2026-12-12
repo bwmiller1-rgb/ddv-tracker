@@ -16,9 +16,20 @@ The whole site is the single file `index.html`.
 
 A separate tracker for Pokémon Pokopia lives in the `pokopia/` folder (its own page and its own saved data).
 
-- **Every Pokémon** (392, A–Z) with its specialties, favorite flavor and, for Litter Pokémon, what it litters.
+- **Every Pokémon** (392, A–Z) with a picture, specialties, favorite flavor, habitats, likes and, for Litter Pokémon, what it litters.
+- **Comfy level** (Awesome → Iffy) and a ✨ perfect-sync toggle on each card.
 - **Biome:** pick where each Pokémon lives (Withered Wastelands, Bleak Beach, Rocky Ridges, Sparkling Skylands, Palette Town, Bubbly Basin).
 - **Cloud islands:** name up to three in Settings, then tap the island chips on a card to mark which islands a Pokémon is on.
-- **Filters:** name, biome, cloud island, specialty (plus litter item when Litter is picked), favorite flavor, and event / DLC.
+- **Filters:** name, biome, cloud island, specialty (plus litter item when Litter is picked), favorite flavor, comfy / sync, and event / DLC.
+- **Lists at the top:** daily tasks (checkmarks clear at the reset time), Pokémon to move (type-ahead for Pokémon and places), open housing with the Pokémon planned for each house, and Pokémon not spawned yet (hidden when there are none).
+- **Areas tab:** materials, items, treasure and shop unlocks for each main area and Dream Island, plus a "where can I find…" search.
+- **Items and Recipes tabs:** completion checklists for items, crafting recipes and meals, with how to get each one and its DLC.
 
-The Pokémon list is `pokopia/pokemon.json`, built from Serebii.net with `NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-pokemon.mjs`.
+The data files are built from Serebii.net (pictures from PokeAPI). Run them in this order:
+
+```
+NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-pokemon.mjs   # pokemon.json
+NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-images.mjs    # img/*.webp (needs ImageMagick)
+NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-items.mjs     # items.json
+NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-areas.mjs     # areas.json
+```

@@ -1,22 +1,14 @@
-// Builds pokopia/pokemon.json (every Pokémon in Pokémon Pokopia with its specialties, favorite flavor and,
-// for Litter Pokémon, the item it litters) from Serebii's Pokopia pages. About a dozen page requests.
-// Run by hand from the repo root: node pokopia/scripts/update-pokemon.mjs
+// Builds pokopia/pokemon.json: every Pokémon in Pokémon Pokopia with its specialties, favorite flavor, the item it
+// litters (Litter Pokémon), ideal habitat, favorite things, and the habitats that attract it with the areas they
+// work in. Reads the Pokédex, flavor and litter lists, then each Pokémon's own page (about 400 requests, a few minutes).
+// Run from the repo root: NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-pokemon.mjs
 // Pokémon data courtesy of Serebii.net.
 import { writeFileSync } from 'node:fs';
+import { page, decode, titleCase } from './serebii.mjs';
 
-const BASE = 'https://www.serebii.net/pokemonpokopia/';
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
 // Each Pokédex page, and the label the tracker shows for Pokémon that are only in that one
 const DEXES = [['availablepokemon', ''], ['eventpokedex', 'Event'], ['basinpokedex', 'Bubbly Basin'], ['dazzlingpokedex', 'Dazzling Decorations']];
 const FLAVORS = ['Sweet', 'Spicy', 'Sour', 'Bitter', 'Dry'];
-
-async function page(path) {
-  const res = await fetch(BASE + path, { headers: { 'User-Agent': UA } });
-  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  return res.text();
-}
-const decode = s => s.replace(/&eacute;/g, 'é').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'")
-  .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // Table rows that start with a "#001" number cell -> { slug, no, name, specialties, cells }
 function pokemonRows(html) {
@@ -31,6 +23,30 @@ function pokemonRows(html) {
     const specialties = [...r.matchAll(/pokedex\/specialty\/[a-z0-9-]+\.shtml"><u>([^<]+)<\/u>/g)].map(m => decode(m[1]));
     return { slug, no: +no, name, specialties: [...new Set(specialties)], cells };
   }).filter(Boolean);
+}
+
+// A Pokémon's own page -> ideal habitat, favorite things, flavor, and its habitats with areas, rarity, time, weather
+function details(html) {
+  const out = { ideal: '', likes: [], flavor: '', habitats: [] };
+  const stats = html.slice(html.indexOf('Ideal Habitat'), html.indexOf('Habitats & Locations'));
+  out.ideal = [...stats.matchAll(/idealhabitat\/[a-z0-9-]+\.shtml"><u>([^<]+)<\/u>/g)].map(m => decode(m[1])).join(', ');
+  for (const [, href, text] of stats.matchAll(/href="\/pokemonpokopia\/(favorites\/[a-z0-9-]+|flavors)\.shtml"><u>([^<]+)<\/u>/g)) {
+    const t = decode(text);
+    const fav = t.match(new RegExp(`^(${FLAVORS.join('|')}) flavors?$`, 'i'));
+    if (fav) out.flavor = FLAVORS.find(f => f.toLowerCase() === fav[1].toLowerCase());
+    else if (href.startsWith('favorites')) out.likes.push(t);
+  }
+  const hab = html.slice(html.indexOf('Habitats & Locations'), html.indexOf('</main>'));
+  const names = [...hab.matchAll(/<td class="fooevo"><a href="\/pokemonpokopia\/habitatdex\/[^"]+\.shtml">([^<]+)<\/a><\/td>/g)].map(m => decode(m[1]));
+  const areas = hab.split(/<b>Location<\/b>/).slice(1).map(c => [...c.split('</td>')[0].matchAll(/<u>([^<]+)<\/u>/g)].map(m => decode(m[1])));
+  const rarity = hab.split(/<b>Rarity<\/b>/).slice(1).map(c => decode(c.split('</td>')[0]).replace(/^:\s*/, '')
+    .replace(/^(.+?)\1$/, '$1'));   // Serebii sometimes doubles it: "CommonCommon"
+  const tw = hab.split(/<b>Time<\/b>/).slice(1).map(c => {
+    const cells = c.split(/<td valign="top">/).slice(1, 3).map(x => x.split(/<\/td>|<\/tr>/)[0].split(/<br\s*\/?>/).map(decode).filter(Boolean));
+    return { time: cells[0] || [], weather: cells[1] || [] };
+  });
+  out.habitats = names.map((name, i) => ({ name, areas: areas[i] || [], rarity: rarity[i] || '', ...(tw[i] || { time: [], weather: [] }) }));
+  return out;
 }
 
 const bySlug = new Map();
@@ -49,15 +65,6 @@ for (const flavor of FLAVORS) {
   }
 }
 
-// Some Pokémon (mostly newer ones) are missing from the flavor lists: read their own Pokédex page ("Sour Flavors")
-for (const mon of bySlug.values()) {
-  if (mon.flavor) continue;
-  const html = await page(`pokedex/${mon.slug}.shtml`);
-  const fav = decode(html).match(new RegExp(`\\b(${FLAVORS.join('|')}) flavors?\\b`, 'i'));
-  if (fav) mon.flavor = FLAVORS.find(f => f.toLowerCase() === fav[1].toLowerCase());
-}
-
-const titleCase = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
 for (const p of pokemonRows(await page('litter.shtml'))) {
   const mon = bySlug.get(p.slug);
   const item = decode((p.cells[p.cells.length - 1].match(/<img[^>]*alt="([^"]+)"/) || [])[1] || '');
@@ -66,12 +73,22 @@ for (const p of pokemonRows(await page('litter.shtml'))) {
   if (!mon.specialties.includes('Litter')) mon.specialties.push('Litter');
 }
 
+// Each Pokémon's own page (also fills in favorite flavors missing from the flavor lists)
+let n = 0;
+for (const mon of bySlug.values()) {
+  if (++n % 50 === 0) console.log(`  ${n} / ${bySlug.size} Pokémon pages`);
+  const d = details(await page(`pokedex/${mon.slug}.shtml`));
+  mon.flavor = mon.flavor || d.flavor;
+  Object.assign(mon, { ideal: d.ideal, likes: d.likes, habitats: d.habitats });
+}
+
 const pokemon = [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
 const missing = k => pokemon.filter(p => !p[k] || (Array.isArray(p[k]) && !p[k].length)).map(p => p.name);
 console.log(`${pokemon.length} Pokémon`);
 console.log(`No favorite flavor: ${missing('flavor').join(', ') || 'none'}`);
 console.log(`No specialty: ${missing('specialties').join(', ') || 'none'}`);
+console.log(`No habitat: ${missing('habitats').join(', ') || 'none'}`);
 console.log(`Litter without item: ${pokemon.filter(p => p.specialties.includes('Litter') && !p.litter).map(p => p.name).join(', ') || 'none'}`);
 writeFileSync(new URL('../pokemon.json', import.meta.url),
   JSON.stringify({ source: 'Serebii.net', updated: new Date().toISOString().slice(0, 10), pokemon }, null, 0)
-    .replace(/\},\{/g, '},\n{') + '\n');
+    .replace(/\},\{"name"/g, '},\n{"name"') + '\n');
