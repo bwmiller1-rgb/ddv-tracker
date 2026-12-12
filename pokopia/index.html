@@ -79,6 +79,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .lrow.done input.text,.lrow.done .who{text-decoration:line-through;color:var(--cardMuted)}
 .check{width:40px;height:40px;padding:0;font-size:1.15rem;flex:none}
 .check.on{background:var(--have);color:#fff;border:none}
+.chGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
+.chGroups h3{margin:2px 0 0;font-size:.9rem;color:var(--cardMuted)}
+.chGroups .lrow input.text{border-bottom:1px dashed var(--fieldBorder)}
 .mini{background:transparent;border:none;color:var(--cardMuted);padding:4px 8px;font-size:1.05rem;flex:none}
 .who{font-weight:700}
 .sub{font-size:.85rem;color:var(--cardMuted)}
@@ -221,6 +224,12 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
     <p class="limits">Each area maxes out at Environment Level 10, 1,024 growing trees, flowers &amp; crops (fully grown ones don't count), 1,024 lights &amp; other powered items, 128 generators (Gens) and 256 power poles / transmitters. Tap a chip when that area hits its limit (hover over or tap one to see its limit). 🏠 counts the Pokémon in that biome set to live in a house.</p>
   </div>
 
+  <button class="secHead" data-sec="challenges"><span class="caret">▾</span>🏆 Daily challenges <span class="secCount" id="challengesCount"></span></button>
+  <div class="section" data-sec="challenges"><div class="panel">
+    <div class="chGroups" id="challengeList"></div>
+    <p class="empty" style="margin:0">Type in today's challenges. They and their checkmarks clear at 5:00 AM, when the game's day changes.</p>
+  </div></div>
+
   <button class="secHead" data-sec="tasks"><span class="caret">▾</span>✅ Daily tasks <span class="secCount" id="tasksCount"></span></button>
   <div class="section" data-sec="tasks"><div class="panel">
     <div class="addRow"><input id="taskInput" placeholder="Add a task…" autocomplete="off"><button id="taskAdd">Add</button></div>
@@ -340,8 +349,9 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
   </div>
   <div class="setRow">
     <label>Daily tasks reset at <input type="time" id="resetTime"></label>
-    <button id="resetNow">Reset daily tasks now</button>
+    <button id="resetNow">Reset daily tasks &amp; challenges now</button>
   </div>
+  <p class="credit" style="margin:4px 0 12px">Daily challenges always clear at 5:00 AM, when the game's day changes.</p>
   <div class="setRow">
     <button id="exportBtn">Copy backup text</button>
     <button id="importBtn">Paste backup text</button>
@@ -356,6 +366,7 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
 <script>
 const KEY = 'pokopiaTracker';
 const MAX_ISLANDS = 3;
+const GAME_RESET = '05:00';   // the in-game day changes at 5:00 AM local time
 // The game's areas, in story order. Bubbly Basin comes with the Expansion Pass.
 const AREAS = ['Withered Wastelands', 'Bleak Beach', 'Rocky Ridges', 'Sparkling Skylands', 'Palette Town', 'Bubbly Basin'];
 const FLAVORS = ['Sweet', 'Spicy', 'Sour', 'Bitter', 'Dry'];
@@ -385,9 +396,14 @@ function upgrade() {
   state.filter = { ...FILTER_DEFAULT, ...state.filter };
   state.tab = state.tab || 'pokemon';
   state.collapsed = state.collapsed || { unspawned: true };
-  state.resetTime = state.resetTime || '00:00';
+  // Daily tasks reset at the game's 5:00 AM day change unless she picks another time. Midnight was the old default.
+  if (!state.resetV2) { if (!state.resetTime || state.resetTime === '00:00') state.resetTime = GAME_RESET; state.resetV2 = true; }
   state.lastReset = state.lastReset || 0;
+  state.chReset = state.chReset || Date.now();   // when the daily challenges were last cleared (always at GAME_RESET)
   state.tasks = state.tasks || [];        // [{ id, text, done }] (done clears at the daily reset)
+  // The game's 3 daily challenges for the owner and 3 for the group; text and checks clear at the daily reset
+  const three = list => [0, 1, 2].map(i => ({ text: '', done: false, ...(list || [])[i] }));
+  state.challenges = { mine: three(state.challenges?.mine), group: three(state.challenges?.group) };
   state.moves = state.moves || [];        // [{ id, slug, to }] (to = biome name or "cloud:<island id>")
   state.houses = state.houses || [];      // [{ id, desc, place, mons: [{ id, slug, done }] }]
   state.have = state.have || {};          // "i:item" / "r:recipe" / "m:meal" (lower case) -> true
@@ -486,8 +502,8 @@ document.querySelectorAll('.secHead').forEach(h => h.onclick = () => {
 });
 
 // ---------- Daily tasks ----------
-function lastBoundary() {
-  const [h, m] = state.resetTime.split(':').map(Number);
+function lastBoundary(time = state.resetTime) {
+  const [h, m] = time.split(':').map(Number);
   const b = new Date(); b.setHours(h, m, 0, 0);
   if (Date.now() < b) b.setDate(b.getDate() - 1);
   return b.getTime();
@@ -497,6 +513,12 @@ function checkReset(force) {
     state.tasks.forEach(t => { t.done = false; });
     state.lastReset = Date.now();
     save(); renderTasks();
+  }
+  // The game's daily challenges change at its 5:00 AM day change
+  if (force || state.chReset < lastBoundary(GAME_RESET)) {
+    Object.values(state.challenges).forEach(g => g.forEach(c => { c.text = ''; c.done = false; }));
+    state.chReset = Date.now();
+    save(); renderChallenges();
   }
 }
 function renderTasks() {
@@ -527,6 +549,35 @@ $('taskList').addEventListener('click', e => {
 $('taskList').addEventListener('input', e => {
   const row = e.target.closest('.lrow');
   if (row && e.target.classList.contains('text')) { state.tasks.find(x => x.id === row.dataset.id).text = e.target.value; save(); }
+});
+
+// ---------- Daily challenges (3 mine + 3 group, cleared at the daily reset) ----------
+const CH_GROUPS = [['mine', '⭐ My challenges'], ['group', '👥 Group challenges']];
+function challengesCount() {
+  const all = Object.values(state.challenges).flat(), done = all.filter(c => c.done).length;
+  $('challengesCount').textContent = done ? `${done} of ${all.length} done` : '';
+}
+function renderChallenges() {
+  $('challengeList').innerHTML = CH_GROUPS.map(([g, label]) => `<div><h3>${label}</h3>${state.challenges[g].map((c, i) =>
+    `<div class="lrow ${c.done ? 'done' : ''}" data-g="${g}" data-i="${i}">
+      <button class="check ${c.done ? 'on' : ''}" data-act="toggle" aria-label="Done" aria-pressed="${c.done}">${c.done ? '✓' : ''}</button>
+      <input class="text" value="${esc(c.text)}" placeholder="Challenge ${i + 1}" aria-label="${label.replace(/^\S+\s/, '')} ${i + 1}" autocomplete="off"></div>`).join('')}</div>`).join('');
+  challengesCount();
+}
+$('challengeList').addEventListener('click', e => {
+  const row = e.target.closest('.lrow'); if (!row || !e.target.closest('[data-act="toggle"]')) return;
+  const c = state.challenges[row.dataset.g][row.dataset.i];
+  c.done = !c.done; save(); renderChallenges();
+});
+$('challengeList').addEventListener('input', e => {
+  const row = e.target.closest('.lrow');
+  if (row && e.target.classList.contains('text')) { state.challenges[row.dataset.g][row.dataset.i].text = e.target.value; save(); }
+});
+// Enter jumps to the next challenge box
+$('challengeList').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.classList.contains('text')) return;
+  const boxes = [...$('challengeList').querySelectorAll('input.text')], next = boxes[boxes.indexOf(e.target) + 1];
+  next ? next.focus() : e.target.blur();
 });
 
 // ---------- Pokémon to move ----------
@@ -1073,7 +1124,7 @@ $('goIslands').onclick = () => {
 $('theme').value = state.theme;
 $('theme').onchange = e => { state.theme = e.target.value; save(); applyTheme(); };
 $('resetTime').value = state.resetTime;
-$('resetTime').onchange = e => { state.resetTime = e.target.value || '00:00'; save(); checkReset(); };
+$('resetTime').onchange = e => { state.resetTime = e.target.value || GAME_RESET; save(); checkReset(); };
 $('resetNow').onclick = () => checkReset(true);
 $('exportBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(JSON.stringify(state)); alert('Backup copied! Paste it into a note to keep it safe.'); }
@@ -1129,7 +1180,7 @@ $('loadFileInput').onchange = async e => {
 
 // ---------- Start ----------
 function renderAll() {
-  syncSections(); renderIslands(); renderTasks(); renderMoves(); renderHouses(); renderUnspawned(); renderScores();
+  syncSections(); renderIslands(); renderTasks(); renderChallenges(); renderMoves(); renderHouses(); renderUnspawned(); renderScores();
   fillFilters(); render(); showTab();
 }
 renderAll();
