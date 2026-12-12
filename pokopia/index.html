@@ -199,6 +199,7 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
 <header>
   <h1>Felina's Pokopia Tracker</h1>
   <div class="backupRow">
+    <button id="refreshBtn" title="Get the newest version of the tracker (your data stays)">🔄 Refresh</button>
     <button id="saveFileBtn" title="Save to Files → iCloud Drive">💾 Backup</button>
     <button id="loadFileBtn" title="Load a backup file">📂 Restore</button>
     <input type="file" id="loadFileInput" accept=".json,application/json,text/plain" hidden>
@@ -1094,6 +1095,21 @@ function restoreBackup(text) {
 $('importBtn').onclick = () => { const t = prompt('Paste your backup text:'); if (t) restoreBackup(t); };
 // Backup file: the share sheet lets you "Save to Files" (e.g. iCloud Drive); other browsers just download it
 const BACKUP_FILE = 'pokopia-tracker-backup.json';
+// Refresh: fetch the newest page and data past the browser's cache, then reload. Saved data is untouched.
+$('refreshBtn').onclick = async () => {
+  const b = $('refreshBtn');
+  b.disabled = true; b.textContent = '🔄 Refreshing…';
+  save();
+  try {
+    const urls = [location.href.split('#')[0], 'pokemon.json', 'items.json', 'areas.json'];
+    const res = await Promise.all(urls.map(u => fetch(u, { cache: 'reload' })));
+    if (res.some(r => !r.ok)) throw 0;
+    location.reload();
+  } catch {
+    b.disabled = false; b.textContent = '🔄 Refresh';
+    alert("Couldn't reach the tracker. Check the internet connection and try again.");
+  }
+};
 $('saveFileBtn').onclick = async () => {
   const file = new File([JSON.stringify({ ...state, savedAt: Date.now() })], BACKUP_FILE, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
