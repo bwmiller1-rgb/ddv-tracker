@@ -19,7 +19,7 @@ A separate tracker for Pokémon Pokopia lives in the `pokopia/` folder (its own 
 - **Every Pokémon** (392, A–Z) with a picture, specialties, favorite flavor, habitats, likes and, for Litter Pokémon, what it litters.
 - **Comfy level** (Awesome → Iffy), a ⭐ favorite button and a ✨ perfect-sync toggle on each card.
 - **Lives in:** mark each Pokémon as living in a house or a habitat.
-- **Biome scorecards:** per biome, the Environment Level (1–10), what has maxed out (trees, lights, generators, power poles) and how many of its Pokémon live in houses.
+- **Biome scorecards:** per biome, the Environment Level (1–10), what has maxed out (trees, lights, generators, power poles), how many of its Pokémon live in houses, and hand-counted totals for each comfy level.
 - **Biome:** pick where each Pokémon lives (Withered Wastelands, Bleak Beach, Rocky Ridges, Sparkling Skylands, Palette Town, Bubbly Basin).
 - **Cloud islands:** name up to three in Settings, then tap the island chips on a card to mark which islands a Pokémon is on.
 - **Filters:** name, favorites, biome, cloud island, specialty (plus litter item when Litter is picked), one or more than one specialty, favorite flavor, comfy / sync, house / habitat, and event / DLC.
