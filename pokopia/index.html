@@ -99,6 +99,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .score .sChips{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .score .chip{padding:4px 2px;font-size:.78rem;white-space:nowrap}
 .score .chip.on{background:#2f9e5b;border-color:#2f9e5b}
+#tip{position:absolute;z-index:50;max-width:240px;padding:7px 10px;border-radius:10px;background:#1b1b1b;color:#fff;font-size:.82rem;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
 .score .sHouse{font-size:.9rem;font-weight:700}
 .sbar{height:8px;border-radius:999px;background:var(--fieldBorder);overflow:hidden}
 .sbar span{display:block;height:100%;background:#3b7dd8}
@@ -216,7 +217,7 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
   <button class="secHead" data-sec="scores"><span class="caret">▾</span>📊 Biome scorecards <span class="secCount" id="scoresCount"></span></button>
   <div class="section" data-sec="scores">
     <div class="scores" id="scoreList"></div>
-    <p class="limits">Each area maxes out at Environment Level 10, 1,024 growing trees, flowers &amp; crops (fully grown ones don't count), 1,024 lights &amp; other powered items, 128 generators (Gens) and 256 power poles / transmitters. Tap a chip when that area hits its limit. 🏠 counts the Pokémon in that biome set to live in a house.</p>
+    <p class="limits">Each area maxes out at Environment Level 10, 1,024 growing trees, flowers &amp; crops (fully grown ones don't count), 1,024 lights &amp; other powered items, 128 generators (Gens) and 256 power poles / transmitters. Tap a chip when that area hits its limit (hover over or tap one to see its limit). 🏠 counts the Pokémon in that biome set to live in a house.</p>
   </div>
 
   <button class="secHead" data-sec="tasks"><span class="caret">▾</span>✅ Daily tasks <span class="secCount" id="tasksCount"></span></button>
@@ -349,6 +350,7 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
 </details>
 
 <div id="acBox" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
 
 <script>
 const KEY = 'pokopiaTracker';
@@ -364,7 +366,13 @@ const SOURCE_BADGE = { 'Event': ['Event', 'ev'], 'Bubbly Basin': ['Bubbly Basin 
 const FILTER_DEFAULT = { q: '', area: 'all', cloud: 'all', spec: 'all', specN: 'all', litter: 'all', flavor: 'all', comfy: 'all', home: 'all', source: 'all' };
 const HOMES = [['house', '🏠 House'], ['habitat', '🌿 Habitat']];
 // What can max out in each area (Serebii: Environment Level, Flowers & Plants, Electricity Generation, patch 1.1)
-const LIMITS = [['trees', '🌳 Trees', 'Trees, flowers & crops'], ['lights', '💡 Lights', 'Lights & powered items'], ['gens', '⚡ Gens', 'Generators'], ['poles', '📡 Poles', 'Power poles & transmitters']];
+// [key, chip label, what it counts, the in-game limit per area]
+const LIMITS = [
+  ['trees', '🌳 Trees', 'Trees, flowers & crops', 'Max 1,024 growing trees, flowers & crops at once. Fully grown and dried-up plants don\'t count.'],
+  ['lights', '💡 Lights', 'Lights & powered items', 'Max 1,024 lights & other items that use electricity.'],
+  ['gens', '⚡ Gens', 'Generators', 'Max 128 generators (mini generators, windmills, waterwheels). Furnaces aren\'t part of this limit.'],
+  ['poles', '📡 Poles', 'Power poles & transmitters', 'Max 256 power poles & wireless transmitters. Any more won\'t carry power.']];
+const LV_TIP = 'Max Environment Level is 10.';
 const LIST_FILTER_DEFAULT = { q: '', cat: 'all', dlc: 'all', flavor: 'all', hide: false };
 
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
@@ -646,10 +654,10 @@ function renderScores() {
     if (isMaxed(sc)) maxed++;
     return `<div class="score ${isMaxed(sc) ? 'maxed' : ''}" data-area="${esc(a)}">
       <div class="sName">${esc(a)}</div>
-      <select data-s="lv" aria-label="Environment level for ${esc(a)}">${opt(0, 'Env. level —', sc.lv || 0)}${
+      <select data-s="lv" data-tip="${LV_TIP}" aria-label="Environment level for ${esc(a)} (max 10)">${opt(0, 'Env. level —', sc.lv || 0)}${
         Array.from({ length: 10 }, (_, i) => opt(i + 1, `Env. level ${i + 1}${i === 9 ? ' ⭐' : ''}`, sc.lv)).join('')}</select>
       <div class="sLabel">Maxed out:</div>
-      <div class="sChips">${LIMITS.map(([k, l, t]) => `<button class="chip ${sc[k] ? 'on' : ''}" data-s="${k}" title="${t}" aria-label="Maxed out: ${t}" aria-pressed="${!!sc[k]}">${l}</button>`).join('')}</div>
+      <div class="sChips">${LIMITS.map(([k, l, t, tip]) => `<button class="chip ${sc[k] ? 'on' : ''}" data-s="${k}" data-tip="${esc(tip)}" aria-label="Maxed out: ${t}. ${esc(tip)}" aria-pressed="${!!sc[k]}">${l}</button>`).join('')}</div>
       <div class="sHouse">🏠 ${housed} of ${here.length} in houses</div>
       <div class="sbar"><span style="width:${here.length ? Math.round(housed / here.length * 100) : 0}%"></span></div>
     </div>`;
@@ -663,7 +671,27 @@ $('scoreList').addEventListener('change', e => {
 $('scoreList').addEventListener('click', e => {
   const b = e.target.closest('button[data-s]'), card = e.target.closest('.score'); if (!b || !card) return;
   const sc = scoreOf(card.dataset.area); sc[b.dataset.s] = !sc[b.dataset.s]; save(); renderScores();
+  // The chip was redrawn: keep (mouse) or briefly show (touch, which has no hover) its limit
+  const nb = $('scoreList').querySelector(`.score[data-area="${CSS.escape(card.dataset.area)}"] [data-s="${b.dataset.s}"]`);
+  if (nb && (lastPointer !== 'mouse' || !$('tip').hidden)) showTip(nb, lastPointer === 'mouse' ? 0 : 2500);
 });
+
+// ---------- Hover tips (the scorecard limits) ----------
+let lastPointer = 'mouse', tipTimer = 0;
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (!e.target.closest('[data-tip]')) hideTip(); }, true);
+function showTip(el, ms) {
+  const tip = $('tip'); clearTimeout(tipTimer);
+  tip.textContent = el.dataset.tip; tip.hidden = false;
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 8);
+  const top = r.top - h - 8 < 0 ? r.bottom + 8 : r.top - h - 8;   // above the chip, or below if there's no room
+  Object.assign(tip.style, { left: left + scrollX + 'px', top: top + scrollY + 'px' });
+  if (ms) tipTimer = setTimeout(hideTip, ms);
+}
+function hideTip() { clearTimeout(tipTimer); $('tip').hidden = true; }
+$('scoreList').addEventListener('pointerover', e => { const el = e.target.closest('[data-tip]'); if (el && e.pointerType === 'mouse') showTip(el, 0); });
+$('scoreList').addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && e.target.closest('[data-tip]') && !e.relatedTarget?.closest?.('[data-tip]')) hideTip(); });
+addEventListener('scroll', hideTip, { passive: true });
 
 // ---------- Not spawned yet (main game + DLC Pokémon that aren't in a biome) ----------
 const isUnspawned = p => p.dex !== 'Event' && p.slug !== 'ditto' && !monState(p.slug).area;
