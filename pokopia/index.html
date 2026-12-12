@@ -38,7 +38,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);padding:calc(env(safe-area-inset-top) + 8px) 16px 40px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0 6px}
 h1{margin:0;font-size:1.6rem;color:var(--accent)}
 h2{margin:0;font-size:1.1rem;color:var(--accent)}
 button,select,input,textarea{font:inherit;color:var(--cardText);background:var(--field);border:1px solid var(--fieldBorder);border-radius:10px;padding:10px}
@@ -46,24 +46,73 @@ button{cursor:pointer;background:var(--btn)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .backupRow{display:flex;gap:8px}
 .backupRow button{padding:6px 12px;font-size:.9rem;font-weight:600}
+/* Tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0 12px;max-width:560px}
+.tab{padding:6px 4px;font-size:.88rem;white-space:nowrap;text-align:center;font-weight:700;border-radius:999px;background:transparent;color:var(--muted);border:1px solid var(--muted)}
+.tab.on{background:var(--accent);color:#1d1838;border-color:var(--accent)}
+.view.hidden{display:none}
 /* Filters */
 .filterBar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-items:end;gap:8px 12px;margin:4px 0 10px;max-width:1100px}
 .filterBar label{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:.85rem;font-weight:600;min-width:0}
+.filterBar label.check{flex-direction:row;align-items:center;gap:8px;font-size:.95rem;padding-bottom:8px;white-space:nowrap}
+.filterBar label.check input{width:22px;min-width:22px;height:22px;padding:0;flex:none}
 .filterBar select,.filterBar input{width:100%;min-width:0;padding:7px 10px;font-size:1rem;font-weight:400}
 .filterBar .on select{background:var(--accent);border-color:var(--accent)}
 .clearBtn{padding:7px 12px;font-size:.9rem;font-weight:600}
 .count{color:var(--muted);margin:0 0 10px}
 .hint{color:var(--muted);font-size:.9rem;margin:0 0 10px}
 .hint button{padding:2px 8px;font-size:.85rem}
+/* Collapsible list sections at the top */
+.secHead{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 6px;padding:0;background:transparent;border:none;color:var(--accent);font-size:1.15rem;font-weight:800;text-align:left}
+.secHead .caret{display:inline-block;width:1em;transition:transform .15s}
+.secHead.closed .caret{transform:rotate(-90deg)}
+.secHead .secCount{font-size:.9rem;font-weight:600;color:var(--muted)}
+.section.closed{display:none}
+.panel{background:var(--card);color:var(--cardText);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;max-width:760px}
+.addRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.addRow input{flex:1 1 160px;min-width:0;padding:8px 10px}
+.addRow button{padding:8px 14px;font-weight:700}
+.lrow{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--fieldBorder)}
+.lrow:first-of-type{border-top:none}
+.lrow .grow{flex:1;min-width:0}
+.lrow input.text{flex:1;min-width:0;border:none;background:transparent;padding:6px 2px;font-size:1rem}
+.lrow.done input.text,.lrow.done .who{text-decoration:line-through;color:var(--cardMuted)}
+.check{width:40px;height:40px;padding:0;font-size:1.15rem;flex:none}
+.check.on{background:var(--have);color:#fff;border:none}
+.mini{background:transparent;border:none;color:var(--cardMuted);padding:4px 8px;font-size:1.05rem;flex:none}
+.who{font-weight:700}
+.sub{font-size:.85rem;color:var(--cardMuted)}
+.empty{color:var(--cardMuted);font-size:.9rem;margin:2px 0}
+.house{border:1px solid var(--fieldBorder);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:#ffffff80}
+.houseHead{display:flex;gap:6px;align-items:center}
+.houseHead input{padding:6px 8px;font-weight:700}
+.houseHead .desc{flex:3 1 0;min-width:0}
+.houseHead .place{flex:2 1 0;min-width:0}
+.mon{width:40px;height:40px;flex:none;object-fit:contain}
+.unspawned{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.uchip{display:flex;align-items:center;gap:6px;text-align:left;padding:4px 8px 4px 4px;border-radius:12px;background:#ffffff;border:1px solid var(--fieldBorder)}
+.uchip .who{font-size:.95rem}
+.uchip .sub{font-size:.75rem;line-height:1.2}
+/* Autocomplete suggestions */
+#acBox{position:absolute;z-index:50;background:#fff;color:#141414;border:1px solid #999;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3);overflow:hidden;max-height:320px;overflow-y:auto}
+#acBox button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;border-radius:0;background:#fff;padding:6px 10px;border-bottom:1px solid #eee}
+#acBox button:hover,#acBox button.hl{background:#e8f4ee}
+#acBox img{width:32px;height:32px}
+#acBox small{color:#666;margin-left:auto;font-size:.8rem}
 /* Pokémon cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .card{background:var(--card);color:var(--cardText);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;border:3px solid transparent}
 .card.has{border-color:var(--have);background:var(--haveBg)}
-.top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card.synced{box-shadow:0 0 0 2px #ffc20e,0 0 14px rgba(255,194,14,.55)}
+.top{display:flex;align-items:center;gap:8px}
+.top .pic{width:56px;height:56px;flex:none;object-fit:contain}
+.top .title{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
 .name{font-size:1.2rem;font-weight:800}
 .no{font-size:.85rem;color:var(--cardMuted)}
-.src{margin-left:auto;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#6b4fd8;color:#fff;white-space:nowrap}
+.src{font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#6b4fd8;color:#fff;white-space:nowrap}
 .src.ev{background:#d9534f}
+.sync{flex:none;background:transparent;border:2px solid transparent;border-radius:999px;padding:4px 8px;font-size:1.25rem;line-height:1;filter:grayscale(1);opacity:.35}
+.sync.on{filter:none;opacity:1;background:#fff3c4;border-color:#ffc20e}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.88rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffffff;border:1px solid var(--fieldBorder)}
 .tag.litter{background:#fff3cf;border-color:#e2c46b}
@@ -71,19 +120,56 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .flav.Sweet{background:#ffc6dd}.flav.Spicy{background:#ffb7a8}.flav.Sour{background:#fbe98a}
 .flav.Bitter{background:#bfe7a6}.flav.Dry{background:#b5d4ff}.flav.none{background:#e4e4e4}
 .field{display:flex;align-items:center;gap:8px}
-.field.cloudRow{align-items:flex-start}
-.cloudRow .fieldLabel{padding-top:6px}
 .fieldLabel{font-size:.85rem;font-weight:700;color:var(--cardMuted);width:62px;flex:none}
 .field select{flex:1;min-width:0;padding:8px;font-weight:700}
+.field.cloudRow{align-items:flex-start}
+.cloudRow .fieldLabel{padding-top:6px}
 .clouds{display:flex;flex-wrap:wrap;gap:6px;flex:1}
 .chip{padding:5px 11px;font-size:.9rem;border-radius:999px;font-weight:600}
 .chip.on{background:#3b7dd8;color:#fff;border-color:#3b7dd8}
+/* Comfy level colors */
+select[data-f="comfy"][data-v="Iffy"]{background:#f3d1cc}
+select[data-f="comfy"][data-v="Average"]{background:#f1ead0}
+select[data-f="comfy"][data-v="Nice"]{background:#d7ecd0}
+select[data-f="comfy"][data-v="Great"]{background:#b9e3c4}
+select[data-f="comfy"][data-v="Awesome"]{background:#8fd6a8}
+.more{font-size:.88rem;color:var(--cardMuted)}
+.more summary{cursor:pointer;font-weight:700;color:var(--cardMuted);font-size:.85rem}
+.more p{margin:4px 0}
 .noteBtn{align-self:flex-start;background:transparent;border:none;padding:0;font-size:.85rem;font-weight:600;color:var(--cardMuted)}
 .card textarea{width:100%;min-height:52px;resize:vertical;font-size:1rem}
-.empty{color:var(--muted)}
+/* Checklists (items, recipes) */
+.colTotal{color:var(--muted);margin:0 0 6px;font-weight:600}
+.bar{height:10px;border-radius:999px;background:#ffffff30;overflow:hidden;margin:0 0 12px;max-width:760px}
+.bar span{display:block;height:100%;background:var(--accent)}
+.clist{display:flex;flex-direction:column;gap:6px;max-width:900px}
+.citem{display:flex;gap:10px;align-items:flex-start;background:var(--card);color:var(--cardText);border-radius:12px;padding:8px 12px}
+.citem.have{background:var(--haveBg)}
+.citem .body{flex:1;min-width:0}
+.citem .head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.citem b{font-size:1.02rem}
+.citem .meta{font-size:.85rem;color:var(--cardMuted);margin-top:2px}
+.citem .check{width:36px;height:36px;font-size:1rem}
+.catTag{font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#ffffff;border:1px solid var(--fieldBorder)}
+.moreBtn{margin:10px 0;font-weight:700}
+.subTabs{display:flex;gap:6px;margin:0 0 10px}
+@media (max-width:420px){.tabs .tab{font-size:.8rem;border-radius:14px;line-height:1.15}.tabs .ti{display:block;font-size:1.1rem}}
+/* Areas tab */
+.areaChips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.areaChips .chip{background:transparent;color:var(--muted);border-color:var(--muted)}
+.areaChips .chip.on{background:var(--accent);color:#1d1838;border-color:var(--accent)}
+.areaLabel{color:var(--muted);font-size:.85rem;font-weight:700;margin:8px 0 2px}
+.rgroup{background:var(--card);color:var(--cardText);border-radius:14px;padding:10px 14px;margin:0 0 10px;max-width:900px}
+.rgroup h3{margin:0 0 6px;font-size:1rem}
+.rlist{display:flex;flex-wrap:wrap;gap:5px}
+.rlist>span{font-size:.88rem;padding:2px 9px;border-radius:999px;background:#fff;border:1px solid var(--fieldBorder)}
+.rlist>span.focus{background:#fff3cf;border-color:#e2c46b;font-weight:700}
+.rlist>span.hit{background:var(--accent);border-color:var(--accent);font-weight:700}
+.lv{font-size:.8rem;font-weight:800;color:var(--cardMuted);margin:6px 0 3px}
+.found{display:flex;flex-direction:column;gap:6px;max-width:900px;margin-bottom:12px}
 /* Settings */
-details{margin-top:28px;color:var(--muted)}
-summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:1.1rem}
+details.settings{margin-top:28px;color:var(--muted)}
+details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:1.1rem}
 .setRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .islandList{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-width:420px}
 .island{display:flex;gap:8px;align-items:center}
@@ -104,21 +190,117 @@ summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:1.1rem}
   </div>
 </header>
 
-<div class="filterBar">
-  <label>Find <input id="find" placeholder="Pokémon name" autocomplete="off"></label>
-  <label>Biome <select id="fArea"></select></label>
-  <label>Cloud island <select id="fCloud"></select></label>
-  <label>Specialty <select id="fSpec"></select></label>
-  <label id="litterBox">Litters <select id="fLitter"></select></label>
-  <label>Favorite flavor <select id="fFlavor"></select></label>
-  <label>Event / DLC <select id="fSource"></select></label>
-  <button id="clearBtn" class="clearBtn">✕ Clear</button>
-</div>
-<p class="hint" id="islandHint" hidden>☁️ No cloud islands set up yet. <button id="goIslands">Add one</button></p>
-<p class="count" id="count">Loading Pokémon…</p>
-<div class="grid" id="list"></div>
+<nav class="tabs">
+  <button class="tab" data-tab="pokemon"><span class="ti">🐾</span> Pokémon</button>
+  <button class="tab" data-tab="areas"><span class="ti">🗺️</span> Areas</button>
+  <button class="tab" data-tab="items"><span class="ti">📦</span> Items</button>
+  <button class="tab" data-tab="recipes"><span class="ti">🔨</span> Recipes</button>
+</nav>
 
-<details id="settings">
+<!-- ============ Pokémon tab ============ -->
+<div class="view" id="pokemonView">
+  <button class="secHead" data-sec="tasks"><span class="caret">▾</span>✅ Daily tasks <span class="secCount" id="tasksCount"></span></button>
+  <div class="section" data-sec="tasks"><div class="panel">
+    <div class="addRow"><input id="taskInput" placeholder="Add a task…" autocomplete="off"><button id="taskAdd">Add</button></div>
+    <div id="taskList"></div>
+  </div></div>
+
+  <button class="secHead" data-sec="moves"><span class="caret">▾</span>🚚 Pokémon to move <span class="secCount" id="movesCount"></span></button>
+  <div class="section" data-sec="moves"><div class="panel">
+    <div class="addRow">
+      <input id="moveMon" data-ac="mon" placeholder="Pokémon" autocomplete="off">
+      <input id="moveTo" data-ac="place" placeholder="Move to (biome or cloud island)" autocomplete="off">
+      <button id="moveAdd">Add</button>
+    </div>
+    <div id="moveList"></div>
+  </div></div>
+
+  <button class="secHead" data-sec="houses"><span class="caret">▾</span>🏠 Open housing <span class="secCount" id="housesCount"></span></button>
+  <div class="section" data-sec="houses"><div class="panel">
+    <div class="addRow">
+      <input id="houseDesc" placeholder="House (e.g. Leaf hut by the river)" autocomplete="off">
+      <input id="housePlace" data-ac="place" placeholder="Biome" autocomplete="off">
+      <button id="houseAdd">Add house</button>
+    </div>
+    <div id="houseList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div></div>
+
+  <div id="unspawnedWrap">
+    <button class="secHead" data-sec="unspawned"><span class="caret">▾</span>🌱 Not spawned yet <span class="secCount" id="unspawnedCount"></span></button>
+    <div class="section" data-sec="unspawned"><div class="panel" style="max-width:none">
+      <p class="sub" style="margin:0">Pokémon from the main game and DLC that aren't in a biome yet, with the habitats that attract them. Tap one to find it below.</p>
+      <div class="unspawned" id="unspawnedList"></div>
+    </div></div>
+  </div>
+
+  <h2 style="margin:22px 0 8px;font-size:1.25rem">All Pokémon</h2>
+  <div class="filterBar">
+    <label>Find <input id="find" placeholder="Pokémon name" autocomplete="off"></label>
+    <label>Biome <select id="fArea"></select></label>
+    <label>Cloud island <select id="fCloud"></select></label>
+    <label>Specialty <select id="fSpec"></select></label>
+    <label id="litterBox">Litters <select id="fLitter"></select></label>
+    <label>Favorite flavor <select id="fFlavor"></select></label>
+    <label>Comfy level <select id="fComfy"></select></label>
+    <label>Event / DLC <select id="fSource"></select></label>
+    <button id="clearBtn" class="clearBtn">✕ Clear</button>
+  </div>
+  <p class="hint" id="islandHint" hidden>☁️ No cloud islands set up yet. <button id="goIslands">Add one</button></p>
+  <p class="count" id="count">Loading Pokémon…</p>
+  <div class="grid" id="list"></div>
+</div>
+
+<!-- ============ Areas tab ============ -->
+<div class="view" id="areasView">
+  <div class="filterBar" style="grid-template-columns:minmax(200px,360px)">
+    <label>Where can I find… <input id="resFind" placeholder="e.g. Copper ore" autocomplete="off"></label>
+  </div>
+  <div class="found" id="resFound"></div>
+  <div class="areaLabel">Areas</div>
+  <div class="areaChips" id="areaChips"></div>
+  <div class="areaLabel">Dream Islands</div>
+  <div class="areaChips" id="dreamChips"></div>
+  <div class="areaLabel" id="cloudLabel">Your cloud islands</div>
+  <div class="areaChips" id="cloudChips"></div>
+  <div id="areaDetail"></div>
+</div>
+
+<!-- ============ Items tab ============ -->
+<div class="view" id="itemsView">
+  <div class="colTotal" id="itemTotal"></div>
+  <div class="bar"><span id="itemBar"></span></div>
+  <div class="filterBar">
+    <label>Find <input id="itemFind" placeholder="Item or where" autocomplete="off"></label>
+    <label>Category <select id="itemCat"></select></label>
+    <label>DLC <select id="itemDlc"></select></label>
+    <label class="check"><input type="checkbox" id="itemHide"> Hide ones I have</label>
+    <button id="itemClear" class="clearBtn">✕ Clear</button>
+  </div>
+  <p class="count" id="itemCount"></p>
+  <div class="clist" id="itemList"></div>
+</div>
+
+<!-- ============ Recipes tab ============ -->
+<div class="view" id="recipesView">
+  <div class="subTabs">
+    <button class="tab" data-rkind="craft">🔨 Crafting</button>
+    <button class="tab" data-rkind="meal">🍳 Meals</button>
+  </div>
+  <div class="colTotal" id="recTotal"></div>
+  <div class="bar"><span id="recBar"></span></div>
+  <div class="filterBar">
+    <label>Find <input id="recFind" placeholder="Recipe, material or where" autocomplete="off"></label>
+    <label>Category <select id="recCat"></select></label>
+    <label id="recFlavorBox">Flavor <select id="recFlavor"></select></label>
+    <label>DLC <select id="recDlc"></select></label>
+    <label class="check"><input type="checkbox" id="recHide"> <span id="recHideLabel">Hide ones I have</span></label>
+    <button id="recClear" class="clearBtn">✕ Clear</button>
+  </div>
+  <p class="count" id="recCount"></p>
+  <div class="clist" id="recList"></div>
+</div>
+
+<details class="settings" id="settings">
   <summary>Cloud islands, settings &amp; backup</summary>
   <h2 style="margin-top:14px">☁️ Cloud islands</h2>
   <div class="islandList" id="islandList"></div>
@@ -133,12 +315,18 @@ summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:1.1rem}
     </select></label>
   </div>
   <div class="setRow">
+    <label>Daily tasks reset at <input type="time" id="resetTime"></label>
+    <button id="resetNow">Reset daily tasks now</button>
+  </div>
+  <div class="setRow">
     <button id="exportBtn">Copy backup text</button>
     <button id="importBtn">Paste backup text</button>
   </div>
   <p class="credit">Everything is saved in this browser on this device. Use 💾 Backup to keep a copy, and 📂 Restore to load it on another device.</p>
-  <p class="credit" id="credit">Pokémon data courtesy of <a href="https://www.serebii.net/pokemonpokopia/" target="_blank" rel="noopener">Serebii.net</a>.</p>
+  <p class="credit" id="credit">Pokémon, item and area data courtesy of <a href="https://www.serebii.net/pokemonpokopia/" target="_blank" rel="noopener">Serebii.net</a>. Pokémon pictures from <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokeAPI</a>.</p>
 </details>
+
+<div id="acBox" hidden></div>
 
 <script>
 const KEY = 'pokopiaTracker';
@@ -146,23 +334,40 @@ const MAX_ISLANDS = 3;
 // The game's areas, in story order. Bubbly Basin comes with the Expansion Pass.
 const AREAS = ['Withered Wastelands', 'Bleak Beach', 'Rocky Ridges', 'Sparkling Skylands', 'Palette Town', 'Bubbly Basin'];
 const FLAVORS = ['Sweet', 'Spicy', 'Sour', 'Bitter', 'Dry'];
+const COMFY = ['Iffy', 'Average', 'Nice', 'Great', 'Awesome'];
 // Which Pokédex a Pokémon comes from (pokemon.json "dex": '' = main game)
 const SOURCES = [['main', 'Main game'], ['Event', 'Event'], ['Bubbly Basin', 'Bubbly Basin (DLC)'], ['Dazzling Decorations', 'Dazzling Decorations (DLC)']];
+const DLC_PACKS = ['Bubbly Basin', 'Dazzling Decorations'];
 const SOURCE_BADGE = { 'Event': ['Event', 'ev'], 'Bubbly Basin': ['Bubbly Basin DLC', ''], 'Dazzling Decorations': ['Dazzling DLC', ''] };
-const FILTER_DEFAULT = { q: '', area: 'all', cloud: 'all', spec: 'all', litter: 'all', flavor: 'all', source: 'all' };
+const FILTER_DEFAULT = { q: '', area: 'all', cloud: 'all', spec: 'all', litter: 'all', flavor: 'all', comfy: 'all', source: 'all' };
+const LIST_FILTER_DEFAULT = { q: '', cat: 'all', dlc: 'all', flavor: 'all', hide: false };
 
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
 function upgrade() {
-  state.mons = state.mons || {};          // Pokémon slug -> { area, clouds: [island id], note }
+  state.mons = state.mons || {};          // Pokémon slug -> { area, clouds: [island id], note, comfy, sync }
   state.islands = state.islands || [];    // [{ id, name }]
   state.theme = state.theme || 'green';
   state.filter = { ...FILTER_DEFAULT, ...state.filter };
+  state.tab = state.tab || 'pokemon';
+  state.collapsed = state.collapsed || { unspawned: true };
+  state.resetTime = state.resetTime || '00:00';
+  state.lastReset = state.lastReset || 0;
+  state.tasks = state.tasks || [];        // [{ id, text, done }] (done clears at the daily reset)
+  state.moves = state.moves || [];        // [{ id, slug, to }] (to = biome name or "cloud:<island id>")
+  state.houses = state.houses || [];      // [{ id, desc, place, mons: [{ id, slug, done }] }]
+  state.have = state.have || {};          // "i:item" / "r:recipe" / "m:meal" (lower case) -> true
+  state.itemFilter = { ...LIST_FILTER_DEFAULT, ...state.itemFilter };
+  state.recFilter = { ...LIST_FILTER_DEFAULT, ...state.recFilter };
+  state.recKind = state.recKind || 'craft';
+  state.areaSel = state.areaSel || AREAS[0];
 }
 upgrade();
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const newId = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
 const applyTheme = () => document.documentElement.dataset.theme = state.theme;
+const $ = id => document.getElementById(id);
+const opt = (value, label, sel) => `<option value="${esc(value)}" ${sel === value ? 'selected' : ''}>${esc(label)}</option>`;
 applyTheme();
 
 let POKEMON = [];
@@ -171,15 +376,255 @@ const monState = slug => state.mons[slug] || { area: '', clouds: [], note: '' };
 const monEntry = slug => state.mons[slug] || (state.mons[slug] = { area: '', clouds: [], note: '' });
 const islandName = id => (state.islands.find(i => i.id === id) || {}).name || 'Cloud island';
 // Only count islands that still exist (an island can be removed in settings)
-const monClouds = slug => monState(slug).clouds.filter(id => state.islands.some(i => i.id === id));
+const monClouds = slug => (monState(slug).clouds || []).filter(id => state.islands.some(i => i.id === id));
 const hasMon = slug => !!monState(slug).area || monClouds(slug).length > 0;
 const noSpecialty = p => !p.specialties.length;
-
-// ---------- Filters ----------
-const $ = id => document.getElementById(id);
-const opt = (value, label, sel) => `<option value="${esc(value)}" ${sel === value ? 'selected' : ''}>${esc(label)}</option>`;
+const imgSrc = p => `img/${p.slug}.webp`;
+const picHtml = (p, cls = 'mon') => p ? `<img class="${cls}" src="${imgSrc(p)}" alt="" loading="lazy" width="40" height="40">` : '';
 const countOf = pred => POKEMON.filter(pred).length;
+// Where a Pokémon lives now: "Bleak Beach · ☁️ Sky Garden" or "Not in a biome yet"
+const whereNow = slug => [monState(slug).area || 'Not in a biome yet', ...monClouds(slug).map(id => '☁️ ' + islandName(id))].join(' · ');
 
+// ---------- Places (biomes + cloud islands) and the type-ahead suggestions ----------
+const placeOptions = () => [...AREAS.map(a => ({ value: a, label: a })), ...state.islands.map(i => ({ value: 'cloud:' + i.id, label: '☁️ ' + (i.name || 'Cloud island') }))];
+const placeLabel = v => !v ? '' : v.startsWith('cloud:') ? '☁️ ' + islandName(v.slice(6)) : v;
+const findMon = text => POKEMON.find(p => p.name.toLowerCase() === String(text || '').trim().toLowerCase());
+const findPlace = text => {
+  const t = String(text || '').replace('☁️', '').trim().toLowerCase();
+  return t ? (placeOptions().find(o => o.label.replace('☁️', '').trim().toLowerCase() === t) ||
+    placeOptions().find(o => o.label.replace('☁️', '').trim().toLowerCase().startsWith(t)) || {}).value || '' : '';
+};
+const acBox = $('acBox');
+let acInput = null, acOpts = [], acHi = 0;
+function acOptions(kind, q) {
+  if (kind === 'place') return placeOptions().filter(o => !q || o.label.toLowerCase().includes(q));
+  if (!q) return [];
+  const starts = POKEMON.filter(p => p.name.toLowerCase().startsWith(q));
+  const has = POKEMON.filter(p => !p.name.toLowerCase().startsWith(q) && p.name.toLowerCase().includes(q));
+  return [...starts, ...has].slice(0, 8).map(p => ({ value: p.slug, label: p.name, mon: p, sub: monState(p.slug).area || '' }));
+}
+function showAc(inp) {
+  acInput = inp;
+  acOpts = acOptions(inp.dataset.ac, inp.value.trim().toLowerCase());
+  if (!acOpts.length || document.activeElement !== inp) return hideAc();
+  acHi = 0;
+  acBox.innerHTML = acOpts.map((o, i) => `<button type="button" data-i="${i}" class="${i ? '' : 'hl'}">${o.mon ? picHtml(o.mon, '') : ''}<span>${esc(o.label)}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</button>`).join('');
+  const r = inp.getBoundingClientRect();
+  Object.assign(acBox.style, { left: r.left + scrollX + 'px', top: r.bottom + scrollY + 2 + 'px', width: Math.max(r.width, 240) + 'px' });
+  acBox.hidden = false;
+}
+function hideAc() { acBox.hidden = true; }
+function acPick(inp, o) {
+  inp.value = o.label.replace('☁️ ', '☁️ ');
+  inp.dataset.pick = o.value;
+  hideAc();
+  inp.dispatchEvent(new CustomEvent('acpick', { bubbles: true, detail: o }));
+}
+document.addEventListener('input', e => { if (e.target.dataset?.ac) { delete e.target.dataset.pick; showAc(e.target); } });
+document.addEventListener('focusin', e => { if (e.target.dataset?.ac) showAc(e.target); });
+document.addEventListener('focusout', e => { if (e.target === acInput) setTimeout(() => { if (document.activeElement !== acInput) hideAc(); }, 200); });
+document.addEventListener('keydown', e => {
+  if (!e.target.dataset?.ac || acBox.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    acHi = (acHi + (e.key === 'ArrowDown' ? 1 : -1) + acOpts.length) % acOpts.length;
+    acBox.querySelectorAll('button').forEach((b, i) => b.classList.toggle('hl', i === acHi));
+  } else if (e.key === 'Enter') { e.preventDefault(); acPick(e.target, acOpts[acHi]); }
+  else if (e.key === 'Escape') hideAc();
+});
+acBox.addEventListener('pointerdown', e => e.preventDefault());   // keep the keyboard up while tapping a suggestion
+acBox.addEventListener('mousedown', e => e.preventDefault());
+acBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b && acInput) acPick(acInput, acOpts[+b.dataset.i]); });
+window.addEventListener('resize', hideAc);
+// The value an input stands for: the picked suggestion, else whatever matches what was typed
+const monFrom = inp => bySlug.get(inp.dataset.pick) || findMon(inp.value);
+const placeFrom = inp => (inp.dataset.pick && placeOptions().some(o => o.value === inp.dataset.pick) ? inp.dataset.pick : '') || findPlace(inp.value);
+const clearInput = inp => { inp.value = ''; delete inp.dataset.pick; };
+
+// ---------- Collapsible sections ----------
+function syncSections() {
+  document.querySelectorAll('.secHead').forEach(h => h.classList.toggle('closed', !!state.collapsed[h.dataset.sec]));
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('closed', !!state.collapsed[s.dataset.sec]));
+}
+document.querySelectorAll('.secHead').forEach(h => h.onclick = () => {
+  state.collapsed[h.dataset.sec] = !state.collapsed[h.dataset.sec]; save(); syncSections();
+});
+
+// ---------- Daily tasks ----------
+function lastBoundary() {
+  const [h, m] = state.resetTime.split(':').map(Number);
+  const b = new Date(); b.setHours(h, m, 0, 0);
+  if (Date.now() < b) b.setDate(b.getDate() - 1);
+  return b.getTime();
+}
+function checkReset(force) {
+  if (force || state.lastReset < lastBoundary()) {
+    state.tasks.forEach(t => { t.done = false; });
+    state.lastReset = Date.now();
+    save(); renderTasks();
+  }
+}
+function renderTasks() {
+  const done = state.tasks.filter(t => t.done).length;
+  $('tasksCount').textContent = state.tasks.length ? `${done} of ${state.tasks.length} done` : '';
+  $('taskList').innerHTML = state.tasks.length ? state.tasks.map(t => `<div class="lrow ${t.done ? 'done' : ''}" data-id="${esc(t.id)}">
+      <button class="check ${t.done ? 'on' : ''}" data-act="toggle" aria-label="Done">${t.done ? '✓' : ''}</button>
+      <input class="text" value="${esc(t.text)}" aria-label="Task">
+      <button class="mini" data-act="del" aria-label="Remove task">✕</button></div>`).join('')
+    : '<p class="empty">No tasks yet. Checkmarks clear every day; the tasks stay.</p>';
+}
+function addTask() {
+  const text = $('taskInput').value.trim();
+  if (!text) return;
+  state.tasks.push({ id: newId(), text, done: false });
+  $('taskInput').value = ''; save(); renderTasks();
+}
+$('taskAdd').onclick = addTask;
+$('taskInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+$('taskList').addEventListener('click', e => {
+  const row = e.target.closest('.lrow'), act = e.target.closest('[data-act]')?.dataset.act;
+  if (!row || !act) return;
+  const t = state.tasks.find(x => x.id === row.dataset.id);
+  if (act === 'toggle') t.done = !t.done;
+  if (act === 'del') state.tasks = state.tasks.filter(x => x !== t);
+  save(); renderTasks();
+});
+$('taskList').addEventListener('input', e => {
+  const row = e.target.closest('.lrow');
+  if (row && e.target.classList.contains('text')) { state.tasks.find(x => x.id === row.dataset.id).text = e.target.value; save(); }
+});
+
+// ---------- Pokémon to move ----------
+function renderMoves() {
+  $('movesCount').textContent = state.moves.length ? `${state.moves.length}` : '';
+  $('moveList').innerHTML = state.moves.length ? state.moves.map(m => {
+    const p = bySlug.get(m.slug);
+    return `<div class="lrow" data-id="${esc(m.id)}">${picHtml(p)}
+      <div class="grow"><div class="who">${esc(p ? p.name : m.slug)} → ${esc(placeLabel(m.to))}</div>
+      <div class="sub">Now: ${esc(whereNow(m.slug))}</div></div>
+      <button class="check" data-act="done" title="Moved! Updates its biome">✓</button>
+      <button class="mini" data-act="del" aria-label="Remove">✕</button></div>`;
+  }).join('') : '<p class="empty">Nobody waiting to move. Start typing a Pokémon name above.</p>';
+}
+$('moveAdd').onclick = () => {
+  const p = monFrom($('moveMon')), to = placeFrom($('moveTo'));
+  if (!p) return alert('Pick a Pokémon from the suggestions.');
+  if (!to) return alert('Pick a biome or cloud island from the suggestions.');
+  state.moves.push({ id: newId(), slug: p.slug, to });
+  clearInput($('moveMon')); clearInput($('moveTo'));
+  save(); renderMoves();
+};
+$('moveMon').addEventListener('acpick', () => $('moveTo').focus());
+$('moveList').addEventListener('click', e => {
+  const row = e.target.closest('.lrow'), act = e.target.closest('[data-act]')?.dataset.act;
+  if (!row || !act) return;
+  const m = state.moves.find(x => x.id === row.dataset.id);
+  if (act === 'done') {
+    // Moving updates the tracker: a biome replaces the old one, a cloud island is added
+    const s = monEntry(m.slug);
+    if (m.to.startsWith('cloud:')) { if (!(s.clouds || []).includes(m.to.slice(6))) s.clouds = [...(s.clouds || []), m.to.slice(6)]; }
+    else s.area = m.to;
+  }
+  state.moves = state.moves.filter(x => x !== m);
+  save(); renderMoves(); afterMonChange();
+});
+
+// ---------- Open housing ----------
+function renderHouses() {
+  const open = state.houses.length;
+  $('housesCount').textContent = open ? `${open}` : '';
+  $('houseList').innerHTML = open ? state.houses.map(h => `<div class="house" data-id="${esc(h.id)}">
+      <div class="houseHead">
+        <input class="desc" data-hf="desc" value="${esc(h.desc)}" placeholder="House description" aria-label="House description">
+        <input class="place" data-hf="place" data-ac="place" value="${esc(placeLabel(h.place) || h.placeText || '')}" placeholder="Biome" aria-label="Biome" autocomplete="off">
+        <button class="mini" data-act="delHouse" aria-label="Remove house">✕</button>
+      </div>
+      ${h.mons.map(x => {
+        const p = bySlug.get(x.slug);
+        return `<div class="lrow ${x.done ? 'done' : ''}" data-mid="${esc(x.id)}">${picHtml(p)}
+          <div class="grow"><div class="who">${esc(p ? p.name : x.slug)}</div><div class="sub">Now: ${esc(whereNow(x.slug))}</div></div>
+          <button class="check ${x.done ? 'on' : ''}" data-act="moveIn" title="Moved in${h.place && !h.place.startsWith('cloud:') ? ' (sets its biome)' : ''}">${x.done ? '✓' : '🏠'}</button>
+          <button class="mini" data-act="delMon" aria-label="Remove">✕</button></div>`;
+      }).join('')}
+      <div class="addRow"><input data-ac="mon" class="houseMon" placeholder="+ Add a Pokémon for this house" autocomplete="off"></div>
+    </div>`).join('') : '<p class="empty">No open houses noted. Add one above.</p>';
+}
+$('houseAdd').onclick = () => {
+  const desc = $('houseDesc').value.trim(), place = placeFrom($('housePlace'));
+  if (!desc && !place) return;
+  state.houses.push({ id: newId(), desc, place, placeText: place ? '' : $('housePlace').value.trim(), mons: [] });
+  $('houseDesc').value = ''; clearInput($('housePlace'));
+  save(); renderHouses();
+};
+const houseOf = el => state.houses.find(h => h.id === el.closest('.house')?.dataset.id);
+// Picking a Pokémon in a house adds it right away; picking a biome saves it
+$('houseList').addEventListener('acpick', e => {
+  const h = houseOf(e.target);
+  if (e.target.classList.contains('houseMon')) {
+    if (!h.mons.some(x => x.slug === e.detail.value)) h.mons.push({ id: newId(), slug: e.detail.value, done: false });
+    save(); renderHouses();
+    document.querySelector(`.house[data-id="${h.id}"] .houseMon`)?.focus();
+  } else if (e.target.dataset.hf === 'place') { h.place = e.detail.value; h.placeText = ''; save(); }
+});
+$('houseList').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.classList.contains('houseMon') || !acBox.hidden) return;
+  const p = monFrom(e.target), h = houseOf(e.target);
+  if (p && !h.mons.some(x => x.slug === p.slug)) { h.mons.push({ id: newId(), slug: p.slug, done: false }); save(); renderHouses(); }
+});
+$('houseList').addEventListener('input', e => {
+  const h = houseOf(e.target);
+  if (!h) return;
+  if (e.target.dataset.hf === 'desc') { h.desc = e.target.value; save(); }
+  if (e.target.dataset.hf === 'place') { h.place = ''; h.placeText = e.target.value.trim(); save(); }   // matched to a biome when you pick or leave the box
+});
+$('houseList').addEventListener('change', e => {
+  const h = houseOf(e.target);
+  if (h && e.target.dataset.hf === 'place') {
+    const v = placeFrom(e.target);
+    h.place = v; h.placeText = v ? '' : e.target.value.trim(); save();
+  }
+});
+$('houseList').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act, h = houseOf(e.target);
+  if (!act || !h) return;
+  if (act === 'delHouse') {
+    if (h.mons.length && !confirm(`Remove "${h.desc || 'this house'}" and its ${h.mons.length} Pokémon from the list?`)) return;
+    state.houses = state.houses.filter(x => x !== h);
+  } else {
+    const x = h.mons.find(m => m.id === e.target.closest('.lrow').dataset.mid);
+    if (act === 'delMon') h.mons = h.mons.filter(m => m !== x);
+    if (act === 'moveIn') {
+      x.done = !x.done;
+      // Moving in sets the Pokémon's biome (or adds the cloud island) to the house's
+      if (x.done && h.place) {
+        const s = monEntry(x.slug);
+        if (h.place.startsWith('cloud:')) { if (!(s.clouds || []).includes(h.place.slice(6))) s.clouds = [...(s.clouds || []), h.place.slice(6)]; }
+        else s.area = h.place;
+      }
+    }
+  }
+  save(); renderHouses(); afterMonChange();
+});
+
+// ---------- Not spawned yet (main game + DLC Pokémon that aren't in a biome) ----------
+const isUnspawned = p => p.dex !== 'Event' && p.slug !== 'ditto' && !monState(p.slug).area;
+function renderUnspawned() {
+  const list = POKEMON.filter(isUnspawned);
+  $('unspawnedWrap').hidden = !POKEMON.length || !list.length;
+  $('unspawnedCount').textContent = `${list.length}`;
+  if (state.collapsed.unspawned) { $('unspawnedList').innerHTML = ''; return; }   // only draw it when open
+  $('unspawnedList').innerHTML = list.map(p => `<button class="uchip" data-slug="${esc(p.slug)}">${picHtml(p)}
+      <span><span class="who">${esc(p.name)}</span>${SOURCE_BADGE[p.dex] ? ` <span class="src" style="font-size:.65rem">${SOURCE_BADGE[p.dex][0]}</span>` : ''}
+      <br><span class="sub">${esc(p.habitats?.length ? p.habitats.map(h => h.name).join(' · ') : 'Special (story or legendary)')}</span></span></button>`).join('');
+}
+document.querySelector('.secHead[data-sec="unspawned"]').addEventListener('click', renderUnspawned);
+$('unspawnedList').addEventListener('click', e => {
+  const b = e.target.closest('.uchip'); if (!b) return;
+  state.filter = { ...FILTER_DEFAULT, q: bySlug.get(b.dataset.slug).name }; save(); fillFilters(); render();
+  $('list').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ---------- Pokémon filters ----------
 function fillFilters() {
   const f = state.filter;
   $('find').value = f.q;
@@ -197,6 +642,8 @@ function fillFilters() {
   const items = [...new Set(POKEMON.map(p => p.litter).filter(Boolean))].sort();
   $('fLitter').innerHTML = opt('all', 'All items', f.litter) + items.map(i => opt(i, `${i} (${countOf(p => p.litter === i)})`, f.litter)).join('');
   $('fFlavor').innerHTML = opt('all', 'All', f.flavor) + FLAVORS.map(x => opt(x, x, f.flavor)).join('');
+  $('fComfy').innerHTML = opt('all', 'All', f.comfy) + opt('sync', '✨ Perfect sync', f.comfy) + opt('none', 'Not set', f.comfy) +
+    [...COMFY].reverse().map(c => opt(c, `${c} (${countOf(p => monState(p.slug).comfy === c)})`, f.comfy)).join('');
   $('fSource').innerHTML = opt('all', 'All', f.source) + opt('dlc', 'Any DLC', f.source) +
     SOURCES.map(([v, l]) => opt(v, l, f.source)).join('');
   syncFilterLooks();
@@ -205,7 +652,7 @@ function fillFilters() {
 function syncFilterLooks() {
   const f = state.filter;
   $('litterBox').hidden = f.spec !== 'Litter';
-  [['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fSource', 'source']]
+  [['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fComfy', 'comfy'], ['fSource', 'source']]
     .forEach(([id, k]) => $(id).parentElement.classList.toggle('on', f[k] !== 'all'));
   $('islandHint').hidden = state.islands.length > 0;
 }
@@ -219,12 +666,22 @@ function matches(p) {
   if (f.spec === '?' ? !noSpecialty(p) : f.spec !== 'all' && !p.specialties.includes(f.spec)) return false;
   if (f.spec === 'Litter' && f.litter !== 'all' && p.litter !== f.litter) return false;
   if (f.flavor !== 'all' && p.flavor !== f.flavor) return false;
-  if (f.source === 'dlc' ? !['Bubbly Basin', 'Dazzling Decorations'].includes(p.dex)
+  if (f.comfy === 'sync' ? !s.sync : f.comfy === 'none' ? !!s.comfy : f.comfy !== 'all' && s.comfy !== f.comfy) return false;
+  if (f.source === 'dlc' ? !DLC_PACKS.includes(p.dex)
     : f.source === 'main' ? !!p.dex : f.source !== 'all' && p.dex !== f.source) return false;
   return true;
 }
 
-// ---------- Cards ----------
+// ---------- Pokémon cards ----------
+function moreHtml(p) {
+  const hab = (p.habitats || []).map(h => `<b>${esc(h.name)}</b>${h.rarity ? ` (${esc(h.rarity)})` : ''}` +
+    (h.time && h.time.length && h.time.length < 4 ? ` · ${esc(h.time.join(', '))}` : '') +
+    (h.weather && h.weather.length && h.weather.length < 3 ? ` · ${esc(h.weather.join(', '))}` : '')).join('<br>');
+  return `<details class="more"><summary>Habitats &amp; likes</summary>
+    <p>🏡 ${hab || 'No habitat (special or legendary)'}</p>
+    ${p.ideal ? `<p>🌤️ Ideal habitat: <b>${esc(p.ideal)}</b></p>` : ''}
+    ${p.likes && p.likes.length ? `<p>💚 Likes: ${esc(p.likes.join(', '))}</p>` : ''}</details>`;
+}
 function cardHtml(p) {
   const s = monState(p.slug), clouds = monClouds(p.slug);
   const badge = SOURCE_BADGE[p.dex];
@@ -238,38 +695,46 @@ function cardHtml(p) {
   const cloudRow = state.islands.length ? `<div class="field cloudRow"><span class="fieldLabel">Cloud</span><div class="clouds">${
     state.islands.map(i => `<button class="chip ${clouds.includes(i.id) ? 'on' : ''}" data-island="${esc(i.id)}">☁️ ${esc(i.name || 'Cloud island')}</button>`).join('')
   }</div></div>` : '';
-  return `<div class="card ${hasMon(p.slug) ? 'has' : ''}" data-slug="${esc(p.slug)}">
-    <div class="top"><span class="name">${esc(p.name)}</span><span class="no">#${String(p.no).padStart(3, '0')}</span>
+  return `<div class="card ${hasMon(p.slug) ? 'has' : ''} ${s.sync ? 'synced' : ''}" data-slug="${esc(p.slug)}">
+    <div class="top"><img class="pic" src="${imgSrc(p)}" alt="" loading="lazy" width="56" height="56">
+      <div class="title"><span class="name">${esc(p.name)}</span><span class="no">#${String(p.no).padStart(3, '0')}</span>
       ${badge ? `<span class="src ${badge[1]}">${badge[0]}</span>` : ''}</div>
+      <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Perfect sync" aria-label="Perfect sync" aria-pressed="${!!s.sync}">✨</button></div>
     <div class="tags">${specTags}${flavor}</div>
     <div class="field"><span class="fieldLabel">Biome</span><select data-f="area" aria-label="Biome for ${esc(p.name)}">
       ${opt('', '— Not in a biome —', s.area)}${AREAS.map(a => opt(a, a, s.area)).join('')}</select></div>
+    <div class="field"><span class="fieldLabel">Comfy</span><select data-f="comfy" data-v="${esc(s.comfy || '')}" aria-label="Comfy level for ${esc(p.name)}">
+      ${opt('', '— Comfy level —', s.comfy || '')}${COMFY.map(c => opt(c, c, s.comfy)).join('')}</select></div>
     ${cloudRow}
+    ${moreHtml(p)}
     ${s.note ? `<textarea data-f="note" placeholder="Notes">${esc(s.note)}</textarea>` : '<button class="noteBtn" data-act="note">📝 Add a note</button>'}
   </div>`;
 }
 
+const haveText = () => `${POKEMON.filter(p => hasMon(p.slug)).length} living in a biome or on a cloud island`;
 function render() {
   const shown = POKEMON.filter(matches);
-  const have = POKEMON.filter(p => hasMon(p.slug)).length;
-  $('count').textContent = POKEMON.length
-    ? `Showing ${shown.length} of ${POKEMON.length} Pokémon · ${have} living in a biome or on a cloud island`
-    : 'Loading Pokémon…';
+  $('count').textContent = POKEMON.length ? `Showing ${shown.length} of ${POKEMON.length} Pokémon · ${haveText()}` : 'Loading Pokémon…';
   $('list').innerHTML = shown.length ? shown.map(cardHtml).join('')
-    : POKEMON.length ? '<p class="empty">No Pokémon match these filters.</p>' : '';
+    : POKEMON.length ? '<p class="count">No Pokémon match these filters.</p>' : '';
 }
 // After editing one card: update its color and the counts, but leave it in place (even if it no longer matches)
 function refreshCard(card) {
   card.classList.toggle('has', hasMon(card.dataset.slug));
-  const have = POKEMON.filter(p => hasMon(p.slug)).length;
-  $('count').textContent = $('count').textContent.replace(/\d+ living/, `${have} living`);
+  card.classList.toggle('synced', !!monState(card.dataset.slug).sync);
+  $('count').textContent = $('count').textContent.replace(/\d+ living in a biome or on a cloud island/, haveText());
 }
+// A list at the top changed a Pokémon: redraw what shows its biome
+function afterMonChange() { fillFilters(); render(); renderUnspawned(); renderMoves(); renderHouses(); }
 
 const list = $('list');
 list.addEventListener('change', e => {
   const card = e.target.closest('.card'); if (!card) return;
-  if (e.target.dataset.f === 'area') {
-    monEntry(card.dataset.slug).area = e.target.value; save(); refreshCard(card); fillFilters();
+  const f = e.target.dataset.f;
+  if (f === 'area') {
+    monEntry(card.dataset.slug).area = e.target.value; save(); refreshCard(card); fillFilters(); renderUnspawned(); renderMoves(); renderHouses();
+  } else if (f === 'comfy') {
+    monEntry(card.dataset.slug).comfy = e.target.value; e.target.dataset.v = e.target.value; save(); fillFilters();
   }
 });
 list.addEventListener('input', e => {
@@ -279,12 +744,18 @@ list.addEventListener('input', e => {
 list.addEventListener('click', e => {
   const card = e.target.closest('.card'); if (!card) return;
   const chip = e.target.closest('[data-island]');
+  const act = e.target.closest('[data-act]')?.dataset.act;
   if (chip) {
     const m = monEntry(card.dataset.slug), id = chip.dataset.island;
-    m.clouds = m.clouds.includes(id) ? m.clouds.filter(x => x !== id) : [...m.clouds, id];
+    m.clouds = (m.clouds || []).includes(id) ? m.clouds.filter(x => x !== id) : [...(m.clouds || []), id];
     chip.classList.toggle('on', m.clouds.includes(id));
-    save(); refreshCard(card); fillFilters();
-  } else if (e.target.dataset.act === 'note') {
+    save(); refreshCard(card); fillFilters(); renderMoves(); renderHouses();
+  } else if (act === 'sync') {
+    const m = monEntry(card.dataset.slug);
+    m.sync = !m.sync;
+    const b = e.target.closest('.sync'); b.classList.toggle('on', m.sync); b.setAttribute('aria-pressed', m.sync);
+    save(); refreshCard(card);
+  } else if (act === 'note') {
     const ta = document.createElement('textarea');
     ta.dataset.f = 'note'; ta.placeholder = 'Notes';
     e.target.replaceWith(ta); ta.focus();
@@ -299,8 +770,161 @@ $('fCloud').onchange = e => setFilter('cloud', e.target.value);
 $('fSpec').onchange = e => { state.filter.litter = 'all'; $('fLitter').value = 'all'; setFilter('spec', e.target.value); };
 $('fLitter').onchange = e => setFilter('litter', e.target.value);
 $('fFlavor').onchange = e => setFilter('flavor', e.target.value);
+$('fComfy').onchange = e => setFilter('comfy', e.target.value);
 $('fSource').onchange = e => setFilter('source', e.target.value);
 $('clearBtn').onclick = () => { state.filter = { ...FILTER_DEFAULT }; save(); fillFilters(); render(); };
+
+// ---------- Areas tab: resources per area, Dream Island and cloud island ----------
+let AREA_DATA = [];
+const areaKey = s => s.toLowerCase();
+function renderAreas() {
+  const chip = (a, label = a.replace(/ Doll Dream Island$/, '')) => `<button class="chip ${state.areaSel === a ? 'on' : ''}" data-area="${esc(a)}">${esc(label)}</button>`;
+  $('areaChips').innerHTML = AREA_DATA.filter(a => a.kind === 'area').map(a => chip(a.name)).join('');
+  $('dreamChips').innerHTML = AREA_DATA.filter(a => a.kind === 'dream').map(a => chip(a.name)).join('');
+  $('cloudLabel').hidden = !state.islands.length;
+  $('cloudChips').innerHTML = state.islands.map(i => chip('cloud:' + i.id, '☁️ ' + (i.name || 'Cloud island'))).join('');
+  renderResFind();
+  const sel = state.areaSel;
+  // Litter from her own Pokémon living there
+  const litterHere = POKEMON.filter(p => p.litter && (sel.startsWith('cloud:') ? monClouds(p.slug).includes(sel.slice(6)) : monState(p.slug).area === sel));
+  const litterHtml = litterHere.length ? `<div class="rgroup"><h3>🎁 Litter from your Pokémon here</h3><div class="rlist">${
+    litterHere.map(p => `<span>${esc(p.litter)} <span class="sub">from ${esc(p.name)}</span></span>`).join('')}</div></div>` : '';
+  if (sel.startsWith('cloud:')) {
+    $('areaDetail').innerHTML = `<div class="rgroup"><h3>☁️ ${esc(islandName(sel.slice(6)))}</h3>
+      <p class="sub" style="margin:0">Cloud islands have materials from every area and biome, so anything listed under the areas can be found here. Items you gather on a cloud island stay there.</p></div>` + litterHtml;
+    return;
+  }
+  const a = AREA_DATA.find(x => x.name === sel) || AREA_DATA[0];
+  if (!a) { $('areaDetail').innerHTML = ''; return; }
+  const q = $('resFind').value.trim().toLowerCase();
+  const focus = new Set((a.focus || []).map(areaKey));
+  const span = (name, extra = '') => `<span class="${focus.has(areaKey(name)) ? 'focus' : ''} ${q && name.toLowerCase().includes(q) ? 'hit' : ''}">${esc(name)}${extra}</span>`;
+  const groups = a.groups.map(g => {
+    if (g.title === 'Shop unlocks') {
+      const levels = [...new Set(g.list.map(x => x.lv))].sort((x, y) => x - y);
+      return `<div class="rgroup"><h3>🛒 Shop unlocks (environment level)</h3>${levels.map(lv => `<div class="lv">Level ${lv}</div><div class="rlist">${
+        g.list.filter(x => x.lv === lv).map(x => span(x.name)).join('')}</div>`).join('')}</div>`;
+    }
+    const icon = { 'Materials': '🪨', 'Plants & blocks': '🌿', 'Items lying around': '🪑', 'In Poké Balls': '⚪', 'Treasure': '💎', 'Sparkling Ripples': '✨' }[g.title] || '•';
+    return `<div class="rgroup"><h3>${icon} ${esc(g.title)}</h3><div class="rlist">${g.list.map(x => typeof x === 'string' ? span(x) : span(x.name, x.qty > 1 ? ` ×${x.qty}` : '')).join('')}</div></div>`;
+  }).join('');
+  const focusHtml = a.kind === 'dream' ? `<div class="rgroup"><h3>⭐ ${a.random ? 'A random island each visit' : 'Focus: ' + esc(a.focus.join(', '))}</h3>
+    <p class="sub" style="margin:0">Dream Islands come from dolls (via Drifloon), once a day. They reset at the end of the day, so take everything home.</p></div>` : '';
+  $('areaDetail').innerHTML = focusHtml + litterHtml + (groups || '<p class="count">Nothing listed for this island yet.</p>');
+}
+// "Where can I find…": every area/island whose lists include it
+function renderResFind() {
+  const q = $('resFind').value.trim().toLowerCase();
+  if (q.length < 2) { $('resFound').innerHTML = ''; return; }
+  const hits = AREA_DATA.map(a => ({ a, groups: a.groups.filter(g => g.list.some(x => (typeof x === 'string' ? x : x.name).toLowerCase().includes(q)))
+    .map(g => g.title === 'Shop unlocks' ? `Shop (Lv. ${g.list.filter(x => x.name.toLowerCase().includes(q)).map(x => x.lv).join(', ')})` : g.title),
+    focus: (a.focus || []).some(f => f.toLowerCase().includes(q)) })).filter(h => h.groups.length || h.focus);
+  const litter = POKEMON.filter(p => p.litter && p.litter.toLowerCase().includes(q));
+  $('resFound').innerHTML = (hits.length ? hits.map(h => `<div class="citem"><div class="body"><b>${esc(h.a.name)}</b>
+      <div class="meta">${h.focus ? '⭐ Focus · ' : ''}${esc(h.groups.join(' · '))}</div></div>
+      <button class="chip" data-area="${esc(h.a.name)}">Open</button></div>`).join('') : '<p class="count">Not found in any area list.</p>') +
+    (litter.length ? `<div class="citem"><div class="body"><b>🎁 Litter Pokémon</b><div class="meta">${esc(litter.map(p => `${p.name} (${p.litter})`).join(', '))}</div></div></div>` : '');
+}
+$('resFind').addEventListener('input', renderAreas);
+$('areasView').addEventListener('click', e => {
+  const b = e.target.closest('[data-area]'); if (!b) return;
+  state.areaSel = b.dataset.area; save(); renderAreas();
+  if (b.closest('#resFound')) $('areaDetail').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ---------- Items & Recipes checklists ----------
+let ITEMS = [], RECIPES = [], MEALS = [];
+const PAGE = 150;
+let itemLimit = PAGE, recLimit = PAGE;
+const haveKey = (kind, x) => `${kind}:${x.name.toLowerCase()}`;
+const has = (kind, x) => !!state.have[haveKey(kind, x)];
+const dlcBadge = x => x.dlc ? `<span class="src">${esc(x.dlc === 'Dazzling Decorations' ? 'Dazzling' : x.dlc)} DLC</span>` : '';
+const dlcOptions = sel => opt('all', 'All', sel) + opt('base', 'Base game', sel) + opt('dlc', 'Any DLC', sel) + DLC_PACKS.map(d => opt(d, d, sel)).join('');
+const dlcMatch = (x, f) => f === 'all' || (f === 'base' ? !x.dlc : f === 'dlc' ? !!x.dlc : x.dlc === f);
+const textMatch = (q, ...parts) => !q || parts.flat().some(t => String(t).toLowerCase().includes(q));
+const progress = (barId, totalId, done, total, noun) => {
+  $(totalId).textContent = `${done} of ${total} ${noun}`;
+  $(barId).style.width = total ? (100 * done / total).toFixed(1) + '%' : '0';
+};
+const checkBtn = on => `<button class="check ${on ? 'on' : ''}" data-act="have" aria-label="Have it">${on ? '✓' : ''}</button>`;
+
+function renderItems() {
+  const f = state.itemFilter, q = f.q.trim().toLowerCase();
+  const cats = [...new Set(ITEMS.map(i => i.cat))];
+  $('itemCat').innerHTML = opt('all', 'All', f.cat) + cats.map(c => opt(c, `${c} (${ITEMS.filter(i => i.cat === c).length})`, f.cat)).join('');
+  $('itemDlc').innerHTML = dlcOptions(f.dlc);
+  $('itemFind').value = f.q; $('itemHide').checked = f.hide;
+  const uniq = [...new Map(ITEMS.map(i => [i.name.toLowerCase(), i])).values()];   // a few items are listed in two categories
+  progress('itemBar', 'itemTotal', uniq.filter(i => has('i', i)).length, uniq.length, 'items');
+  const shown = ITEMS.filter(i => (f.cat === 'all' || i.cat === f.cat) && dlcMatch(i, f.dlc) && !(f.hide && has('i', i)) && textMatch(q, i.name, i.how));
+  $('itemCount').textContent = `Showing ${Math.min(shown.length, itemLimit)} of ${shown.length}`;
+  $('itemList').innerHTML = shown.slice(0, itemLimit).map(i => `<div class="citem ${has('i', i) ? 'have' : ''}" data-key="${esc(haveKey('i', i))}">${checkBtn(has('i', i))}
+      <div class="body"><div class="head"><b>${esc(i.name)}</b><span class="catTag">${esc(i.cat)}</span>${dlcBadge(i)}</div>
+      ${i.how.length ? `<div class="meta">📍 ${esc(i.how.join(' · '))}</div>` : ''}${i.desc ? `<div class="meta">${esc(i.desc)}</div>` : ''}</div></div>`).join('') +
+    (shown.length > itemLimit ? `<button class="moreBtn" data-act="more">Show more (${shown.length - itemLimit} left)</button>` : '');
+}
+function renderRecipes() {
+  const f = state.recFilter, q = f.q.trim().toLowerCase(), meal = state.recKind === 'meal';
+  document.querySelectorAll('[data-rkind]').forEach(b => b.classList.toggle('on', b.dataset.rkind === state.recKind));
+  const all = meal ? MEALS : RECIPES, kind = meal ? 'm' : 'r';
+  const cats = [...new Set(all.map(r => r.cat))];
+  if (f.cat !== 'all' && !cats.includes(f.cat)) f.cat = 'all';
+  $('recCat').innerHTML = opt('all', 'All', f.cat) + cats.map(c => opt(c, `${c} (${all.filter(r => r.cat === c).length})`, f.cat)).join('');
+  $('recDlc').innerHTML = dlcOptions(f.dlc);
+  $('recFlavorBox').hidden = !meal;
+  $('recFlavor').innerHTML = opt('all', 'All', f.flavor) + FLAVORS.map(x => opt(x, x, f.flavor)).join('');
+  $('recHideLabel').textContent = meal ? 'Hide ones I\'ve cooked' : 'Hide ones I have';
+  $('recFind').value = f.q; $('recHide').checked = f.hide;
+  progress('recBar', 'recTotal', all.filter(r => has(kind, r)).length, all.length, meal ? 'meals cooked' : 'recipes');
+  const shown = all.filter(r => (f.cat === 'all' || r.cat === f.cat) && dlcMatch(r, f.dlc) && (!meal || f.flavor === 'all' || r.flavor === f.flavor) &&
+    !(f.hide && has(kind, r)) && textMatch(q, r.name, r.how || [], r.needs || []));
+  $('recCount').textContent = `Showing ${Math.min(shown.length, recLimit)} of ${shown.length}`;
+  $('recList').innerHTML = shown.slice(0, recLimit).map(r => {
+    const lovers = meal && r.flavor ? countOf(p => p.flavor === r.flavor) : 0;
+    return `<div class="citem ${has(kind, r) ? 'have' : ''}" data-key="${esc(haveKey(kind, r))}">${checkBtn(has(kind, r))}
+      <div class="body"><div class="head"><b>${esc(r.name)}</b><span class="catTag">${esc(r.cat)}</span>${
+        meal && r.flavor ? `<span class="tag flav ${r.flavor}" style="font-size:.75rem;padding:1px 8px">♥ ${r.flavor}</span>` : ''}${dlcBadge(r)}</div>
+      ${r.needs.length ? `<div class="meta">${meal ? '🥕' : '🔨'} ${esc(r.needs.join(' · '))}${r.helper ? ` · helper: ${esc(r.helper)}` : ''}</div>` : ''}
+      ${!meal && r.how.length ? `<div class="meta">📜 Recipe: ${esc(r.how.join(' · '))}</div>` : ''}
+      ${meal ? `<div class="meta">${esc(r.desc)}${lovers ? ` · ${lovers} Pokémon love ${r.flavor.toLowerCase()} food` : ''}</div>` : ''}</div></div>`;
+  }).join('') + (shown.length > recLimit ? `<button class="moreBtn" data-act="more">Show more (${shown.length - recLimit} left)</button>` : '');
+}
+function checklistClick(e, rerender, more) {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'more') { more(); return; }
+  if (act !== 'have') return;
+  const k = e.target.closest('.citem').dataset.key;
+  if (state.have[k]) delete state.have[k]; else state.have[k] = true;
+  save(); rerender();
+}
+$('itemList').addEventListener('click', e => checklistClick(e, renderItems, () => { itemLimit += PAGE; renderItems(); }));
+$('recList').addEventListener('click', e => checklistClick(e, renderRecipes, () => { recLimit += PAGE; renderRecipes(); }));
+const listFilter = (obj, k, v, fn) => { state[obj][k] = v; if (obj === 'itemFilter') itemLimit = PAGE; else recLimit = PAGE; save(); fn(); };
+$('itemFind').addEventListener('input', e => listFilter('itemFilter', 'q', e.target.value, renderItems));
+$('itemCat').onchange = e => listFilter('itemFilter', 'cat', e.target.value, renderItems);
+$('itemDlc').onchange = e => listFilter('itemFilter', 'dlc', e.target.value, renderItems);
+$('itemHide').onchange = e => listFilter('itemFilter', 'hide', e.target.checked, renderItems);
+$('itemClear').onclick = () => { state.itemFilter = { ...LIST_FILTER_DEFAULT }; itemLimit = PAGE; save(); renderItems(); };
+$('recFind').addEventListener('input', e => listFilter('recFilter', 'q', e.target.value, renderRecipes));
+$('recCat').onchange = e => listFilter('recFilter', 'cat', e.target.value, renderRecipes);
+$('recDlc').onchange = e => listFilter('recFilter', 'dlc', e.target.value, renderRecipes);
+$('recFlavor').onchange = e => listFilter('recFilter', 'flavor', e.target.value, renderRecipes);
+$('recHide').onchange = e => listFilter('recFilter', 'hide', e.target.checked, renderRecipes);
+$('recClear').onclick = () => { state.recFilter = { ...LIST_FILTER_DEFAULT }; recLimit = PAGE; save(); renderRecipes(); };
+document.querySelectorAll('[data-rkind]').forEach(b => b.onclick = () => {
+  state.recKind = b.dataset.rkind; state.recFilter.cat = 'all'; recLimit = PAGE; save(); renderRecipes();
+});
+
+// ---------- Tabs ----------
+function showTab() {
+  document.querySelectorAll('.tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === state.tab));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== state.tab + 'View'));
+  hideAc();
+  if (state.tab === 'areas') renderAreas();
+  if (state.tab === 'items') renderItems();
+  if (state.tab === 'recipes') renderRecipes();
+}
+document.querySelectorAll('.tabs .tab').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; save(); showTab(); });
 
 // ---------- Cloud islands (up to 3) ----------
 function renderIslands() {
@@ -312,10 +936,11 @@ function renderIslands() {
   $('addIsland').disabled = state.islands.length >= MAX_ISLANDS;
   $('addIsland').textContent = state.islands.length >= MAX_ISLANDS ? 'All 3 cloud islands added' : '+ Add cloud island';
 }
+const islandsChanged = () => { fillFilters(); render(); renderMoves(); renderHouses(); if (state.tab === 'areas') renderAreas(); };
 $('addIsland').onclick = () => {
   if (state.islands.length >= MAX_ISLANDS) return;
   state.islands.push({ id: newId(), name: '' });
-  save(); renderIslands(); fillFilters(); render();
+  save(); renderIslands(); islandsChanged();
   const inputs = $('islandList').querySelectorAll('input'); inputs[inputs.length - 1].focus();
 };
 $('islandList').addEventListener('input', e => {
@@ -324,7 +949,7 @@ $('islandList').addEventListener('input', e => {
   save();
 });
 // Names show on the cards and filters once you finish typing
-$('islandList').addEventListener('change', () => { fillFilters(); render(); });
+$('islandList').addEventListener('change', islandsChanged);
 $('islandList').addEventListener('click', e => {
   if (!e.target.closest('.del')) return;
   const id = e.target.closest('.island').dataset.id;
@@ -332,7 +957,10 @@ $('islandList').addEventListener('click', e => {
   if (!confirm(`Remove the cloud island "${islandName(id)}"?` + (used ? ` ${used} Pokémon are marked as living there.` : ''))) return;
   state.islands = state.islands.filter(i => i.id !== id);
   Object.values(state.mons).forEach(m => { m.clouds = (m.clouds || []).filter(x => x !== id); });
-  save(); renderIslands(); fillFilters(); render();
+  state.moves = state.moves.filter(m => m.to !== 'cloud:' + id);
+  state.houses.forEach(h => { if (h.place === 'cloud:' + id) h.place = ''; });
+  if (state.areaSel === 'cloud:' + id) state.areaSel = AREAS[0];
+  save(); renderIslands(); islandsChanged();
 });
 $('goIslands').onclick = () => {
   $('settings').open = true;
@@ -343,6 +971,9 @@ $('goIslands').onclick = () => {
 // ---------- Settings & backup ----------
 $('theme').value = state.theme;
 $('theme').onchange = e => { state.theme = e.target.value; save(); applyTheme(); };
+$('resetTime').value = state.resetTime;
+$('resetTime').onchange = e => { state.resetTime = e.target.value || '00:00'; save(); checkReset(); };
+$('resetNow').onclick = () => checkReset(true);
 $('exportBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(JSON.stringify(state)); alert('Backup copied! Paste it into a note to keep it safe.'); }
   catch { prompt('Copy this backup text:', JSON.stringify(state)); }
@@ -355,8 +986,8 @@ function restoreBackup(text) {
     if (!confirm(`Replace everything on this device with the backup${when}?`)) return;
     delete data.savedAt;
     state = data; upgrade(); save();
-    $('theme').value = state.theme; applyTheme();
-    renderIslands(); fillFilters(); render();
+    $('theme').value = state.theme; $('resetTime').value = state.resetTime; applyTheme();
+    renderAll();
     alert('Restored!');
   } catch { alert("That doesn't look like a valid Pokopia backup."); }
 }
@@ -381,15 +1012,27 @@ $('loadFileInput').onchange = async e => {
 };
 
 // ---------- Start ----------
-renderIslands();
-fillFilters();
-render();
-fetch('pokemon.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+function renderAll() {
+  syncSections(); renderIslands(); renderTasks(); renderMoves(); renderHouses(); renderUnspawned();
+  fillFilters(); render(); showTab();
+}
+renderAll();
+checkReset();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkReset(); });
+setInterval(checkReset, 60000);
+const load = f => fetch(f, { cache: 'no-cache' }).then(r => r.json());
+load('pokemon.json').then(d => {
   POKEMON = d.pokemon.sort((a, b) => a.name.localeCompare(b.name));
   POKEMON.forEach(p => bySlug.set(p.slug, p));
   if (d.updated) $('credit').insertAdjacentText('beforeend', ` Last updated ${d.updated}.`);
-  fillFilters(); render();
+  renderAll();
 }).catch(() => { $('count').textContent = "Couldn't load the Pokémon list. Check your connection and refresh."; });
+load('areas.json').then(d => { AREA_DATA = d.areas; if (state.tab === 'areas') renderAreas(); }).catch(() => {});
+load('items.json').then(d => {
+  ITEMS = d.items; RECIPES = d.recipes; MEALS = d.meals;
+  if (state.tab === 'items') renderItems();
+  if (state.tab === 'recipes') renderRecipes();
+}).catch(() => { $('itemCount').textContent = $('recCount').textContent = "Couldn't load the item list. Check your connection and refresh."; });
 </script>
 </body>
 </html>
