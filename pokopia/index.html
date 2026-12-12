@@ -89,6 +89,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .houseHead .desc{flex:3 1 0;min-width:0}
 .houseHead .place{flex:2 1 0;min-width:0}
 .mon{width:40px;height:40px;flex:none;object-fit:contain}
+/* Biome scorecards */
+.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;max-width:1100px}
+.score{background:var(--card);color:var(--cardText);border-radius:16px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;border:3px solid transparent}
+.score.maxed{border-color:#ffc20e;box-shadow:0 0 12px rgba(255,194,14,.45)}
+.score .sName{font-weight:800;font-size:1rem;line-height:1.2}
+.score select{width:100%;padding:5px 6px;font-weight:700;font-size:.9rem}
+.score .sLabel{font-size:.75rem;font-weight:700;color:var(--cardMuted);margin-bottom:-2px}
+.score .sChips{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.score .chip{padding:4px 2px;font-size:.78rem;white-space:nowrap}
+.score .chip.on{background:#2f9e5b;border-color:#2f9e5b}
+.score .sHouse{font-size:.9rem;font-weight:700}
+.sbar{height:8px;border-radius:999px;background:var(--fieldBorder);overflow:hidden}
+.sbar span{display:block;height:100%;background:#3b7dd8}
+.limits{font-size:.8rem;color:var(--muted);margin:6px 0 0;max-width:760px}
 .unspawned{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
 .uchip{display:flex;align-items:center;gap:6px;text-align:left;padding:4px 8px 4px 4px;border-radius:12px;background:#ffffff;border:1px solid var(--fieldBorder)}
 .uchip .who{font-size:.95rem}
@@ -199,6 +213,12 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
 
 <!-- ============ Pokémon tab ============ -->
 <div class="view" id="pokemonView">
+  <button class="secHead" data-sec="scores"><span class="caret">▾</span>📊 Biome scorecards <span class="secCount" id="scoresCount"></span></button>
+  <div class="section" data-sec="scores">
+    <div class="scores" id="scoreList"></div>
+    <p class="limits">Each area maxes out at Environment Level 10, 1,024 growing trees, flowers &amp; crops (fully grown ones don't count), 1,024 lights &amp; other powered items, 128 generators (Gens) and 256 power poles / transmitters. Tap a chip when that area hits its limit. 🏠 counts the Pokémon in that biome set to live in a house.</p>
+  </div>
+
   <button class="secHead" data-sec="tasks"><span class="caret">▾</span>✅ Daily tasks <span class="secCount" id="tasksCount"></span></button>
   <div class="section" data-sec="tasks"><div class="panel">
     <div class="addRow"><input id="taskInput" placeholder="Add a task…" autocomplete="off"><button id="taskAdd">Add</button></div>
@@ -239,9 +259,11 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
     <label>Biome <select id="fArea"></select></label>
     <label>Cloud island <select id="fCloud"></select></label>
     <label>Specialty <select id="fSpec"></select></label>
+    <label>How many specialties <select id="fSpecN"></select></label>
     <label id="litterBox">Litters <select id="fLitter"></select></label>
     <label>Favorite flavor <select id="fFlavor"></select></label>
     <label>Comfy level <select id="fComfy"></select></label>
+    <label>Lives in <select id="fHome"></select></label>
     <label>Event / DLC <select id="fSource"></select></label>
     <button id="clearBtn" class="clearBtn">✕ Clear</button>
   </div>
@@ -339,12 +361,16 @@ const COMFY = ['Iffy', 'Average', 'Nice', 'Great', 'Awesome'];
 const SOURCES = [['main', 'Main game'], ['Event', 'Event'], ['Bubbly Basin', 'Bubbly Basin (DLC)'], ['Dazzling Decorations', 'Dazzling Decorations (DLC)']];
 const DLC_PACKS = ['Bubbly Basin', 'Dazzling Decorations'];
 const SOURCE_BADGE = { 'Event': ['Event', 'ev'], 'Bubbly Basin': ['Bubbly Basin DLC', ''], 'Dazzling Decorations': ['Dazzling DLC', ''] };
-const FILTER_DEFAULT = { q: '', area: 'all', cloud: 'all', spec: 'all', litter: 'all', flavor: 'all', comfy: 'all', source: 'all' };
+const FILTER_DEFAULT = { q: '', area: 'all', cloud: 'all', spec: 'all', specN: 'all', litter: 'all', flavor: 'all', comfy: 'all', home: 'all', source: 'all' };
+const HOMES = [['house', '🏠 House'], ['habitat', '🌿 Habitat']];
+// What can max out in each area (Serebii: Environment Level, Flowers & Plants, Electricity Generation, patch 1.1)
+const LIMITS = [['trees', '🌳 Trees', 'Trees, flowers & crops'], ['lights', '💡 Lights', 'Lights & powered items'], ['gens', '⚡ Gens', 'Generators'], ['poles', '📡 Poles', 'Power poles & transmitters']];
 const LIST_FILTER_DEFAULT = { q: '', cat: 'all', dlc: 'all', flavor: 'all', hide: false };
 
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
 function upgrade() {
-  state.mons = state.mons || {};          // Pokémon slug -> { area, clouds: [island id], note, comfy, sync }
+  state.mons = state.mons || {};          // Pokémon slug -> { area, clouds: [island id], note, comfy, sync, home: 'house'|'habitat'|'' }
+  state.scores = state.scores || {};      // biome -> { lv: 1-10, trees, lights, gens, poles: true when maxed }
   state.islands = state.islands || [];    // [{ id, name }]
   state.theme = state.theme || 'green';
   state.filter = { ...FILTER_DEFAULT, ...state.filter };
@@ -600,10 +626,43 @@ $('houseList').addEventListener('click', e => {
         const s = monEntry(x.slug);
         if (h.place.startsWith('cloud:')) { if (!(s.clouds || []).includes(h.place.slice(6))) s.clouds = [...(s.clouds || []), h.place.slice(6)]; }
         else s.area = h.place;
+        s.home = 'house';
       }
     }
   }
   save(); renderHouses(); afterMonChange();
+});
+
+// ---------- Biome scorecards: environment level, maxed-out limits, Pokémon in houses ----------
+const scoreOf = a => state.scores[a] || (state.scores[a] = { lv: 0 });
+const isMaxed = sc => sc.lv === 10 && LIMITS.every(([k]) => sc[k]);
+function renderScores() {
+  if (!POKEMON.length) return;
+  let maxed = 0;
+  $('scoreList').innerHTML = AREAS.map(a => {
+    const sc = state.scores[a] || { lv: 0 };
+    const here = POKEMON.filter(p => monState(p.slug).area === a);
+    const housed = here.filter(p => monState(p.slug).home === 'house').length;
+    if (isMaxed(sc)) maxed++;
+    return `<div class="score ${isMaxed(sc) ? 'maxed' : ''}" data-area="${esc(a)}">
+      <div class="sName">${esc(a)}</div>
+      <select data-s="lv" aria-label="Environment level for ${esc(a)}">${opt(0, 'Env. level —', sc.lv || 0)}${
+        Array.from({ length: 10 }, (_, i) => opt(i + 1, `Env. level ${i + 1}${i === 9 ? ' ⭐' : ''}`, sc.lv)).join('')}</select>
+      <div class="sLabel">Maxed out:</div>
+      <div class="sChips">${LIMITS.map(([k, l, t]) => `<button class="chip ${sc[k] ? 'on' : ''}" data-s="${k}" title="${t}" aria-label="Maxed out: ${t}" aria-pressed="${!!sc[k]}">${l}</button>`).join('')}</div>
+      <div class="sHouse">🏠 ${housed} of ${here.length} in houses</div>
+      <div class="sbar"><span style="width:${here.length ? Math.round(housed / here.length * 100) : 0}%"></span></div>
+    </div>`;
+  }).join('');
+  $('scoresCount').textContent = maxed ? `${maxed} of ${AREAS.length} maxed ⭐` : '';
+}
+$('scoreList').addEventListener('change', e => {
+  const card = e.target.closest('.score'); if (!card || e.target.dataset.s !== 'lv') return;
+  scoreOf(card.dataset.area).lv = Number(e.target.value); save(); renderScores();
+});
+$('scoreList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]'), card = e.target.closest('.score'); if (!b || !card) return;
+  const sc = scoreOf(card.dataset.area); sc[b.dataset.s] = !sc[b.dataset.s]; save(); renderScores();
 });
 
 // ---------- Not spawned yet (main game + DLC Pokémon that aren't in a biome) ----------
@@ -639,11 +698,16 @@ function fillFilters() {
   $('fSpec').innerHTML = opt('all', 'All', f.spec) +
     specs.map(s => opt(s, `${s} (${countOf(p => p.specialties.includes(s))})`, f.spec)).join('') +
     (POKEMON.some(noSpecialty) ? opt('?', 'Unknown (???)', f.spec) : '');
+  $('fSpecN').innerHTML = opt('all', 'Any', f.specN) + opt('1', `Just one (${countOf(p => p.specialties.length === 1)})`, f.specN) +
+    opt('2', `More than one (${countOf(p => p.specialties.length > 1)})`, f.specN);
   const items = [...new Set(POKEMON.map(p => p.litter).filter(Boolean))].sort();
   $('fLitter').innerHTML = opt('all', 'All items', f.litter) + items.map(i => opt(i, `${i} (${countOf(p => p.litter === i)})`, f.litter)).join('');
   $('fFlavor').innerHTML = opt('all', 'All', f.flavor) + FLAVORS.map(x => opt(x, x, f.flavor)).join('');
   $('fComfy').innerHTML = opt('all', 'All', f.comfy) + opt('sync', '✨ Perfect sync', f.comfy) + opt('none', 'Not set', f.comfy) +
     [...COMFY].reverse().map(c => opt(c, `${c} (${countOf(p => monState(p.slug).comfy === c)})`, f.comfy)).join('');
+  $('fHome').innerHTML = opt('all', 'All', f.home) +
+    HOMES.map(([v, l]) => opt(v, `${l} (${countOf(p => monState(p.slug).home === v)})`, f.home)).join('') +
+    opt('none', 'Not set', f.home);
   $('fSource').innerHTML = opt('all', 'All', f.source) + opt('dlc', 'Any DLC', f.source) +
     SOURCES.map(([v, l]) => opt(v, l, f.source)).join('');
   syncFilterLooks();
@@ -652,7 +716,7 @@ function fillFilters() {
 function syncFilterLooks() {
   const f = state.filter;
   $('litterBox').hidden = f.spec !== 'Litter';
-  [['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fComfy', 'comfy'], ['fSource', 'source']]
+  [['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fSpecN', 'specN'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fComfy', 'comfy'], ['fHome', 'home'], ['fSource', 'source']]
     .forEach(([id, k]) => $(id).parentElement.classList.toggle('on', f[k] !== 'all'));
   $('islandHint').hidden = state.islands.length > 0;
 }
@@ -665,6 +729,8 @@ function matches(p) {
   if (f.cloud === 'any' ? !clouds.length : f.cloud === 'none' ? clouds.length > 0 : f.cloud !== 'all' && !clouds.includes(f.cloud)) return false;
   if (f.spec === '?' ? !noSpecialty(p) : f.spec !== 'all' && !p.specialties.includes(f.spec)) return false;
   if (f.spec === 'Litter' && f.litter !== 'all' && p.litter !== f.litter) return false;
+  if (f.specN === '1' ? p.specialties.length !== 1 : f.specN === '2' && p.specialties.length < 2) return false;
+  if (f.home === 'none' ? !!s.home : f.home !== 'all' && s.home !== f.home) return false;
   if (f.flavor !== 'all' && p.flavor !== f.flavor) return false;
   if (f.comfy === 'sync' ? !s.sync : f.comfy === 'none' ? !!s.comfy : f.comfy !== 'all' && s.comfy !== f.comfy) return false;
   if (f.source === 'dlc' ? !DLC_PACKS.includes(p.dex)
@@ -705,6 +771,8 @@ function cardHtml(p) {
       ${opt('', '— Not in a biome —', s.area)}${AREAS.map(a => opt(a, a, s.area)).join('')}</select></div>
     <div class="field"><span class="fieldLabel">Comfy</span><select data-f="comfy" data-v="${esc(s.comfy || '')}" aria-label="Comfy level for ${esc(p.name)}">
       ${opt('', '— Comfy level —', s.comfy || '')}${COMFY.map(c => opt(c, c, s.comfy)).join('')}</select></div>
+    <div class="field"><span class="fieldLabel">Lives in</span><select data-f="home" aria-label="House or habitat for ${esc(p.name)}">
+      ${opt('', '— House or habitat —', s.home || '')}${HOMES.map(([v, l]) => opt(v, l, s.home)).join('')}</select></div>
     ${cloudRow}
     ${moreHtml(p)}
     ${s.note ? `<textarea data-f="note" placeholder="Notes">${esc(s.note)}</textarea>` : '<button class="noteBtn" data-act="note">📝 Add a note</button>'}
@@ -725,14 +793,16 @@ function refreshCard(card) {
   $('count').textContent = $('count').textContent.replace(/\d+ living in a biome or on a cloud island/, haveText());
 }
 // A list at the top changed a Pokémon: redraw what shows its biome
-function afterMonChange() { fillFilters(); render(); renderUnspawned(); renderMoves(); renderHouses(); }
+function afterMonChange() { fillFilters(); render(); renderUnspawned(); renderMoves(); renderHouses(); renderScores(); }
 
 const list = $('list');
 list.addEventListener('change', e => {
   const card = e.target.closest('.card'); if (!card) return;
   const f = e.target.dataset.f;
   if (f === 'area') {
-    monEntry(card.dataset.slug).area = e.target.value; save(); refreshCard(card); fillFilters(); renderUnspawned(); renderMoves(); renderHouses();
+    monEntry(card.dataset.slug).area = e.target.value; save(); refreshCard(card); fillFilters(); renderUnspawned(); renderMoves(); renderHouses(); renderScores();
+  } else if (f === 'home') {
+    monEntry(card.dataset.slug).home = e.target.value; save(); fillFilters(); renderScores();
   } else if (f === 'comfy') {
     monEntry(card.dataset.slug).comfy = e.target.value; e.target.dataset.v = e.target.value; save(); fillFilters();
   }
@@ -771,6 +841,8 @@ $('fSpec').onchange = e => { state.filter.litter = 'all'; $('fLitter').value = '
 $('fLitter').onchange = e => setFilter('litter', e.target.value);
 $('fFlavor').onchange = e => setFilter('flavor', e.target.value);
 $('fComfy').onchange = e => setFilter('comfy', e.target.value);
+$('fSpecN').onchange = e => setFilter('specN', e.target.value);
+$('fHome').onchange = e => setFilter('home', e.target.value);
 $('fSource').onchange = e => setFilter('source', e.target.value);
 $('clearBtn').onclick = () => { state.filter = { ...FILTER_DEFAULT }; save(); fillFilters(); render(); };
 
@@ -1013,7 +1085,7 @@ $('loadFileInput').onchange = async e => {
 
 // ---------- Start ----------
 function renderAll() {
-  syncSections(); renderIslands(); renderTasks(); renderMoves(); renderHouses(); renderUnspawned();
+  syncSections(); renderIslands(); renderTasks(); renderMoves(); renderHouses(); renderUnspawned(); renderScores();
   fillFilters(); render(); showTab();
 }
 renderAll();
