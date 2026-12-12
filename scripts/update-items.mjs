@@ -120,7 +120,7 @@ console.log('Candidate pages:', titles.size);
 
 // Revision cache: each page's last revision id and the item parsed from it, so later runs only download
 // pages that were edited. Bump PARSER_VERSION when the parsing below changes, to re-read every page once.
-const PARSER_VERSION = 2;
+const PARSER_VERSION = 4;
 const cacheFile = new URL('./wiki-cache.json', import.meta.url);
 let cache = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {};
 if (cache.version !== PARSER_VERSION) cache = { version: PARSER_VERSION, pages: {} };
@@ -146,7 +146,10 @@ if (CHECK_ONLY) process.exit(itemChanges.length ? 10 : 0);
 function parseItem(title, text) {
   const f = infobox(text.replace(/<!--[\s\S]*?-->/g, ''));   // drop commented-out (not yet filled in) fields
   if (!f || !f.type) return null;
-  const type = clean(f.type)[0] || '';
+  // Dec 2026: the wiki renamed gathered crafting materials (Sand Dollars, Bones...) from "Foraging" to "Materials";
+  // keep calling them Foraging so the app's categories don't change
+  const rawType = clean(f.type)[0] || '';
+  const type = rawType === 'Materials' ? 'Foraging' : rawType;
   if (!KEEP_TYPES.includes(type)) return null;
   // A note on its own line after a place, like "(6pm to 5am)", goes with that place: "Forgotten Lands (6pm to 5am)"
   const where = clean(f.found || f.biomes || f.biome || f.location || '')
@@ -164,7 +167,8 @@ function parseItem(title, text) {
   return {
     name: title,
     type,
-    kind: clean(f.ingtype || f.category || f.collectioncategory || '')[0] || '',
+    // gems now carry the broad collection category "Materials"; they're shown as "Gem" instead
+    kind: [clean(f.ingtype || f.category || f.collectioncategory || '')[0] || ''].map(k => type === 'Gem' && k === 'Materials' ? '' : k)[0],
     realm,
     // where it's found, grouped by realm; items with no location (shop-only) use their sources instead
     areas: where.length ? groupByRealm(where) : how.length ? [[realm, how]]
