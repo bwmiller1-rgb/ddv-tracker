@@ -129,12 +129,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .no{font-size:.85rem;color:var(--cardMuted)}
 .src{font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#6b4fd8;color:#fff;white-space:nowrap}
 .src.ev{background:#d9534f}
-.sync{flex:none;background:transparent;border:2px solid transparent;border-radius:999px;padding:4px 8px;font-size:1.25rem;line-height:1;filter:grayscale(1);opacity:.35}
-.sync.on{filter:none;opacity:1;background:#fff3c4;border-color:#ffc20e}
+.sync{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:50px;background:transparent;border:2px solid transparent;border-radius:12px;padding:3px 4px;line-height:1}
+.sync .ic{font-size:1.3rem;filter:grayscale(1);opacity:.5}
+.sync .cap{font-size:.66rem;font-weight:700;color:var(--cardMuted)}
+.sync.on{background:#fff3c4;border-color:#ffc20e}
+.sync.on .ic{filter:none;opacity:1}
+.sync.on .cap{color:#6b4e00}
 .fav.on{background:#ffe9d1;border-color:#ff9f1c}
 .top .acts{display:flex;gap:2px;flex:none}
 .top .name{overflow-wrap:anywhere}
-@media (max-width:400px){.top .acts{flex-direction:column}.top .acts .sync{padding:3px 6px}}
+@media (max-width:400px){.top .acts{flex-direction:column}.top .acts .sync{padding:2px 4px}}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.88rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffffff;border:1px solid var(--fieldBorder)}
 .tag.litter{background:#fff3cf;border-color:#e2c46b}
@@ -278,7 +282,7 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
     <label>How many specialties <select id="fSpecN"></select></label>
     <label id="litterBox">Litters <select id="fLitter"></select></label>
     <label>Favorite flavor <select id="fFlavor"></select></label>
-    <label>Comfy level <select id="fComfy"></select></label>
+    <label>Comfy / sync <select id="fComfy"></select></label>
     <label>Lives in <select id="fHome"></select></label>
     <label>Event / DLC <select id="fSource"></select></label>
     <button id="clearBtn" class="clearBtn">✕ Clear</button>
@@ -852,8 +856,8 @@ function cardHtml(p) {
     <div class="top"><img class="pic" src="${imgSrc(p)}" alt="" loading="lazy" width="56" height="56">
       <div class="title"><span class="name">${esc(p.name)}</span><span class="no">#${String(p.no).padStart(3, '0')}</span>
       ${badge ? `<span class="src ${badge[1]}">${badge[0]}</span>` : ''}</div>
-      <div class="acts"><button class="sync fav ${s.fav ? 'on' : ''}" data-act="fav" title="Favorite" aria-label="Favorite ${esc(p.name)}" aria-pressed="${!!s.fav}">⭐</button>
-      <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Perfect sync" aria-label="Perfect sync" aria-pressed="${!!s.sync}">✨</button></div></div>
+      <div class="acts"><button class="sync fav ${s.fav ? 'on' : ''}" data-act="fav" title="Favorite" aria-label="Favorite ${esc(p.name)}" aria-pressed="${!!s.fav}"><span class="ic">⭐</span><span class="cap">Favorite</span></button>
+      <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Perfect sync" aria-label="Perfect sync for ${esc(p.name)}" aria-pressed="${!!s.sync}"><span class="ic">✨</span><span class="cap">Sync</span></button></div></div>
     <div class="tags">${specTags}${flavor}</div>
     <div class="field"><span class="fieldLabel">Biome</span><select data-f="area" aria-label="Biome for ${esc(p.name)}">
       ${opt('', '— Not in a biome —', s.area)}${AREAS.map(a => opt(a, a, s.area)).join('')}</select></div>
