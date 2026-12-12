@@ -1,6 +1,6 @@
 {
  "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
- "count": 974,
+ "count": 973,
  "items": [
   {
    "name": "\"My Hero\" Cookie",
@@ -6997,7 +6997,7 @@
   {
    "name": "Magical Ivy",
    "type": "Ingredient",
-   "kind": "Vegetables",
+   "kind": "Spices",
    "realm": "Sea",
    "areas": [
     [
@@ -9754,23 +9754,6 @@
    ],
    "from": [
     "Foraging"
-   ]
-  },
-  {
-   "name": "Purple Button",
-   "type": "Foraging",
-   "kind": "Crafting Materials",
-   "realm": "Main",
-   "areas": [
-    [
-     "Main",
-     [
-      "Blue Button"
-     ]
-    ]
-   ],
-   "from": [
-    "Blue Button"
    ]
   },
   {
