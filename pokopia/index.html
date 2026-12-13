@@ -186,6 +186,13 @@ select[data-f="comfy"][data-v="Awesome"]{background:#8fd6a8}
 .citem b{font-size:1.02rem}
 .citem .meta{font-size:.85rem;color:var(--cardMuted);margin-top:2px}
 .citem .check{width:36px;height:36px;font-size:1rem}
+.citem .favs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.favChip{font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;background:#e3f4e6;border:1px solid #b5ddbf;color:#1d5a2c}
+.favChip.hit{background:#2f9e5b;border-color:#2f9e5b;color:#fff}
+.tagChip{font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e5ecff;border:1px solid #b9c8f3;color:#23397a}
+.tagChip.hit{background:#3b7dd8;border-color:#3b7dd8;color:#fff}
+.likeBtn{display:inline-block;margin:2px 2px 0 0;padding:2px 9px;font-size:.8rem;font-weight:600;border-radius:999px;background:#e3f4e6;border:1px solid #b5ddbf;color:#1d5a2c}
+.askHint{font-size:.85rem;color:var(--muted);margin:-4px 0 8px;max-width:900px}
 .catTag{font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#ffffff;border:1px solid var(--fieldBorder)}
 .moreBtn{margin:10px 0;font-weight:700}
 .subTabs{display:flex;gap:6px;margin:0 0 10px}
@@ -323,11 +330,14 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
   <div class="bar"><span id="itemBar"></span></div>
   <div class="filterBar">
     <label>Find <input id="itemFind" placeholder="Item or where" autocomplete="off"></label>
+    <label>Favorite category <select id="itemFav"></select></label>
+    <label>Tag <select id="itemTag"></select></label>
     <label>Category <select id="itemCat"></select></label>
     <label>DLC <select id="itemDlc"></select></label>
     <label class="check"><input type="checkbox" id="itemHide"> Hide ones I have</label>
     <button id="itemClear" class="clearBtn">✕ Clear</button>
   </div>
+  <p class="askHint" id="askHint">💬 When a Pokémon asks for something like "glass stuff – toy", pick <b>Glass stuff</b> as the favorite category and <b>Toy</b> as the tag.</p>
   <p class="count" id="itemCount"></p>
   <div class="clist" id="itemList"></div>
 </div>
@@ -405,7 +415,7 @@ const LIMITS = [
   ['gens', '⚡ Gens', 'Generators', 'Max 128 generators (mini generators, windmills, waterwheels). Furnaces aren\'t part of this limit.'],
   ['poles', '📡 Poles', 'Power poles & transmitters', 'Max 256 power poles & wireless transmitters. Any more won\'t carry power.']];
 const LV_TIP = 'Max Environment Level is 10.';
-const LIST_FILTER_DEFAULT = { q: '', cat: 'all', dlc: 'all', flavor: 'all', hide: false };
+const LIST_FILTER_DEFAULT = { q: '', fav: 'all', tag: 'all', cat: 'all', dlc: 'all', flavor: 'all', hide: false };
 
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
 function upgrade() {
@@ -865,12 +875,13 @@ function matches(p) {
 
 // ---------- Pokémon cards ----------
 function moreHtml(p) {
+  const likes = (p.likes || []).filter(l => l !== 'None');
   const hab = (p.habitats || []).map(h => `<b>${esc(h.name)}</b>${h.rarity ? ` (${esc(h.rarity)})` : ''}` +
     (h.time && h.time.length && h.time.length < 4 ? ` · ${esc(h.time.join(', '))}` : '') +
     (h.weather && h.weather.length && h.weather.length < 3 ? ` · ${esc(h.weather.join(', '))}` : '')).join('<br>');
   return `<details class="more"><summary>Habitats &amp; likes</summary>
     <p>🏡 ${hab || 'No habitat (special or legendary)'}</p>
-    ${p.likes && p.likes.length ? `<p>💚 Likes: ${esc(p.likes.join(', '))}</p>` : ''}</details>`;
+    ${likes.length ? `<p>💚 Likes (tap to see items):<br>${likes.map(l => `<button class="likeBtn" data-like="${esc(l)}">${esc(l)}</button>`).join('')}</p>` : ''}</details>`;
 }
 function cardHtml(p) {
   const s = monState(p.slug), clouds = monClouds(p.slug);
@@ -956,6 +967,12 @@ list.addEventListener('click', e => {
     m.sync = !m.sync;
     const b = e.target.closest('.sync'); b.classList.toggle('on', m.sync); b.setAttribute('aria-pressed', m.sync);
     save(); refreshCard(card);
+  } else if (e.target.closest('[data-like]')) {
+    // Show the items in this favorite category on the Items tab
+    const like = e.target.closest('[data-like]').dataset.like;
+    const fav = [...new Set(ITEMS.flatMap(i => i.favs || []))].find(c => c.toLowerCase() === like.toLowerCase()) || '';
+    state.itemFilter = fav ? { ...LIST_FILTER_DEFAULT, fav } : { ...LIST_FILTER_DEFAULT, q: like };
+    itemLimit = PAGE; state.tab = 'items'; save(); showTab(); scrollTo({ top: 0 });
   } else if (act === 'note') {
     const ta = document.createElement('textarea');
     ta.dataset.f = 'note'; ta.placeholder = 'Notes';
@@ -1057,14 +1074,25 @@ function renderItems() {
   const cats = [...new Set(ITEMS.map(i => i.cat))];
   $('itemCat').innerHTML = opt('all', 'All', f.cat) + cats.map(c => opt(c, `${c} (${ITEMS.filter(i => i.cat === c).length})`, f.cat)).join('');
   $('itemDlc').innerHTML = dlcOptions(f.dlc);
+  // What Pokémon ask for: favorite categories (Glass stuff…) and tags (Toy…), from each item's page
+  const favs = [...new Set(ITEMS.flatMap(i => i.favs || []))].sort(), tags = [...new Set(ITEMS.flatMap(i => i.tags || []))].sort();
+  const uniqCount = pred => new Set(ITEMS.filter(pred).map(i => i.name.toLowerCase())).size;
+  $('itemFav').innerHTML = opt('all', 'All', f.fav) + favs.map(c => opt(c, `${c} (${uniqCount(i => (i.favs || []).includes(c))})`, f.fav)).join('');
+  $('itemTag').innerHTML = opt('all', 'All', f.tag) + tags.map(t => opt(t, `${t} (${uniqCount(i => (i.tags || []).includes(t))})`, f.tag)).join('');
+  $('itemFav').parentElement.hidden = !favs.length; $('itemTag').parentElement.hidden = !tags.length; $('askHint').hidden = !favs.length;
+  [['itemFav', 'fav'], ['itemTag', 'tag'], ['itemCat', 'cat'], ['itemDlc', 'dlc']].forEach(([id, k]) => $(id).parentElement.classList.toggle('on', f[k] !== 'all'));
   $('itemFind').value = f.q; $('itemHide').checked = f.hide;
   const uniq = [...new Map(ITEMS.map(i => [i.name.toLowerCase(), i])).values()];   // a few items are listed in two categories
   progress('itemBar', 'itemTotal', uniq.filter(i => has('i', i)).length, uniq.length, 'items');
-  const shown = ITEMS.filter(i => (f.cat === 'all' || i.cat === f.cat) && dlcMatch(i, f.dlc) && !(f.hide && has('i', i)) && textMatch(q, i.name, i.how));
+  const shown = ITEMS.filter(i => (f.cat === 'all' || i.cat === f.cat) && dlcMatch(i, f.dlc) && !(f.hide && has('i', i)) &&
+    (f.fav === 'all' || (i.favs || []).includes(f.fav)) && (f.tag === 'all' || (i.tags || []).includes(f.tag)) &&
+    textMatch(q, i.name, i.how, i.favs || [], i.tags || []));
   $('itemCount').textContent = `Showing ${Math.min(shown.length, itemLimit)} of ${shown.length}`;
   $('itemList').innerHTML = shown.slice(0, itemLimit).map(i => `<div class="citem ${has('i', i) ? 'have' : ''}" data-key="${esc(haveKey('i', i))}">${checkBtn(has('i', i))}
       <div class="body"><div class="head"><b>${esc(i.name)}</b><span class="catTag">${esc(i.cat)}</span>${dlcBadge(i)}</div>
-      ${i.how.length ? `<div class="meta">📍 ${esc(i.how.join(' · '))}</div>` : ''}${i.desc ? `<div class="meta">${esc(i.desc)}</div>` : ''}</div></div>`).join('') +
+      ${i.how.length ? `<div class="meta">📍 ${esc(i.how.join(' · '))}</div>` : ''}${i.desc ? `<div class="meta">${esc(i.desc)}</div>` : ''}
+      ${i.tags || i.favs ? `<div class="favs">${(i.tags || []).map(t => `<span class="tagChip ${t === f.tag ? 'hit' : ''}">🏷️ ${esc(t)}</span>`).join('')}${
+        (i.favs || []).map(c => `<span class="favChip ${c === f.fav ? 'hit' : ''}">${esc(c)}</span>`).join('')}</div>` : ''}</div></div>`).join('') +
     (shown.length > itemLimit ? `<button class="moreBtn" data-act="more">Show more (${shown.length - itemLimit} left)</button>` : '');
 }
 function renderRecipes() {
@@ -1106,6 +1134,8 @@ $('recList').addEventListener('click', e => checklistClick(e, renderRecipes, () 
 const listFilter = (obj, k, v, fn) => { state[obj][k] = v; if (obj === 'itemFilter') itemLimit = PAGE; else recLimit = PAGE; save(); fn(); };
 $('itemFind').addEventListener('input', e => listFilter('itemFilter', 'q', e.target.value, renderItems));
 $('itemCat').onchange = e => listFilter('itemFilter', 'cat', e.target.value, renderItems);
+$('itemFav').onchange = e => listFilter('itemFilter', 'fav', e.target.value, renderItems);
+$('itemTag').onchange = e => listFilter('itemFilter', 'tag', e.target.value, renderItems);
 $('itemDlc').onchange = e => listFilter('itemFilter', 'dlc', e.target.value, renderItems);
 $('itemHide').onchange = e => listFilter('itemFilter', 'hide', e.target.checked, renderItems);
 $('itemClear').onclick = () => { state.itemFilter = { ...LIST_FILTER_DEFAULT }; itemLimit = PAGE; save(); renderItems(); };
