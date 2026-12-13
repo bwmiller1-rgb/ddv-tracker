@@ -27,6 +27,7 @@ A separate tracker for Pokémon Pokopia lives in the `pokopia/` folder (its own 
 - **Lists at the top:** daily tasks (checkmarks clear at the reset time, 5:00 AM by default), Pokémon to move (type-ahead for Pokémon and places), open housing with the Pokémon planned for each house, and Pokémon not spawned yet (hidden when there are none).
 - **Areas tab:** materials, items, treasure and shop unlocks for each main area and Dream Island, plus a "where can I find…" search.
 - **Items and Recipes tabs:** completion checklists for items, crafting recipes and meals, with how to get each one and its DLC.
+- **What Pokémon ask for:** filter items by favorite category (Glass stuff, Hard stuff…) and tag (Toy, Decoration…), so a request like "glass stuff – toy" is quick to look up. A Pokémon's likes link to those items.
 
 The data files are built from Serebii.net (pictures from PokeAPI). Run them in this order:
 
@@ -34,5 +35,6 @@ The data files are built from Serebii.net (pictures from PokeAPI). Run them in t
 NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-pokemon.mjs   # pokemon.json
 NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-images.mjs    # img/*.webp (needs ImageMagick)
 NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-items.mjs     # items.json
+NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-favorites.mjs # adds tags & favorite categories to items.json (~1,900 pages)
 NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-areas.mjs     # areas.json
 ```
