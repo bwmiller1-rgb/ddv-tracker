@@ -4,12 +4,14 @@
 // Run from the repo root: NODE_USE_ENV_PROXY=1 node pokopia/scripts/update-favorites.mjs
 // Data courtesy of Serebii.net.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { page, decode, lines } from './serebii.mjs';
+import { page, decode } from './serebii.mjs';
 
 const FILE = new URL('../items.json', import.meta.url);
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
 const key = s => decode(s).toLowerCase();
-// Typos on Serebii's item pages
+// The tags Pokémon ask for (Serebii's item lists link to one page per tag). Anything else in the tag box is a
+// typo or a stray note on the page, e.g. "Tot" for Toy.
+const TAGS = ['Decoration', 'Food', 'Relaxation', 'Road', 'Toy'];
 const TAG_FIX = { Tot: 'Toy' };
 
 // Every item page, from the item database menu at the top of any item page
@@ -28,7 +30,8 @@ for (const p of pages) {
   // The Category / Tag table: the row after its headings holds Category, then Tag
   const info = html.slice(html.indexOf('>Category</td>'), html.indexOf('>Trade Value</td>'));
   const cells = [...info.matchAll(/<td class="cen"[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[1]);
-  const tags = lines(cells[1] || '').map(t => TAG_FIX[t] || t);
+  // Only the linked tag names (the cell can also hold a note in plain text)
+  const tags = [...(cells[1] || '').matchAll(/<a [^>]*>[\s\S]*?<br \/>([^<]+)<\/a>/g)].map(m => decode(m[1])).map(t => TAG_FIX[t] || t).filter(t => TAGS.includes(t));
   // Favorite Categories are links to /favorites/ pages, before the flavor text
   const favPart = html.slice(html.indexOf('Favorite Categories'), html.indexOf('Flavor Text'));
   const favs = [...favPart.matchAll(/\/favorites\/[^"]+"><u>([^<]+)<\/u>/g)].map(m => decode(m[1]));
