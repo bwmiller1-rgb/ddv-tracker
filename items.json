@@ -1172,7 +1172,7 @@
    "name": "Blue Button",
    "type": "Foraging",
    "kind": "Crafting Materials",
-   "realm": "Main",
+   "realm": "",
    "areas": [
     [
      "Main",
@@ -4301,7 +4301,7 @@
    "name": "Festive Wrapping Paper",
    "type": "Foraging",
    "kind": "Crafting Material",
-   "realm": "Main",
+   "realm": "",
    "areas": [
     [
      "Main",
@@ -4510,7 +4510,7 @@
    "name": "Flower Button",
    "type": "Foraging",
    "kind": "Flowers",
-   "realm": "Main",
+   "realm": "",
    "areas": [
     [
      "Main",
@@ -5368,7 +5368,7 @@
    "name": "Green Button",
    "type": "Foraging",
    "kind": "Crafting Materials",
-   "realm": "Main",
+   "realm": "",
    "areas": [
     [
      "",
@@ -10348,7 +10348,7 @@
    "name": "Red Button",
    "type": "Foraging",
    "kind": "Crafting Materials",
-   "realm": "Main",
+   "realm": "",
    "areas": [
     [
      "Main",
@@ -14132,7 +14132,7 @@
    "name": "Three-Leaf Clover",
    "type": "Foraging",
    "kind": "Crafting Materials",
-   "realm": "Main",
+   "realm": "",
    "areas": [
     [
      "Main",
