@@ -153,6 +153,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .tag.flav{border:none;color:#141414}
 .flav.Sweet{background:#ffc6dd}.flav.Spicy{background:#ffb7a8}.flav.Sour{background:#fbe98a}
 .flav.Bitter{background:#bfe7a6}.flav.Dry{background:#b5d4ff}.flav.none{background:#e4e4e4}
+.tag.ideal{border-style:dashed;color:#141414}
+.ideal.Bright{background:#fff6c7}.ideal.Dark{background:#ddd6f3}.ideal.Warm{background:#ffe0c7}.ideal.Cool{background:#d6f0fa}.ideal.Humid{background:#cfeee6}.ideal.Dry{background:#f1e4cc}
 .field{display:flex;align-items:center;gap:8px}
 .fieldLabel{font-size:.85rem;font-weight:700;color:var(--cardMuted);width:62px;flex:none}
 .field select{flex:1;min-width:0;padding:8px;font-weight:700}
@@ -387,6 +389,7 @@ const GAME_RESET = '05:00';   // the in-game day changes at 5:00 AM local time
 // The game's areas, in story order. Bubbly Basin comes with the Expansion Pass.
 const AREAS = ['Withered Wastelands', 'Bleak Beach', 'Rocky Ridges', 'Sparkling Skylands', 'Palette Town', 'Bubbly Basin'];
 const FLAVORS = ['Sweet', 'Spicy', 'Sour', 'Bitter', 'Dry'];
+const IDEAL_ICON = { Bright: '☀️', Dark: '🌙', Warm: '🔥', Cool: '❄️', Humid: '💧', Dry: '🏜️' };
 const COMFY = ['Iffy', 'Average', 'Nice', 'Great', 'Awesome'];
 // Which Pokédex a Pokémon comes from (pokemon.json "dex": '' = main game)
 const SOURCES = [['main', 'Main game'], ['Event', 'Event'], ['Bubbly Basin', 'Bubbly Basin (DLC)'], ['Dazzling Decorations', 'Dazzling Decorations (DLC)']];
@@ -867,7 +870,6 @@ function moreHtml(p) {
     (h.weather && h.weather.length && h.weather.length < 3 ? ` · ${esc(h.weather.join(', '))}` : '')).join('<br>');
   return `<details class="more"><summary>Habitats &amp; likes</summary>
     <p>🏡 ${hab || 'No habitat (special or legendary)'}</p>
-    ${p.ideal ? `<p>🌤️ Ideal habitat: <b>${esc(p.ideal)}</b></p>` : ''}
     ${p.likes && p.likes.length ? `<p>💚 Likes: ${esc(p.likes.join(', '))}</p>` : ''}</details>`;
 }
 function cardHtml(p) {
@@ -879,6 +881,7 @@ function cardHtml(p) {
       : `<span class="tag">${esc(sp)}</span>`).join('')
     : '<span class="tag">Specialty ???</span>';
   const flavor = p.flavor ? `<span class="tag flav ${p.flavor}">♥ ${p.flavor}</span>` : '<span class="tag flav none">♥ No favorite flavor</span>';
+  const ideal = p.ideal ? `<span class="tag ideal ${esc(p.ideal)}" title="Ideal habitat">${IDEAL_ICON[p.ideal] || '🏡'} ${esc(p.ideal)} habitat</span>` : '';
   // No cloud row until an island is set up (the hint above the list points to settings)
   const cloudRow = state.islands.length ? `<div class="field cloudRow"><span class="fieldLabel">Cloud</span><div class="clouds">${
     state.islands.map(i => `<button class="chip ${clouds.includes(i.id) ? 'on' : ''}" data-island="${esc(i.id)}">☁️ ${esc(i.name || 'Cloud island')}</button>`).join('')
@@ -889,7 +892,7 @@ function cardHtml(p) {
       ${badge ? `<span class="src ${badge[1]}">${badge[0]}</span>` : ''}</div>
       <div class="acts"><button class="sync fav ${s.fav ? 'on' : ''}" data-act="fav" title="Favorite" aria-label="Favorite ${esc(p.name)}" aria-pressed="${!!s.fav}"><span class="ic">⭐</span><span class="cap">Favorite</span></button>
       <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Bestie" aria-label="Bestie: ${esc(p.name)}" aria-pressed="${!!s.sync}"><span class="ic">✨</span><span class="cap">Bestie</span></button></div></div>
-    <div class="tags">${specTags}${flavor}</div>
+    <div class="tags">${specTags}${flavor}${ideal}</div>
     <div class="field"><span class="fieldLabel">Biome</span><select data-f="area" aria-label="Biome for ${esc(p.name)}">
       ${opt('', '— Not in a biome —', s.area)}${AREAS.map(a => opt(a, a, s.area)).join('')}</select></div>
     <div class="field"><span class="fieldLabel">Comfy</span><select data-f="comfy" data-v="${esc(s.comfy || '')}" aria-label="Comfy level for ${esc(p.name)}">
