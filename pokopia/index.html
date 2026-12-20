@@ -460,6 +460,9 @@ function upgrade() {
   state.moves = state.moves || [];        // [{ id, slug, to }] (to = biome name or "cloud:<island id>")
   state.houses = state.houses || [];      // [{ id, desc, place, mons: [{ id, slug, done }] }]
   state.have = state.have || {};          // "i:item" / "r:recipe" / "m:meal" (lower case) -> true
+  // Serebii fixed some item names; keep the checkmarks
+  for (const [from, to] of [['i:ormnamental stantler', 'i:ornamental stantler']])
+    if (state.have[from]) { state.have[to] = true; delete state.have[from]; }
   state.itemFilter = { ...LIST_FILTER_DEFAULT, ...state.itemFilter };
   state.recFilter = { ...LIST_FILTER_DEFAULT, ...state.recFilter };
   state.recKind = state.recKind || 'craft';
