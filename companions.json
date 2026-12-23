@@ -1,6 +1,6 @@
 {
  "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
- "count": 138,
+ "count": 139,
  "groups": [
   {
    "name": "Event",
@@ -523,6 +523,10 @@
     },
     {
      "name": "Scottish Fold Cat",
+     "how": "Premium"
+    },
+    {
+     "name": "Scratch",
      "how": "Premium"
     },
     {
