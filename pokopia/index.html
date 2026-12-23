@@ -59,6 +59,20 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .filterBar select,.filterBar input{width:100%;min-width:0;padding:7px 10px;font-size:1rem;font-weight:400}
 .filterBar .on select{background:var(--accent);border-color:var(--accent)}
 .clearBtn{padding:7px 12px;font-size:.9rem;font-weight:600}
+/* Pick-several dropdown (biomes) */
+.filterBar .fld{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:.85rem;font-weight:600;min-width:0;position:relative}
+.multi summary{list-style:none;cursor:pointer;color:var(--cardText);background:var(--field);border:1px solid var(--fieldBorder);border-radius:10px;padding:7px 28px 7px 10px;font-size:1rem;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.multi summary::-webkit-details-marker{display:none}
+.multi summary::after{content:'▾';position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.fld.on .multi summary{background:var(--accent);border-color:var(--accent)}
+.multi .menu{position:absolute;z-index:40;left:0;top:100%;margin-top:4px;min-width:100%;width:max-content;max-width:min(300px,calc(100vw - 32px));background:#fff;color:#141414;border:1px solid #999;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3);padding:6px 0}
+.multi .menu label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:7px 12px;color:#141414;font-size:.95rem;font-weight:400;cursor:pointer}
+.multi .menu label:hover{background:#e8f4ee}
+.multi .menu input{width:20px;height:20px;min-width:20px;padding:0;margin:0;flex:none}
+.multi .menu small{color:#666;margin-left:auto;padding-left:8px}
+.multi .menu hr{border:none;border-top:1px solid #ddd;margin:4px 0}
+.multi .quick{display:flex;gap:6px;padding:4px 10px 2px}
+.multi .quick button{flex:1;padding:5px 8px;font-size:.85rem;font-weight:600}
 .count{color:var(--muted);margin:0 0 10px}
 .hint{color:var(--muted);font-size:.9rem;margin:0 0 10px}
 .hint button{padding:2px 8px;font-size:.85rem}
@@ -163,6 +177,21 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .clouds{display:flex;flex-wrap:wrap;gap:6px;flex:1}
 .chip{padding:5px 11px;font-size:.9rem;border-radius:999px;font-weight:600}
 .chip.on{background:#3b7dd8;color:#fff;border-color:#3b7dd8}
+/* Talked-to-today checkboxes (clear at the game's 5 AM day change) */
+.talkRow{display:flex;align-items:center;gap:8px}
+.talks{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.talk{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;font-size:.9rem;font-weight:600;max-width:100%}
+.talk .box{width:22px;height:22px;flex:none;border:2px solid var(--cardMuted);border-radius:6px;background:#fff;color:var(--have);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900}
+.talk .lbl{overflow-wrap:anywhere;text-align:left}
+.talk.on{background:var(--have);color:#fff;border-color:var(--have)}
+.talk.on .box{border-color:#fff}
+.todoView .card.talked{opacity:.5}
+.talkBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:8px 12px;margin:0 0 12px;max-width:1100px}
+.talkBar b{color:var(--accent);margin-right:2px}
+.talkBar .pill{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.88rem;font-weight:600;white-space:nowrap}
+.talkBar .pill.done{background:var(--have);color:#fff}
+.talkBar button{margin-left:auto;padding:6px 12px;font-size:.88rem;font-weight:700}
+.talkBar small{color:var(--muted);font-size:.78rem;flex-basis:100%}
 /* Comfy level colors */
 select[data-f="comfy"][data-v="Iffy"]{background:#f3d1cc}
 select[data-f="comfy"][data-v="Average"]{background:#f1ead0}
@@ -290,15 +319,18 @@ details.settings summary{cursor:pointer;font-weight:700;color:var(--accent);font
   </div>
 
   <h2 style="margin:22px 0 8px;font-size:1.25rem">All Pokémon</h2>
+  <div class="talkBar" id="talkBar" hidden></div>
   <div class="filterBar">
     <label>Find <input id="find" placeholder="Pokémon name" autocomplete="off"></label>
     <label>Favorites <select id="fFav"></select></label>
-    <label>Biome <select id="fArea"></select></label>
+    <div class="fld" id="areaBox"><span>Biomes</span><details class="multi" id="fArea"><summary id="fAreaSum">All</summary><div class="menu" id="fAreaMenu"></div></details></div>
     <label>Cloud island <select id="fCloud"></select></label>
     <label>Specialty <select id="fSpec"></select></label>
     <label>How many specialties <select id="fSpecN"></select></label>
     <label id="litterBox">Litters <select id="fLitter"></select></label>
     <label>Favorite flavor <select id="fFlavor"></select></label>
+    <label>Ideal habitat <select id="fIdeal"></select></label>
+    <label>Talked today <select id="fTalk"></select></label>
     <label>Comfy / bestie <select id="fComfy"></select></label>
     <label>Lives in <select id="fHome"></select></label>
     <label>Event / DLC <select id="fSource"></select></label>
@@ -405,7 +437,7 @@ const COMFY = ['Iffy', 'Average', 'Nice', 'Great', 'Awesome'];
 const SOURCES = [['main', 'Main game'], ['Event', 'Event'], ['Bubbly Basin', 'Bubbly Basin (DLC)'], ['Dazzling Decorations', 'Dazzling Decorations (DLC)']];
 const DLC_PACKS = ['Bubbly Basin', 'Dazzling Decorations'];
 const SOURCE_BADGE = { 'Event': ['Event', 'ev'], 'Bubbly Basin': ['Bubbly Basin DLC', ''], 'Dazzling Decorations': ['Dazzling DLC', ''] };
-const FILTER_DEFAULT = { q: '', fav: 'all', area: 'all', cloud: 'all', spec: 'all', specN: 'all', litter: 'all', flavor: 'all', comfy: 'all', home: 'all', source: 'all' };
+const FILTER_DEFAULT = { q: '', fav: 'all', areas: [], cloud: 'all', spec: 'all', specN: 'all', litter: 'all', flavor: 'all', ideal: 'all', talk: 'all', comfy: 'all', home: 'all', source: 'all' };
 const HOMES = [['house', '🏠 House'], ['habitat', '🌿 Habitat']];
 // What can max out in each area (Serebii: Environment Level, Flowers & Plants, Electricity Generation, patch 1.1)
 // [key, chip label, what it counts, the in-game limit per area]
@@ -424,11 +456,21 @@ function upgrade() {
   state.islands = state.islands || [];    // [{ id, name }]
   state.theme = state.theme || 'green';
   state.filter = { ...FILTER_DEFAULT, ...state.filter };
+  // The biome filter used to be one choice; it is now a list (empty = all biomes)
+  if ('area' in state.filter) {
+    const a = state.filter.area;
+    state.filter.areas = a === 'all' ? [] : a === 'any' ? [...AREAS] : [a];
+    delete state.filter.area;
+  }
+  if (!Array.isArray(state.filter.areas)) state.filter.areas = [];
+  state.filter.areas = state.filter.areas.filter(a => a === 'none' || AREAS.includes(a));
   state.tab = state.tab || 'pokemon';
   state.collapsed = state.collapsed || { unspawned: true };
   // Daily tasks reset at the game's 5:00 AM day change unless she picks another time. Midnight was the old default.
   if (!state.resetV2) { if (!state.resetTime || state.resetTime === '00:00') state.resetTime = GAME_RESET; state.resetV2 = true; }
   state.lastReset = state.lastReset || 0;
+  state.talked = state.talked || {};             // "slug|main" or "slug|<island id>" -> true, for today only
+  state.talkReset = state.talkReset || Date.now();  // when the talked checkmarks were last cleared (at GAME_RESET)
   state.chReset = state.chReset || Date.now();   // when the daily challenges were last cleared (always at GAME_RESET)
   state.tasks = state.tasks || [];        // [{ id, text, done }] (done clears at the daily reset)
   // The game's 3 daily challenges for the owner and 3 for the group; text and checks clear at the daily reset
@@ -437,6 +479,9 @@ function upgrade() {
   state.moves = state.moves || [];        // [{ id, slug, to }] (to = biome name or "cloud:<island id>")
   state.houses = state.houses || [];      // [{ id, desc, place, mons: [{ id, slug, done }] }]
   state.have = state.have || {};          // "i:item" / "r:recipe" / "m:meal" (lower case) -> true
+  // Serebii fixed some item names; keep the checkmarks
+  for (const [from, to] of [['i:ormnamental stantler', 'i:ornamental stantler']])
+    if (state.have[from]) { state.have[to] = true; delete state.have[from]; }
   state.itemFilter = { ...LIST_FILTER_DEFAULT, ...state.itemFilter };
   state.recFilter = { ...LIST_FILTER_DEFAULT, ...state.recFilter };
   state.recKind = state.recKind || 'craft';
@@ -549,6 +594,12 @@ function checkReset(force) {
     Object.values(state.challenges).forEach(g => g.forEach(c => { c.text = ''; c.done = false; }));
     state.chReset = Date.now();
     save(); renderChallenges();
+  }
+  // Talked-to-today checkmarks clear at the game's day change too
+  if (force || state.talkReset < lastBoundary(GAME_RESET)) {
+    state.talked = {};
+    state.talkReset = Date.now();
+    save(); if (POKEMON.length) { fillFilters(); render(); }
   }
 }
 function renderTasks() {
@@ -821,8 +872,10 @@ function fillFilters() {
   const f = state.filter;
   $('find').value = f.q;
   $('fFav').innerHTML = opt('all', 'All', f.fav) + opt('fav', `⭐ Favorites (${countOf(p => monState(p.slug).fav)})`, f.fav) + opt('not', 'Not favorites', f.fav);
-  $('fArea').innerHTML = opt('all', 'All', f.area) + opt('any', 'In any biome', f.area) + opt('none', 'Not in a biome yet', f.area) +
-    AREAS.map(a => opt(a, `${a} (${countOf(p => monState(p.slug).area === a)})`, f.area)).join('');
+  const box = (v, l, n) => `<label><input type="checkbox" value="${esc(v)}"${f.areas.includes(v) ? ' checked' : ''}> ${esc(l)} <small>${n}</small></label>`;
+  $('fAreaMenu').innerHTML = AREAS.map(a => box(a, a, countOf(p => monState(p.slug).area === a))).join('') + '<hr>' +
+    box('none', 'Not in a biome yet', countOf(p => !monState(p.slug).area)) +
+    '<div class="quick"><button type="button" data-areas="biomes">Every biome</button><button type="button" data-areas="clear">Show all</button></div>';
   // A removed island can't stay selected
   if (!['all', 'any', 'none'].includes(f.cloud) && !state.islands.some(i => i.id === f.cloud)) f.cloud = 'all';
   $('fCloud').innerHTML = opt('all', 'All', f.cloud) +
@@ -837,6 +890,11 @@ function fillFilters() {
   const items = [...new Set(POKEMON.map(p => p.litter).filter(Boolean))].sort();
   $('fLitter').innerHTML = opt('all', 'All items', f.litter) + items.map(i => opt(i, `${i} (${countOf(p => p.litter === i)})`, f.litter)).join('');
   $('fFlavor').innerHTML = opt('all', 'All', f.flavor) + FLAVORS.map(x => opt(x, x, f.flavor)).join('');
+  $('fIdeal').innerHTML = opt('all', 'All', f.ideal) + Object.keys(IDEAL_ICON).filter(t => POKEMON.some(p => p.ideal === t))
+    .map(t => opt(t, `${IDEAL_ICON[t]} ${t} (${countOf(p => p.ideal === t)})`, f.ideal)).join('');
+  const placed = POKEMON.filter(p => talkPlaces(p.slug).length);
+  $('fTalk').innerHTML = opt('all', 'All', f.talk) + opt('todo', `💬 Still to talk to (${placed.filter(p => talkLeft(p.slug)).length})`, f.talk) +
+    opt('done', `✅ Talked to everywhere (${placed.filter(p => !talkLeft(p.slug)).length})`, f.talk);
   $('fComfy').innerHTML = opt('all', 'All', f.comfy) + opt('sync', '✨ Besties', f.comfy) + opt('none', 'Not set', f.comfy) +
     [...COMFY].reverse().map(c => opt(c, `${c} (${countOf(p => monState(p.slug).comfy === c)})`, f.comfy)).join('');
   $('fHome').innerHTML = opt('all', 'All', f.home) +
@@ -847,11 +905,23 @@ function fillFilters() {
   syncFilterLooks();
 }
 // Litter item filter only shows when the Litter specialty is picked; active filters are highlighted
+// Short words for the picked biomes: "All", "Palette Town", "All but Palette Town", "3 picked"
+function areaSummary(list) {
+  if (!list.length) return 'All';
+  const name = a => a === 'none' ? 'Not in a biome' : a;
+  if (list.length === 1) return name(list[0]);
+  const biomes = list.filter(a => a !== 'none'), none = list.includes('none');
+  if (biomes.length === AREAS.length) return none ? 'All' : 'In any biome';
+  if (biomes.length === AREAS.length - 1 && !none) return 'All but ' + AREAS.find(a => !biomes.includes(a));
+  return `${list.length} picked`;
+}
 function syncFilterLooks() {
   const f = state.filter;
   $('litterBox').hidden = f.spec !== 'Litter';
-  [['fFav', 'fav'], ['fArea', 'area'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fSpecN', 'specN'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fComfy', 'comfy'], ['fHome', 'home'], ['fSource', 'source']]
+  [['fFav', 'fav'], ['fCloud', 'cloud'], ['fSpec', 'spec'], ['fSpecN', 'specN'], ['fLitter', 'litter'], ['fFlavor', 'flavor'], ['fIdeal', 'ideal'], ['fTalk', 'talk'], ['fComfy', 'comfy'], ['fHome', 'home'], ['fSource', 'source']]
     .forEach(([id, k]) => $(id).parentElement.classList.toggle('on', f[k] !== 'all'));
+  $('areaBox').classList.toggle('on', f.areas.length > 0);
+  $('fAreaSum').textContent = areaSummary(f.areas);
   $('islandHint').hidden = state.islands.length > 0;
 }
 
@@ -860,13 +930,15 @@ function matches(p) {
   const q = f.q.trim().toLowerCase();
   if (q && !p.name.toLowerCase().includes(q)) return false;
   if (f.fav === 'fav' ? !s.fav : f.fav === 'not' && !!s.fav) return false;
-  if (f.area === 'any' ? !s.area : f.area === 'none' ? !!s.area : f.area !== 'all' && s.area !== f.area) return false;
+  if (f.areas.length && !f.areas.includes(s.area || 'none')) return false;
   if (f.cloud === 'any' ? !clouds.length : f.cloud === 'none' ? clouds.length > 0 : f.cloud !== 'all' && !clouds.includes(f.cloud)) return false;
   if (f.spec === '?' ? !noSpecialty(p) : f.spec !== 'all' && !p.specialties.includes(f.spec)) return false;
   if (f.spec === 'Litter' && f.litter !== 'all' && p.litter !== f.litter) return false;
   if (f.specN === '1' ? p.specialties.length !== 1 : f.specN === '2' && p.specialties.length < 2) return false;
   if (f.home === 'none' ? !!s.home : f.home !== 'all' && s.home !== f.home) return false;
   if (f.flavor !== 'all' && p.flavor !== f.flavor) return false;
+  if (f.ideal !== 'all' && p.ideal !== f.ideal) return false;
+  if (f.talk !== 'all' && (!talkPlaces(p.slug).length || (f.talk === 'todo') !== (talkLeft(p.slug) > 0))) return false;
   if (f.comfy === 'sync' ? !s.sync : f.comfy === 'none' ? !!s.comfy : f.comfy !== 'all' && s.comfy !== f.comfy) return false;
   if (f.source === 'dlc' ? !DLC_PACKS.includes(p.dex)
     : f.source === 'main' ? !!p.dex : f.source !== 'all' && p.dex !== f.source) return false;
@@ -883,6 +955,41 @@ function moreHtml(p) {
     <p>🏡 ${hab || 'No habitat (special or legendary)'}</p>
     ${likes.length ? `<p>💚 Likes (tap to see items):<br>${likes.map(l => `<button class="likeBtn" data-like="${esc(l)}">${esc(l)}</button>`).join('')}</p>` : ''}</details>`;
 }
+// ---------- Talked to today ----------
+// Where a Pokémon can be talked to: the main game (once it has a biome) and each cloud island it is on
+const talkPlaces = slug => [...(monState(slug).area ? ['main'] : []), ...monClouds(slug)];
+const talkedAt = (slug, place) => !!state.talked[`${slug}|${place}`];
+const talkLeft = slug => talkPlaces(slug).filter(pl => !talkedAt(slug, pl)).length;
+const placeName = pl => pl === 'main' ? 'Main game' : '☁️ ' + (state.islands.find(i => i.id === pl)?.name || 'Cloud island');
+function talkRowHtml(slug) {
+  const places = talkPlaces(slug);
+  if (!places.length) return '';
+  return `<div class="talkRow"><span class="fieldLabel">Talked</span><div class="talks">${places.map(pl => {
+    const on = talkedAt(slug, pl);
+    return `<button class="talk ${on ? 'on' : ''}" data-talk="${esc(pl)}" aria-pressed="${on}" title="Tap when you've talked to them today. Clears at the 5 AM game reset."><span class="box">${on ? '✓' : ''}</span><span class="lbl">${esc(placeName(pl))}</span></button>`;
+  }).join('')}</div></div>`;
+}
+// The bar above the filters: today's progress for the main game and each cloud island
+function renderTalkBar() {
+  const placed = POKEMON.filter(p => talkPlaces(p.slug).length);
+  $('talkBar').hidden = !placed.length;
+  if (!placed.length) return;
+  const pill = (pl, label) => {
+    const here = placed.filter(p => talkPlaces(p.slug).includes(pl));
+    if (!here.length) return '';
+    const done = here.filter(p => talkedAt(p.slug, pl)).length;
+    return `<span class="pill ${done === here.length ? 'done' : ''}">${done === here.length ? '✓ ' : ''}${esc(label)} ${done} / ${here.length}</span>`;
+  };
+  const todo = state.filter.talk === 'todo';
+  $('talkBar').innerHTML = `<b>💬 Talked to today</b>${pill('main', 'Main game')}${state.islands.map(i => pill(i.id, '☁️ ' + (i.name || 'Cloud island'))).join('')}
+    <button id="talkLeft">${todo ? 'Show everyone' : "Show who's left"}</button><small>Checkmarks clear at the game's 5 AM reset.</small>`;
+}
+$('talkBar').addEventListener('click', e => {
+  if (!e.target.closest('#talkLeft')) return;
+  state.filter.talk = state.filter.talk === 'todo' ? 'all' : 'todo';
+  save(); fillFilters(); render();
+});
+
 function cardHtml(p) {
   const s = monState(p.slug), clouds = monClouds(p.slug);
   const badge = SOURCE_BADGE[p.dex];
@@ -897,13 +1004,15 @@ function cardHtml(p) {
   const cloudRow = state.islands.length ? `<div class="field cloudRow"><span class="fieldLabel">Cloud</span><div class="clouds">${
     state.islands.map(i => `<button class="chip ${clouds.includes(i.id) ? 'on' : ''}" data-island="${esc(i.id)}">☁️ ${esc(i.name || 'Cloud island')}</button>`).join('')
   }</div></div>` : '';
-  return `<div class="card ${hasMon(p.slug) ? 'has' : ''} ${s.sync ? 'synced' : ''}" data-slug="${esc(p.slug)}">
+  const talked = talkPlaces(p.slug).length && !talkLeft(p.slug);
+  return `<div class="card ${hasMon(p.slug) ? 'has' : ''} ${s.sync ? 'synced' : ''} ${talked ? 'talked' : ''}" data-slug="${esc(p.slug)}">
     <div class="top"><img class="pic" src="${imgSrc(p)}" alt="" loading="lazy" width="56" height="56">
       <div class="title"><span class="name">${esc(p.name)}</span><span class="no">#${String(p.no).padStart(3, '0')}</span>
       ${badge ? `<span class="src ${badge[1]}">${badge[0]}</span>` : ''}</div>
       <div class="acts"><button class="sync fav ${s.fav ? 'on' : ''}" data-act="fav" title="Favorite" aria-label="Favorite ${esc(p.name)}" aria-pressed="${!!s.fav}"><span class="ic">⭐</span><span class="cap">Favorite</span></button>
       <button class="sync ${s.sync ? 'on' : ''}" data-act="sync" title="Bestie" aria-label="Bestie: ${esc(p.name)}" aria-pressed="${!!s.sync}"><span class="ic">✨</span><span class="cap">Bestie</span></button></div></div>
     <div class="tags">${specTags}${flavor}${ideal}</div>
+    <div class="talkWrap">${talkRowHtml(p.slug)}</div>
     <div class="field"><span class="fieldLabel">Biome</span><select data-f="area" aria-label="Biome for ${esc(p.name)}">
       ${opt('', '— Not in a biome —', s.area)}${AREAS.map(a => opt(a, a, s.area)).join('')}</select></div>
     <div class="field"><span class="fieldLabel">Comfy</span><select data-f="comfy" data-v="${esc(s.comfy || '')}" aria-label="Comfy level for ${esc(p.name)}">
@@ -920,6 +1029,8 @@ const haveText = () => `${POKEMON.filter(p => hasMon(p.slug)).length} living in 
 function render() {
   const shown = POKEMON.filter(matches);
   $('count').textContent = POKEMON.length ? `Showing ${shown.length} of ${POKEMON.length} Pokémon · ${haveText()}` : 'Loading Pokémon…';
+  $('list').classList.toggle('todoView', state.filter.talk === 'todo');
+  renderTalkBar();
   $('list').innerHTML = shown.length ? shown.map(cardHtml).join('')
     : POKEMON.length ? '<p class="count">No Pokémon match these filters.</p>' : '';
 }
@@ -927,7 +1038,15 @@ function render() {
 function refreshCard(card) {
   card.classList.toggle('has', hasMon(card.dataset.slug));
   card.classList.toggle('synced', !!monState(card.dataset.slug).sync);
+  refreshTalk(card);
   $('count').textContent = $('count').textContent.replace(/\d+ living in a biome or on a cloud island/, haveText());
+}
+// Redraw a card's talked checkboxes (its biome or clouds may have changed) and the progress bar
+function refreshTalk(card) {
+  const slug = card.dataset.slug;
+  card.querySelector('.talkWrap').innerHTML = talkRowHtml(slug);
+  card.classList.toggle('talked', talkPlaces(slug).length > 0 && !talkLeft(slug));
+  renderTalkBar();
 }
 // A list at the top changed a Pokémon: redraw what shows its biome
 function afterMonChange() { fillFilters(); render(); renderUnspawned(); renderMoves(); renderHouses(); renderScores(); }
@@ -952,7 +1071,12 @@ list.addEventListener('click', e => {
   const card = e.target.closest('.card'); if (!card) return;
   const chip = e.target.closest('[data-island]');
   const act = e.target.closest('[data-act]')?.dataset.act;
-  if (chip) {
+  const talk = e.target.closest('[data-talk]');
+  if (talk) {
+    const k = `${card.dataset.slug}|${talk.dataset.talk}`;
+    if (state.talked[k]) delete state.talked[k]; else state.talked[k] = true;
+    save(); refreshTalk(card); fillFilters();
+  } else if (chip) {
     const m = monEntry(card.dataset.slug), id = chip.dataset.island;
     m.clouds = (m.clouds || []).includes(id) ? m.clouds.filter(x => x !== id) : [...(m.clouds || []), id];
     chip.classList.toggle('on', m.clouds.includes(id));
@@ -984,7 +1108,19 @@ list.addEventListener('click', e => {
 const setFilter = (k, v) => { state.filter[k] = v; save(); syncFilterLooks(); render(); };
 $('find').addEventListener('input', e => setFilter('q', e.target.value));
 $('fFav').onchange = e => setFilter('fav', e.target.value);
-$('fArea').onchange = e => setFilter('area', e.target.value);
+$('fAreaMenu').addEventListener('change', () => {
+  const picked = [...$('fAreaMenu').querySelectorAll('input:checked')].map(i => i.value);
+  setFilter('areas', picked.length === AREAS.length + 1 ? [] : picked);
+});
+$('fAreaMenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-areas]'); if (!b) return;
+  setFilter('areas', b.dataset.areas === 'biomes' ? [...AREAS] : []);
+  $('fAreaMenu').querySelectorAll('input').forEach(i => { i.checked = state.filter.areas.includes(i.value); });
+});
+// Close the biome picker when tapping anywhere else
+document.addEventListener('click', e => { if (!$('fArea').contains(e.target)) $('fArea').open = false; });
+$('fIdeal').onchange = e => setFilter('ideal', e.target.value);
+$('fTalk').onchange = e => setFilter('talk', e.target.value);
 $('fCloud').onchange = e => setFilter('cloud', e.target.value);
 $('fSpec').onchange = e => { state.filter.litter = 'all'; $('fLitter').value = 'all'; setFilter('spec', e.target.value); };
 $('fLitter').onchange = e => setFilter('litter', e.target.value);
