@@ -1,6 +1,6 @@
 {
  "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
- "count": 973,
+ "count": 982,
  "items": [
   {
    "name": "\"My Hero\" Cookie",
@@ -868,6 +868,22 @@
    "from": [
     "Gardening"
    ]
+  },
+  {
+   "name": "Beauty and the Beets Napoleon",
+   "type": "Meal",
+   "kind": "Desserts",
+   "realm": "Wishblossom",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Beetroot",
+    "Butter",
+    "Egg",
+    "Milk",
+    "Red Currants"
+   ],
+   "stars": 5
   },
   {
    "name": "Beet Brownie Stack",
@@ -1786,6 +1802,22 @@
     "Chez Remy",
     "Tiana's Palace"
    ]
+  },
+  {
+   "name": "Butter Chicken",
+   "type": "Meal",
+   "kind": "Entrées",
+   "realm": "Eternity",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Poultry",
+    "Tomato",
+    "Butter",
+    "Lemon",
+    "Cumin"
+   ],
+   "stars": 5
   },
   {
    "name": "Buttermilk Borscht",
@@ -4043,6 +4075,22 @@
    "stars": 1
   },
   {
+   "name": "Fairy Boot Cake",
+   "type": "Meal",
+   "kind": "Desserts",
+   "realm": "Wishblossom",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Fairy Kamut",
+    "Honey Coral",
+    "Egg",
+    "Butter",
+    "Dark Chocolate Coffee Beans"
+   ],
+   "stars": 5
+  },
+  {
    "name": "Fairy Bread",
    "type": "Meal",
    "kind": "Desserts",
@@ -4159,7 +4207,7 @@
     [
      "Main",
      [
-      "Forgotten Lands (6pm to 5am)"
+      "Forgotten Lands (6pm to 8am)"
      ]
     ]
    ],
@@ -4829,6 +4877,22 @@
    ]
   },
   {
+   "name": "Garlic Chocolate Tart",
+   "type": "Meal",
+   "kind": "Desserts",
+   "realm": "Main",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Cheese",
+    "Cocoa Bean",
+    "Garlic",
+    "Egg",
+    "Wheat"
+   ],
+   "stars": 5
+  },
+  {
    "name": "Garlic Steam Mussels",
    "type": "Meal",
    "kind": "Entrées",
@@ -5267,6 +5331,22 @@
     "Cocoa Bean"
    ],
    "stars": 3
+  },
+  {
+   "name": "Grecian Baked Fish",
+   "type": "Meal",
+   "kind": "Entrées",
+   "realm": "Storybook",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Stygian Mudskipper",
+    "Elysian Grain",
+    "Olives",
+    "Salt Crystal",
+    "Ambrosia"
+   ],
+   "stars": 5
   },
   {
    "name": "Greek Pizza",
@@ -6900,6 +6980,22 @@
    "from": [
     "Fishing"
    ]
+  },
+  {
+   "name": "Lobster Roll",
+   "type": "Meal",
+   "kind": "Entrées",
+   "realm": "Main",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Lobster",
+    "Wheat",
+    "Lemon",
+    "Butter",
+    "Garlic"
+   ],
+   "stars": 5
   },
   {
    "name": "Lollipop Fruit",
@@ -9224,6 +9320,22 @@
     "Red Currants"
    ],
    "stars": 4
+  },
+  {
+   "name": "Pixie Pizza",
+   "type": "Meal",
+   "kind": "Entrées",
+   "realm": "Wishblossom",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Fairy Kamut",
+    "Cheese",
+    "Tomato",
+    "Fairy Sprinkles",
+    "Button Mushroom"
+   ],
+   "stars": 5
   },
   {
    "name": "Pizza",
@@ -13410,6 +13522,22 @@
    "stars": 5
   },
   {
+   "name": "Stitchmas Chili Cookies",
+   "type": "Meal",
+   "kind": "Desserts",
+   "realm": "Main",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Wheat",
+    "Coconut",
+    "Vanilla",
+    "Chili Pepper",
+    "Sugarcane"
+   ],
+   "stars": 5
+  },
+  {
    "name": "Stone",
    "type": "Foraging",
    "kind": "Crafting Materials",
@@ -14631,6 +14759,22 @@
     "Garlic"
    ],
    "stars": 3
+  },
+  {
+   "name": "Underworld Cake",
+   "type": "Meal",
+   "kind": "Desserts",
+   "realm": "Storybook",
+   "areas": [],
+   "from": [],
+   "recipe": [
+    "Faerie Rye",
+    "Shovel Bird Eggs",
+    "Plain Yogurt",
+    "Nutmeg",
+    "Ambrosia"
+   ],
+   "stars": 5
   },
   {
    "name": "Unicorn Fish",
