@@ -28,9 +28,9 @@ export async function page(path) {
   }
 }
 
-// HTML -> plain text on one line
+// HTML -> plain text on one line (Ã© is an é that Serebii saved as UTF-8 inside its Latin-1 pages)
 export const decode = s => String(s ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')
-  .replace(/&eacute;/g, 'é').replace(/&Eacute;/g, 'É').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;|&rsquo;/g, "'")
+  .replace(/&eacute;|Ã©/g, 'é').replace(/&Eacute;/g, 'É').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;|&rsquo;/g, "'")
   .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&times;/g, '×').replace(/\s+/g, ' ').trim();
 // HTML -> lines of text, split at <br>
 export const lines = s => String(s ?? '').split(/<br\s*\/?>/i).map(decode).filter(Boolean);
