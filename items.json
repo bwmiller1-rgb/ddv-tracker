@@ -6217,8 +6217,7 @@
     [
      "Storybook",
      [
-      "The Bind",
-      "Everafter"
+      "The Bind"
      ]
     ]
    ],
@@ -13544,9 +13543,21 @@
    "realm": "Main",
    "areas": [
     [
-     "",
+     "Main",
      [
-      "All Biomes"
+      "Dreamlight Valley"
+     ]
+    ],
+    [
+     "Storybook",
+     [
+      "Everafter"
+     ]
+    ],
+    [
+     "Wishblossom",
+     [
+      "Glamour Gulch"
      ]
     ]
    ],
