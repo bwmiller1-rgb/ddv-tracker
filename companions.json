@@ -1,6 +1,6 @@
 {
  "source": "Dreamlight Valley Wiki (dreamlightvalleywiki.com), CC BY-NC-SA",
- "count": 139,
+ "count": 140,
  "groups": [
   {
    "name": "Event",
@@ -424,6 +424,10 @@
     {
      "name": "Grizzly Bear Cub",
      "how": "Premium · limited time"
+    },
+    {
+     "name": "Holiday Penguin",
+     "how": "Premium"
     },
     {
      "name": "Husky Puppy",
